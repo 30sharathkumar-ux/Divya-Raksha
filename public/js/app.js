@@ -85,10 +85,58 @@
   let ovWave = null;
 
   // ---------- small helpers ----------
+  /** Talks to the server API (relative path, so it also works under a sub-folder).
+   * When there is no server (static hosting such as GitHub Pages) it falls back to
+   * an on-device version of the same anonymous counts. */
   async function api(path, opts = {}) {
-    const res = await fetch('/api' + path, { headers: { 'Content-Type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
-    if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || res.statusText);
-    return res.json();
+    let res;
+    try {
+      res = await fetch('api' + path, { headers: { 'Content-Type': 'application/json' }, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
+    } catch {
+      return localApi(path, opts); // offline
+    }
+    // A static host answers with an HTML 404 page: no server here.
+    if (!(res.headers.get('content-type') || '').includes('json')) return localApi(path, opts);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.statusText);
+    return data;
+  }
+
+  // ---------- on-device fallback for the alerts board ----------
+  const DEMO_MIX = { digital_arrest: 14, kyc: 11, otp: 9, electricity: 8, upi: 6, family: 5, lottery: 4, job: 4, investment: 3, remote: 2 };
+  function localReports() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('pp-reports') || 'null');
+      if (Array.isArray(saved)) return saved;
+    } catch { /* ignore */ }
+    const now = Date.now();
+    const out = [];
+    let i = 0;
+    for (const [category, n] of Object.entries(DEMO_MIX)) {
+      for (let k = 0; k < n; k++) out.push({ category, verdict: k % 5 === 4 ? 'suspicious' : 'scam', at: now - ((i * 7 + k * 13) % 160) * 3600e3 });
+      i++;
+    }
+    return out;
+  }
+  function localTrends(reports) {
+    const weekAgo = Date.now() - 7 * 864e5;
+    const recent = reports.filter((r) => r.at >= weekAgo);
+    const counts = {};
+    recent.forEach((r) => (counts[r.category] = (counts[r.category] || 0) + 1));
+    const byCategory = D.CATEGORIES.map((c) => ({ id: c.id, icon: c.icon, name: c.name, nameEn: c.nameEn, count: counts[c.id] || 0, tip: c.steps[0] })).sort((a, b) => b.count - a.count);
+    return { week: recent.length, scams: recent.filter((r) => r.verdict === 'scam').length, total: reports.length, byCategory };
+  }
+  function localApi(path, opts) {
+    let reports = localReports();
+    if (path === '/reports' && opts.method === 'POST') {
+      const b = opts.body || {};
+      reports.push({ category: b.category, verdict: b.verdict, at: Date.now() });
+    } else if (path === '/reset-demo') {
+      localStorage.removeItem('pp-reports');
+      reports = localReports();
+    }
+    try { localStorage.setItem('pp-reports', JSON.stringify(reports.slice(-2000))); } catch { /* ignore */ }
+    return path === '/health' ? { ok: true } : path === '/reset-demo' ? { ok: true } : localTrends(reports);
   }
 
   async function talk(text, lang = L.lang) {
@@ -1531,16 +1579,18 @@
     window.addEventListener('hashchange', render);
     if (!S.supported) unsupported();
     // Installable app (PWA) + "Share to Auvira" from the SMS app.
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       installPrompt = e;
     });
-    if (location.pathname === '/share') {
-      const p = new URLSearchParams(location.search);
-      const text = [p.get('text'), p.get('url')].filter(Boolean).join(' ').trim();
-      if (text) state.shared = { text, sender: p.get('title') || '' };
-      window.history.replaceState(null, '', '/#/sms');
+    // An SMS shared into the installed app arrives as ?text=… (any path).
+    const sp = new URLSearchParams(location.search);
+    if (sp.has('text') || sp.has('url') || /\/share$/.test(location.pathname)) {
+      const text = [sp.get('text'), sp.get('url')].filter(Boolean).join(' ').trim();
+      if (text) state.shared = { text, sender: sp.get('title') || '' };
+      const base = location.pathname.replace(/share$/, '');
+      window.history.replaceState(null, '', base + '#/sms');
     }
     render();
   }
