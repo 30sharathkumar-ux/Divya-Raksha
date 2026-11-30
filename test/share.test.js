@@ -78,3 +78,9 @@ test('SOS message without a check still makes sense', () => {
 test('mask helper', () => {
   assert.equal(maskOtp('code 1234 now', '1234'), 'code ••34 now');
 });
+
+test('a spoken note is added to the family message', () => {
+  I.set('en');
+  const m = compose({ source: 'sos' }, { mode: 'help', name: 'Ravi', note: 'please call me on my other number' }, t);
+  assert.match(m, /In my words: please call me on my other number/);
+});

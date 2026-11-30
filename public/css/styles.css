@@ -462,3 +462,24 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .refs a svg.i { width: 14px; height: 14px; }
 .refs small { display: block; }
 #page h2.section { margin-top: 34px; }
+
+/* ---------- family sheet: voice bar + mobile fit ---------- */
+.ss-voice { display: flex; gap: 14px; align-items: flex-start; margin-top: 14px; background: var(--brand-soft); border-radius: 16px; padding: 12px 14px; }
+.ss-voice .mic-round { background: var(--brand); width: 48px; height: 48px; }
+.ss-voice .mic-round.on { background: var(--ink); box-shadow: 0 0 0 6px #dcdffd; }
+.ss-voice-body { min-width: 0; }
+.ss-voice-body b { color: var(--brand-dark); font-size: 15px; }
+.ss-hint { font-size: 13px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
+.ss-voice .heard { margin-top: 4px; }
+.share-sheet { overflow-y: auto; }
+.ss-card { max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); }
+.sa-card { max-height: calc(100vh - 36px); max-height: calc(100dvh - 36px); overflow-y: auto; }
+@media (max-width: 600px) {
+  .share-sheet { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); align-items: flex-end; }
+  .ss-card { padding: 16px; border-radius: 20px; max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); }
+  .ss-head h2 { font-size: 17px; }
+  .ss-head p { font-size: 13px; }
+  .ss-msg { min-height: 150px; height: 30vh; height: 30dvh; }
+  .ss-card .actions .btn { flex: 1; }
+  .ss-hint { font-size: 12.5px; }
+}

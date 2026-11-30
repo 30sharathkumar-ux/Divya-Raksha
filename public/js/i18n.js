@@ -582,6 +582,22 @@
     about_eyebrow: 'Auvira के बारे में', about_h1: 'फ़ोन और SMS धोखों से बचाने वाला आवाज़-पहला रक्षक।',
   });
 
+  // ===================== VOICE IN THE FAMILY-MESSAGE SHEET =====================
+  Object.assign(T.en, {
+    ss_voice_t: 'Talk to Peeku', ss_voice_hint: 'Say: “My name is Sunita” · “I need help” · “Warn others” · “Read it” · “Send on WhatsApp” — or say anything to add to the message.',
+    ss_ask_name: 'I’ll write a message for your family. What’s your name?', ss_ready: 'Your message is ready. Say send, to share it on WhatsApp. Or say read it, or tell me anything to add.',
+    ss_more: 'Anything else? Say send, when you’re ready.', ss_name_set: 'Thanks, {name}. I’ve added your name.', ss_mode_set: 'Changed to: {mode}.', ss_note_set: 'Added to the message.', ss_done: 'Done.',
+    ss_sending: 'Opening WhatsApp. Choose who to send it to.', ss_listening: 'Listening… speak now', ss_tap: 'Tap the mic and speak',
+    msg_note: 'In my words: {note}',
+  });
+  Object.assign(T.hi, {
+    ss_voice_t: 'पीकू से बोलकर बताइए', ss_voice_hint: 'बोलिए: “मेरा नाम सुनीता है” · “मदद चाहिए” · “दूसरों को सावधान करो” · “पढ़कर सुनाओ” · “व्हाट्सऐप पर भेजो” — या जो भी जोड़ना हो, बोल दीजिए।',
+    ss_ask_name: 'मैं आपके परिवार के लिए संदेश लिख दूँगा। आपका नाम क्या है?', ss_ready: 'आपका संदेश तैयार है। व्हाट्सऐप पर भेजने के लिए बोलिए, भेजो। या बोलिए, पढ़कर सुनाओ। या जो जोड़ना हो, बता दीजिए।',
+    ss_more: 'और कुछ? तैयार हों तो बोलिए, भेजो।', ss_name_set: 'धन्यवाद {name}, आपका नाम जोड़ दिया।', ss_mode_set: 'बदल दिया: {mode}।', ss_note_set: 'संदेश में जोड़ दिया।', ss_done: 'हो गया।',
+    ss_sending: 'व्हाट्सऐप खोल रहा हूँ। जिसे भेजना है, उसे चुनिए।', ss_listening: 'सुन रहा हूँ… बोलिए', ss_tap: 'माइक दबाकर बोलिए',
+    msg_note: 'मेरी तरफ़ से: {note}',
+  });
+
   // Marathi readers get Hindi (same script) for anything not translated; everyone else English.
   const FALLBACK = { mr: ['hi', 'en'], hi: ['en'], en: ['hi'], bn: ['en', 'hi'], ta: ['en', 'hi'], te: ['en', 'hi'] };
 

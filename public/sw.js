@@ -1,6 +1,6 @@
 /* Auvira service worker: makes the app installable and usable offline
  * (network first, cached copy as fallback). */
-const CACHE = 'auvira-v6';
+const CACHE = 'auvira-v7';
 const SHELL = ['./', 'css/styles.css', 'js/detect.js', 'js/router.js', 'js/content.js', 'js/i18n.js', 'js/sms.js', 'js/share.js', 'js/speech.js', 'js/ui.js', 'js/app.js', 'icon.svg', 'manifest.webmanifest'];
 
 self.addEventListener('install', (e) => {

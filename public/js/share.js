@@ -66,6 +66,11 @@
     blank();
     L.push(mode === 'warn' ? t('msg_warn_close', { tip: ctx.tip || '' }).replace(/\s{2,}/g, ' ') : t('msg_' + mode + '_close'));
 
+    if (opts.note && opts.note.trim()) {
+      blank();
+      L.push(t('msg_note', { note: opts.note.trim() }));
+    }
+
     if (opts.includeOriginal && ctx.text) {
       blank();
       L.push(t('msg_original'));
