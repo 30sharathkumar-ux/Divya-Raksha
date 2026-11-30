@@ -2,6 +2,8 @@
 
 **Theme:** Everyday access for all
 
+**Live demo:** https://namannaitik34.github.io/auvira/ (open in Chrome or Edge and allow the microphone)
+
 Got a strange call, SMS or WhatsApp? **Tell Auvira what happened, in your own words, by voice** — in **Hindi, English, Marathi, Bengali, Tamil or Telugu** (Hinglish works too). In seconds Peeku tells you, out loud and in your language, whether it is a scam, **why**, and **exactly what to do next** — with one tap to call the 1930 cyber-fraud helpline or warn your family on WhatsApp.
 
 ## Six languages
@@ -36,6 +38,7 @@ Open **http://localhost:3000** in **Chrome or Edge** and allow the microphone.
 - No API keys and no `.env` needed (`.env.example` lists the only optional settings).
 - No mic? Tap any **“try saying”** suggestion or example — it plays through the listening screen like live speech, so every flow works without a microphone. You can also type.
 - Without Docker (Node 22+): `node server.js` — no npm dependencies.
+- Static hosting works too (the live demo runs on GitHub Pages from the `gh-pages` branch, built from `public/`); without the server, the Alerts board keeps its counts on the device.
 - Tests: `npm test`
 
 ## A voice assistant first — every page, one question away
