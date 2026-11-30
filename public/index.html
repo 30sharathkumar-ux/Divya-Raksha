@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Auvira — your voice guard against scams</title>
+  <meta name="description" content="A voice assistant that protects you from phone and message scams. Say anything — describe a strange call, ask what a scam is, practise, or get help if money was lost.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar (desktop) -->
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#/" aria-label="Auvira home">
+        <img src="icon.svg" alt="" width="40" height="40">
+        <span><b>Auvira</b><small>Scam guard · धोखा-रक्षक</small></span>
+      </a>
+      <nav class="nav" id="nav"></nav>
+      <label class="lang-box"><span data-t="lang_label">Language</span><select class="lang-select" aria-label="Language"></select></label>
+      <a class="sos-link" href="#/help">
+        <span class="sos-ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M5.6 5.6l3.6 3.6 M14.8 14.8l3.6 3.6 M18.4 5.6l-3.6 3.6 M9.2 14.8l-3.6 3.6"/></svg></span>
+        <span><b data-t="sos_title">Lost money?</b><small data-t="sos_sub">Get help now</small></span>
+      </a>
+    </aside>
+
+    <!-- Page -->
+    <div class="main">
+      <header class="mobile-top">
+        <a class="brand" href="#/"><img src="icon.svg" alt="" width="34" height="34"><b>Auvira</b></a>
+        <span class="mobile-actions"><select class="lang-select mini" aria-label="Language"></select><a class="sos-pill" href="#/help">SOS</a></span>
+      </header>
+      <div id="banner" class="banner" role="status" hidden></div>
+      <main id="page" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Global voice dock (every page except home) -->
+  <div class="dock" id="dock" hidden>
+    <button class="dock-btn" id="dock-mic" aria-label="Ask Peeku anything by voice">
+      <span class="mini-orb"></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+    </button>
+    <button class="dock-text" id="dock-text" data-t="dock_text">Ask Peeku anything…</button>
+  </div>
+
+  <!-- Assistant reply toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span class="toast-avatar mascot-slot"></span>
+    <p id="toast-text"></p>
+  </div>
+
+  <!-- Full-screen listening overlay -->
+  <div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="Listening">
+    <div class="overlay-inner">
+      <p class="ov-label" id="ov-label">Listening…</p>
+      <div class="orb big listening" aria-hidden="true"><span></span><span></span><span></span></div>
+      <canvas id="ov-wave" class="ov-wave" width="600" height="60" aria-hidden="true"></canvas>
+      <p class="ov-text" id="ov-text">Speak…</p>
+      <p class="ov-hint" id="ov-hint">I’ll understand as soon as you stop talking</p>
+      <div class="ov-actions">
+        <button class="btn light" id="ov-done" data-t="ov_done">Done ✓</button>
+        <button class="btn ghost-light" id="ov-cancel" data-t="ov_cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile tab bar -->
+  <nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+
+  <script src="js/detect.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/sms.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/speech.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

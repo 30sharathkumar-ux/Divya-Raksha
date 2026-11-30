@@ -1,0 +1,13 @@
+{
+  "name": "auvira",
+  "version": "1.0.0",
+  "description": "Voice-first scam checker: describe a suspicious call or message in your own words and hear in seconds if it is a scam and what to do.",
+  "main": "server.js",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\""
+  }
+}

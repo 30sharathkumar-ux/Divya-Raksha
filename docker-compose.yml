@@ -1,0 +1,13 @@
+services:
+  auvira:
+    build: .
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      SEED_DEMO: "${SEED_DEMO:-true}"
+    volumes:
+      - auvira-data:/app/storage
+    restart: unless-stopped
+
+volumes:
+  auvira-data:
