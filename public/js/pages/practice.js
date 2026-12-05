@@ -79,7 +79,7 @@
     await talk(`${right ? t('say_right') : t('say_attn')} ${q.scam ? t('is_scam') : t('is_safe')}`);
     if (flow !== state.flow) return;
     await talk(q.why, L.contentLang() === 'en' ? 'en' : 'hi');
-    if (flow === state.flow) setTimeout(() => flow === state.flow && nextPractice(), 900);
+    if (flow === state.flow) window.AuviraView.delay(() => flow === state.flow && nextPractice(), 900);
   }
 
   function nextPractice() {

@@ -36,7 +36,7 @@
         <div class="ss-modes">${['inform', 'help', 'warn'].map((m) => `<button class="ss-mode" data-mode="${m}">${t('share_mode_' + m)}</button>`).join('')}</div>
         ${ctx.text ? `<label class="ss-check"><input type="checkbox" id="ss-include"> ${t('share_include')}</label>` : ''}
         <p class="ss-lbl">${t('share_preview')}</p>
-        <textarea id="ss-msg" class="ss-msg" rows="10"></textarea>
+        <textarea aria-label="${esc(t('share_preview'))}" id="ss-msg" class="ss-msg" rows="10"></textarea>
         <div class="actions mt-12">
           <a class="btn green big" id="ss-wa" target="_blank" rel="noopener">${icon('chat')} ${t('share_whatsapp')}</a>
           <a class="btn outline" id="ss-sms">${icon('message')} ${t('share_sms')}</a>
@@ -44,6 +44,7 @@
         </div>
       </div>`;
     sheet.hidden = false;
+    sheet.setAttribute('aria-label', t('share_title'));
     const msgBox = $('#ss-msg', sheet);
     const update = () => {
       const name = $('#ss-name', sheet).value.trim();
@@ -81,10 +82,12 @@
       voiceFlow++;
       S.stopSpeaking();
       sheet.hidden = true;
-      document.removeEventListener('keydown', onKey);
+      cancelPrompt();
+      speech.abort();
+      release();
     };
-    const onKey = (e) => e.key === 'Escape' && close();
-    document.addEventListener('keydown', onKey);
+    const speech = new AbortController();
+    const release = window.AuviraView.dialog(sheet, close);
     $('[data-ss=close]', sheet).onclick = close;
     sheet.onclick = (e) => {
       if (e.target === sheet) close();
@@ -148,7 +151,7 @@
       if (flow !== voiceFlow || !st.open) return;
       mic.classList.add('on');
       heard.textContent = t('ss_listening');
-      const r = await S.listenOnce(L.lang, { timeoutMs: 8000, onInterim: (x) => (heard.textContent = '“' + x + '”') });
+      const r = await S.listenOnce(L.lang, { signal: speech.signal, timeoutMs: 8000, onInterim: (x) => (heard.textContent = '“' + x + '”') });
       mic.classList.remove('on');
       if (flow !== voiceFlow || !st.open) return;
       if (r.error) {
@@ -168,7 +171,7 @@
 
     update();
     // Voice-first: Peeku asks for the name (or reads out the options) as soon as the sheet opens.
-    setTimeout(() => {
+    const cancelPrompt = window.AuviraView.delay(() => {
       if (!st.open) return;
       const hasName = !!$('#ss-name', sheet).value.trim();
       voiceTurn(hasName ? t('ss_ready') : t('ss_ask_name'), !hasName);

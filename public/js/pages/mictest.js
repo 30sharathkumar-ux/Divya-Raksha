@@ -42,7 +42,7 @@
       <div class="card section"><h3>3 · आवाज़ पहचान · Speech recognition</h3>
         <p class="muted mt-6">बटन दबाकर बोलिए: “नमस्ते, मेरा नाम …” · Press and say a sentence.</p>
         <div class="actions mt-10">
-          <select id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${l.code}" ${l.code === L.lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select>
+          <select aria-label="Language" id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${l.code}" ${l.code === L.lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select>
           <button class="btn primary" id="mt-rec-btn">पहचान टेस्ट · Test recognition</button>
         </div>
         <p id="mt-heard" class="mt-heard"></p>
@@ -58,17 +58,28 @@
         </ol>
       </div>`;
 
+    let active = true;
+    let recording;
+    let levelStop = null;
+    window.AuviraView.onLeave(() => {
+      active = false;
+      levelStop?.();
+      recording?.abort();
+    });
     // Permission + devices
     (async () => {
       try {
         const p = await navigator.permissions.query({ name: 'microphone' });
+        if (!active) return;
         const label = { granted: 'दी गई · granted', denied: 'मना है · denied — Lock icon → Microphone → Allow', prompt: 'पूछा जाएगा · will ask' }[p.state] || p.state;
         $('#mt-perm').innerHTML = `${ok(p.state !== 'denied')} माइक अनुमति · Mic permission: ${esc(label)}`;
       } catch {
+        if (!active) return;
         $('#mt-perm').textContent = 'माइक अनुमति · Mic permission: unknown';
       }
       try {
         const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
+        if (!active) return;
         $('#mt-devices').innerHTML = devs.length
           ? 'माइक डिवाइस · Mic devices: ' + devs.map((d) => `<code>${esc(d.label || 'Microphone')}${d.deviceId === 'default' ? ' (default)' : ''}</code>`).join(' ')
           : 'कोई माइक डिवाइस नहीं मिला · No microphone device found';
@@ -76,11 +87,16 @@
     })();
 
     // Level meter (its own stream; stopped before recognition test)
-    let levelStop = null;
     $('#mt-level-btn').onclick = async () => {
       if (levelStop) return levelStop();
       try {
+        $('#mt-level-btn').disabled = true;
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (!active) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        $('#mt-level-btn').disabled = false;
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
         const an = ctx.createAnalyser();
         an.fftSize = 512;
@@ -117,6 +133,8 @@
             : 'माइक से कोई आवाज़ नहीं आई — नीचे दिए कदम देखिए (गलत माइक चुना हो सकता है) · No sound from the mic — see the steps below.';
         };
       } catch (e) {
+        if (!active) return;
+        $('#mt-level-btn').disabled = false;
         $('#mt-level-msg').textContent = '' + (e.name === 'NotAllowedError' ? 'माइक की अनुमति नहीं · Permission denied' : e.name === 'NotFoundError' ? 'कोई माइक नहीं मिला · No microphone found' : e.name === 'NotReadableError' ? 'माइक कोई और ऐप इस्तेमाल कर रहा है · Another app is using the mic' : e.name + ': ' + e.message);
       }
     };
@@ -137,7 +155,7 @@
       const seen = new Set();
       const t0 = Date.now();
       const add = (m) => (log.textContent += `${((Date.now() - t0) / 1000).toFixed(1)}s  ${m}\n`);
-      const r = new Rec();
+      const r = recording = new Rec();
       r.lang = { hi: 'hi-IN', en: 'en-IN', mr: 'mr-IN', bn: 'bn-IN', ta: 'ta-IN', te: 'te-IN' }[$('#mt-lang').value];
       r.interimResults = true;
       r.continuous = false;
@@ -145,6 +163,7 @@
       let heard = '';
       let error = null;
       r.onresult = (e) => {
+        if (!active) return;
         seen.add('result');
         heard = Array.from(e.results).map((x) => x[0].transcript).join(' ');
         $('#mt-heard').textContent = '“' + heard + '”';
@@ -154,6 +173,8 @@
         add('error: ' + e.error);
       };
       r.onend = () => {
+        if (!active) return;
+        recording = null;
         add('end');
         $('#mt-rec-btn').disabled = false;
         verdict.hidden = false;

@@ -43,13 +43,14 @@
       const finish = () => {
         if (!done) {
           done = true;
+          clearTimeout(timer);
           resolve();
         }
       };
       u.onend = finish;
       u.onerror = finish;
       // Some browsers never fire onend: fall back to an estimate.
-      setTimeout(finish, 1500 + text.length * 90);
+      const timer = setTimeout(finish, 1500 + text.length * 90);
       window.speechSynthesis.speak(u);
     });
   }
@@ -62,7 +63,7 @@
    * Listen for one short utterance (a name, a word, a question).
    * Resolves {text, confidence} or {error}.
    */
-  function listenOnce(lang = 'hi', { timeoutMs = 7000, onInterim } = {}) {
+  function listenOnce(lang = 'hi', { timeoutMs = 7000, onInterim, signal } = {}) {
     return new Promise((resolve) => {
       if (!Rec) return resolve({ error: 'unsupported' });
       const r = new Rec();
@@ -76,11 +77,18 @@
         if (settled) return;
         settled = true;
         clearTimeout(timer);
+        remove();
+        signal?.removeEventListener('abort', cancel);
         try { r.abort(); } catch (_) { /* ignore */ }
         resolve(v);
       };
       const timer = setTimeout(() => settle(best.text ? best : { error: 'no-speech' }), timeoutMs);
+      const cancel = () => settle({ error: 'aborted' });
+      const remove = window.AuviraView.onLeave(cancel);
+      if (signal?.aborted) return cancel();
+      signal?.addEventListener('abort', cancel, { once: true });
       r.onresult = (e) => {
+        if (settled) return;
         const res = e.results[e.results.length - 1];
         const alt = res[0];
         best = { text: alt.transcript.trim(), confidence: alt.confidence || 0, alternatives: Array.from(res).map((a) => a.transcript.trim()) };
@@ -116,6 +124,7 @@
       rec.interimResults = true;
       rec.maxAlternatives = 1;
       rec.onresult = (e) => {
+        if (!active) return;
         let interim = '';
         for (let i = e.resultIndex; i < e.results.length; i++) {
           const res = e.results[i];
@@ -127,7 +136,7 @@
         onUpdate({ finalText: finals.join(' '), interimText: interim.trim(), confidence: lastConfidence });
       };
       rec.onerror = (e) => {
-        if (e.error === 'no-speech' || e.error === 'aborted') return; // restart in onend
+        if (!active || e.error === 'no-speech' || e.error === 'aborted') return; // restart in onend
         active = false;
         if (onError) onError(e.error);
       };

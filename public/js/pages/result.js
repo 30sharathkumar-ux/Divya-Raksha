@@ -10,7 +10,7 @@
     const steps = stepsOf(r);
     const shown = reasons.length ? reasons : [t('no_signs')];
     el.innerHTML = `
-      <div class="verdict ${r.verdict}">
+      <div class="verdict ${r.verdict}" ${r.verdict === 'scam' ? 'role="alert"' : ''}>
         <div class="v-badge" aria-hidden="true">${icon(VICON[r.verdict])}</div>
         <div class="relative">
           <span class="cat">${r.category ? `${catIcon(r.category.id)} ${esc(catName(r.category.id))}` : icon('search') + ' ' + t('general_check')}</span>

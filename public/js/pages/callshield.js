@@ -51,9 +51,10 @@
       }, 170);
       return;
     }
-    // Speak first, then app.listen, so Auvira doesn't hear itself.
+    // Speak first, then listen, so Auvira doesn't hear itself.
+    const session = shield;
     await talk(t('sh_say_start'));
-    if (!shield) return;
+    if (shield !== session) return;
     shield.reader = S.createReader(L.lang, {
       onUpdate: ({ finalText, interimText }) => shieldUpdate((finalText + ' ' + (interimText || '')).trim()),
       onError: (err) => {
@@ -94,20 +95,25 @@
     }
     a.innerHTML = `
       <div class="sa-card big">
-        <div class="sa-top"><span class="sa-ic">${icon('octagon')}</span><div><b>${t('sh_alert_t')}</b><small>${r.category ? esc(catName(r.category.id)) : ''}</small></div></div>
+        <div class="sa-top" role="alert"><span class="sa-ic">${icon('octagon')}</span><div><b>${t('sh_alert_t')}</b><small>${r.category ? esc(catName(r.category.id)) : ''}</small></div></div>
         <p class="sa-why">${t('sh_alert_s')}</p>
         <ul class="sa-list">${reasonsOf(r).slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
         <div class="actions mt-16"><button class="btn light" data-sh="ok">${icon('phoneOff')} ${t('sh_hungup')}</button><a class="btn ghost-light" href="tel:1930">${icon('phone')} 1930</a><button class="btn ghost-light" data-sh="family">${icon('chat')} ${t('tell_family')}</button></div>
       </div>`;
     a.hidden = false;
+    a.setAttribute('aria-modal', 'true');
+    a.setAttribute('aria-label', t('sh_alert_t'));
+    const release = window.AuviraView.dialog(a, () => $('[data-sh=ok]', a).click());
     navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]);
     talk(t('sh_say_alert'));
     $('[data-sh=ok]', a).onclick = () => {
       a.hidden = true;
+      release();
       stopShield();
     };
     $('[data-sh=family]', a).onclick = () => {
       a.hidden = true;
+      release();
       stopShield();
       app.openShare({ source: 'call', verdict: 'scam', category: r.category ? catName(r.category.id) : '', reasonIds: r.reasonIds || [], text, tip: r.category ? t('steps_' + r.category.id)[0] : t('steps_general')[0] }, 'inform');
     };

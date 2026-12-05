@@ -522,3 +522,19 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 .topic-job { --c: #16a34a; }
 .topic-investment { --c: #0d9488; }
 .topic-remote { --c: #475569; }
+
+.visually-hidden, .skip-link:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link:focus { position: fixed; inset: 8px auto auto 8px; padding: 8px; z-index: 100; background: white; }
+:where(button, a, input, textarea, select):focus-visible, #page:focus-visible,
+.ask-type input:focus-visible, .story:focus-visible, .sms-input:focus-visible, .ss-msg:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

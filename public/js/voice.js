@@ -41,14 +41,10 @@
         if (reader) reader.stop();
         ovWave.stop();
         ov.hidden = true;
-        document.removeEventListener('keydown', onKey);
+        release();
         resolve(val);
       };
-      const onKey = (e) => {
-        if (e.key === 'Escape') finish(null);
-        if (e.key === 'Enter') finish(text.trim() || null);
-      };
-      document.addEventListener('keydown', onKey);
+      const release = window.AuviraView.dialog(ov, () => finish(null));
       $('#ov-done').onclick = () => finish(text.trim() || '');
       $('#ov-cancel').onclick = () => finish(null);
       reader = S.createReader(L.lang, {
@@ -66,7 +62,7 @@
           $('#ov-text').innerHTML = icon('triangle');
           $('#ov-hint').textContent = t(key);
           banner(key);
-          setTimeout(() => finish(null), 3500);
+          window.AuviraView.delay(() => finish(null), 3500);
         },
       });
       try {
@@ -98,31 +94,29 @@
     ovWave.startFake();
     const words = text.split(' ');
     let i = 0;
-    const flow = ++state.flow;
+    ++state.flow;
+    let cancelFinish;
     const close = () => {
+      clearInterval(timer);
+      cancelFinish?.();
       ov.hidden = true;
       ovWave.stop();
+      release();
     };
+    const complete = () => {
+      close();
+      then(text);
+    };
+    const release = window.AuviraView.dialog(ov, close);
     const timer = setInterval(() => {
-      if (flow !== state.flow) {
-        clearInterval(timer);
-        close();
-        return;
-      }
       $('#ov-text').textContent = words.slice(0, ++i).join(' ');
       if (i >= words.length) {
         clearInterval(timer);
-        setTimeout(() => {
-          close();
-          then(text);
-        }, 450);
+        cancelFinish = window.AuviraView.delay(complete, 450);
       }
     }, 85);
-    $('#ov-cancel').onclick = () => state.flow++;
-    $('#ov-done').onclick = () => {
-      state.flow++;
-      then(text);
-    };
+    $('#ov-cancel').onclick = close;
+    $('#ov-done').onclick = complete;
   }
 
   async function askAnything() {

@@ -36,7 +36,7 @@
       </div>
       <div class="section">
         <div class="section-head"><h2>${t('or_type')}</h2></div>
-        <textarea id="story" class="story" placeholder="${esc(t('story_ph'))}"></textarea>
+        <textarea id="story" class="story" aria-label="${esc(t('or_type'))}" placeholder="${esc(t('story_ph'))}"></textarea>
         <div id="check-live" class="live"></div>
         <div class="actions"><button class="btn primary" id="check-go">${t('check_btn')} ${icon('arrow')}</button></div>
       </div>
@@ -60,11 +60,8 @@
       const r = D.analyze(v);
       liveBadge($('#check-live'), r.verdict === 'need_more' ? null : r.verdict, vTitle(r.verdict) + ` · ${riskOf(r)}%`, reasonsOf(r)[0]);
     };
-    let checkTimer = null;
-    $('#story').addEventListener('input', () => {
-      clearTimeout(checkTimer);
-      checkTimer = setTimeout(checkLive, 200);
-    });
+    const CHECK_DEBOUNCE_MS = 200;
+    $('#story').addEventListener('input', window.AuviraView.debounce(checkLive, CHECK_DEBOUNCE_MS));
     checkLive();
     $('#check-go').onclick = () => {
       const v = $('#story').value.trim();

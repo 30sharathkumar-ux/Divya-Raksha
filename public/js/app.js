@@ -5,6 +5,10 @@
 
   // ---------- boot ----------
   function init() {
+    $('.skip-link').onclick = (event) => {
+      event.preventDefault();
+      $('#page').focus();
+    };
     renderChrome();
     $('#dock-mic').onclick = app.askAnything;
     $('#dock-text').onclick = app.askAnything;

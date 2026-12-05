@@ -1,7 +1,7 @@
 /* Auvira service worker: makes the app installable and usable offline
  * (network first, cached copy as fallback). */
 const CACHE = 'auvira-v8';
-const SHELL = ['./', 'css/styles.css', 'js/detect.js', 'js/router.js', 'js/content.js', 'js/storage.js', 'js/i18n.js', 'js/sms.js', 'js/share.js', 'js/speech.js', 'js/ui.js', 'js/shell.js',
+const SHELL = ['./', 'css/styles.css', 'js/detect.js', 'js/router.js', 'js/content.js', 'js/storage.js', 'js/i18n.js', 'js/sms.js', 'js/share.js', 'js/speech.js', 'js/ui.js', 'js/view.js', 'js/shell.js',
   'js/voice.js',
   'js/pages/home.js',
   'js/pages/check.js',

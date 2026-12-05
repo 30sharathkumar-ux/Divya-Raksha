@@ -232,6 +232,7 @@
 
   function render() {
     state.flow++;
+    window.AuviraView.leave();
     app.stopShield();
     S.stopSpeaking();
     U.setTalking(false);
@@ -246,11 +247,17 @@
     void page.offsetWidth;
     page.classList.add('page-enter');
     app[fn](page, ...m.slice(1));
+    const heading = $('h1', page);
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      $('#route-announcement').textContent = heading.textContent;
+    }
     U.mountMascots(page);
     window.scrollTo({ top: 0 });
     const after = state.after;
     state.after = null;
-    if (after) setTimeout(after, 60);
+    if (after) window.AuviraView.delay(after, 60);
   }
 
   function renderChrome() {
@@ -268,7 +275,7 @@
     state.practice = null;
     renderChrome();
     render();
-    if (speak) setTimeout(() => toast(t('say_lang')), 80);
+    if (speak) window.AuviraView.delay(() => toast(t('say_lang')), 80);
   }
 
   // ---------- real-time risk ----------

@@ -52,7 +52,7 @@
     if (r.sender) facts.push([t('sms_lbl_sender'), `${r.sender} · ${t('sms_sender_' + r.senderType)}`]);
     const steps = t('sms_steps_' + (r.verdict === 'otp' ? 'otp' : r.verdict));
     return `
-      <div class="verdict ${cls}">
+      <div class="verdict ${cls}" ${cls === 'scam' ? 'role="alert"' : ''}>
         <div class="v-badge" aria-hidden="true">${icon(SMS_ICON[r.verdict])}</div>
         <div class="relative"><span class="cat">${icon('message')} SMS</span><h1>${esc(smsHeadline(r))}</h1><p>${esc(smsSub(r))}</p></div>
       </div>
@@ -109,16 +109,20 @@
     a.className = 'sms-alert ' + r.verdict;
     a.innerHTML = `
       <div class="sa-card">
-        <div class="sa-top"><span class="sa-ic">${icon(SMS_ICON[r.verdict])}</span><div><b>${r.verdict === 'otp' ? t('alert_otp_t') : t('alert_scam_t')}</b><small>${esc(sms.sender)}</small></div></div>
+        <div class="sa-top" role="alert"><span class="sa-ic">${icon(SMS_ICON[r.verdict])}</span><div><b>${r.verdict === 'otp' ? t('alert_otp_t') : t('alert_scam_t')}</b><small>${esc(sms.sender)}</small></div></div>
         <p class="sa-msg">“${esc(sms.text)}”</p>
         <p class="sa-why">${esc(smsSub(r))}</p>
         <div class="actions mt-14"><button class="btn light" data-a="open">${t('alert_open')}</button>${r.verdict !== 'safe' ? `<a class="btn red" href="tel:1930">${icon('phone')} 1930</a>` : ''}<button class="btn ghost-light" data-a="ok">${t('alert_ok')}</button></div>
       </div>`;
     a.hidden = false;
+    a.setAttribute('aria-modal', 'true');
+    a.setAttribute('aria-label', r.verdict === 'otp' ? t('alert_otp_t') : t('alert_scam_t'));
+    const close = () => { a.hidden = true; release(); };
+    const release = window.AuviraView.dialog(a, () => $('[data-a=ok]', a).click());
     navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 300]);
-    $('[data-a=ok]', a).onclick = () => (a.hidden = true);
+    $('[data-a=ok]', a).onclick = () => close();
     $('[data-a=open]', a).onclick = () => {
-      a.hidden = true;
+      close();
       $('#sms-text').value = sms.text;
       $('#sms-sender').value = sms.sender;
       checkSms(sms.text, sms.sender, { speak: false });
@@ -167,7 +171,7 @@
       <div class="sms-grid">
         <div class="card">
           <input id="sms-sender" class="sms-input" placeholder="${esc(t('sms_sender_ph'))}" aria-label="${esc(t('sms_lbl_sender'))}">
-          <textarea id="sms-text" class="story mt-10" placeholder="${esc(t('sms_text_ph'))}"></textarea>
+          <textarea id="sms-text" aria-label="${esc(t('sms_text_ph'))}" class="story mt-10" placeholder="${esc(t('sms_text_ph'))}"></textarea>
           <div id="sms-live" class="live"></div>
           <div class="actions mt-12">
             <button class="btn primary" id="sms-go">${icon('shield')} ${t('sms_check')}</button>
@@ -200,18 +204,14 @@
       const r = SG.analyzeSms(v, $('#sms-sender').value.trim());
       liveBadge($('#sms-live'), r.verdict, smsHeadline(r), smsReasons(r)[0] || (r.verdict === 'otp' ? smsSub(r).split('. ')[0] : ''));
     };
-    let smsTimer = null;
-    ['input', 'change'].forEach((ev) => {
-      $('#sms-text').addEventListener(ev, () => {
-        clearTimeout(smsTimer);
-        smsTimer = setTimeout(smsLive, 150);
-      });
-      $('#sms-sender').addEventListener(ev, () => {
-        clearTimeout(smsTimer);
-        smsTimer = setTimeout(smsLive, 150);
-      });
-    });
-    $('#sms-text').addEventListener('paste', () => setTimeout(() => {
+    const SMS_DEBOUNCE_MS = 150;
+    const updateRisk = window.AuviraView.debounce(smsLive, SMS_DEBOUNCE_MS);
+    for (const input of [$('#sms-text'), $('#sms-sender')]) {
+      input.addEventListener('input', updateRisk);
+      input.addEventListener('change', updateRisk);
+    }
+    window.AuviraView.onLeave(() => clearInterval(demoTimer));
+    $('#sms-text').addEventListener('paste', () => window.AuviraView.delay(() => {
       smsLive();
       const v = $('#sms-text').value.trim();
       if (v) checkSms(v, $('#sms-sender').value.trim());
@@ -253,7 +253,7 @@
       state.shared = null;
       $('#sms-text').value = s.text;
       $('#sms-sender').value = s.sender || '';
-      setTimeout(() => checkSms(s.text, s.sender), 200);
+      window.AuviraView.delay(() => checkSms(s.text, s.sender), 200);
     }
   }
 
