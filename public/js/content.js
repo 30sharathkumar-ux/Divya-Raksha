@@ -118,5 +118,5 @@
     return lang === 'en' ? PRACTICE_EN : PRACTICE;
   }
 
-  window.PPContent = { LIBRARY, PRACTICE, SOS_STEPS, library, practice };
+  window.AuviraContent = { LIBRARY, PRACTICE, SOS_STEPS, library, practice };
 })();

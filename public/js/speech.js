@@ -155,7 +155,7 @@
     };
   }
 
-  window.PadhSpeech = {
+  window.AuviraSpeech = {
     supported: !!Rec,
     ttsSupported: !!window.speechSynthesis,
     speak,

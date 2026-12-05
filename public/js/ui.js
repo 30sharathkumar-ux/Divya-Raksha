@@ -245,5 +245,5 @@
       <circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${col}"/></svg>`;
   }
 
-  window.PadhUI = { mountMascots, setTalking, avatar, escapeHtml, storyArt, Wave, gauge, countUp, confetti, sparkline };
+  window.AuviraUI = { mountMascots, setTalking, avatar, escapeHtml, storyArt, Wave, gauge, countUp, confetti, sparkline };
 })();
