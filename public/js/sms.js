@@ -1,5 +1,5 @@
 /*
- * Auvira - SMS guard.
+ * Divya Raksha - SMS guard.
  * Reads the text of one SMS (and optionally its sender) and decides:
  *   'otp'        - a real-looking OTP SMS: never share it; if it is for a payment
  *                  you did not start, someone is trying to take your money

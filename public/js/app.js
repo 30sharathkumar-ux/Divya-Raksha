@@ -21,7 +21,7 @@
     $$('.lang-select').forEach((s) => (s.onchange = () => setLang(s.value)));
     window.addEventListener('hashchange', render);
     if (!S.supported) unsupported();
-    // Installable app (PWA) + "Share to Auvira" from the SMS app.
+    // Installable app (PWA) + "Share to Divya Raksha" from the SMS app.
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();

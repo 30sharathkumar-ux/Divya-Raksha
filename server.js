@@ -1,6 +1,6 @@
 'use strict';
 /*
- * Auvira server: serves the web app and a tiny JSON API that keeps an
+ * Divya Raksha server: serves the web app and a tiny JSON API that keeps an
  * anonymous count of which scam types people are reporting (no text, no
  * phone numbers, no personal data is stored).
  * No dependencies, no API keys required.
@@ -266,7 +266,7 @@ const server = http.createServer(async (req, res) => {
 server.on('close', flush);
 if (require.main === module) {
   for (const signal of ['SIGTERM', 'SIGINT']) process.once(signal, () => server.close());
-  server.listen(PORT, () => console.log(`Auvira running at http://localhost:${PORT}`));
+  server.listen(PORT, () => console.log(`Divya Raksha running at http://localhost:${PORT}`));
 }
 
 module.exports = { server };

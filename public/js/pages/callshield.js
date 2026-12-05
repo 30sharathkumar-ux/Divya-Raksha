@@ -54,7 +54,7 @@
       }, DEMO_WORD_MS);
       return;
     }
-    // Speak first, then listen, so Auvira doesn't hear itself.
+    // Speak first, then listen, so Divya Raksha doesn't hear itself.
     const session = shield;
     await talk(t('sh_say_start'));
     if (shield !== session) return;

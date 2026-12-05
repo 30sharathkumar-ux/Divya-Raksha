@@ -1,5 +1,5 @@
 /*
- * Auvira - writes the message a person sends to family on WhatsApp/SMS.
+ * Divya Raksha - writes the message a person sends to family on WhatsApp/SMS.
  * It is a real, readable message ("Hi, this is Sunita… someone tried to scam me…
  * they claimed to be police… the app says it's a scam… I'm fine / please call me"),
  * not a copy of the raw text. The original text is only added if the person asks,

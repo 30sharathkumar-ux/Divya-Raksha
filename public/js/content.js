@@ -1,4 +1,4 @@
-/* Auvira - learning content: scam library, practice calls, emergency steps. */
+/* Divya Raksha - learning content: scam library, practice calls, emergency steps. */
 (function () {
   'use strict';
 

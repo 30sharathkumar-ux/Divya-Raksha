@@ -1,5 +1,5 @@
 /*
- * Auvira - thin wrapper around the browser Web Speech API.
+ * Divya Raksha - thin wrapper around the browser Web Speech API.
  * Speech-to-text: SpeechRecognition (Chrome / Edge / Android Chrome).
  * Text-to-speech: speechSynthesis.
  * No API keys needed.

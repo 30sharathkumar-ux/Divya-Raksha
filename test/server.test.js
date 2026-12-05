@@ -31,7 +31,7 @@ const j = async (p, opts = {}) => {
 test('serves the app shell', async () => {
   const res = await fetch(base + '/');
   assert.equal(res.status, 200);
-  assert.match(await res.text(), /Auvira/);
+  assert.match(await res.text(), /Divya Raksha/);
 });
 
 test('trends include demo data sorted by count', async () => {

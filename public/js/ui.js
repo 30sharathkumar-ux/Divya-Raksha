@@ -2,7 +2,7 @@
 (function () {
   'use strict';
 
-  // ---------- Peeku: Auvira's guardian (a minimal owl who "peeks" at scams) ----------
+  // ---------- Peeku: Divya Raksha's guardian (a minimal owl who "peeks" at scams) ----------
   const MASCOT = `
 <svg class="peeku" viewBox="0 0 120 124" role="img" aria-label="Peeku">
   <ellipse cx="60" cy="117" rx="30" ry="4" fill="#0E1330" opacity=".08"/>

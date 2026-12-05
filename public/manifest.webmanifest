@@ -1,6 +1,6 @@
 {
-  "name": "Auvira — voice scam guard",
-  "short_name": "Auvira",
+  "name": "Divya Raksha — voice scam guard",
+  "short_name": "Divya Raksha",
   "description": "Voice assistant that checks calls and SMS for scams, in 6 Indian languages.",
   "start_url": "./#/",
   "scope": "./",

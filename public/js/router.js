@@ -1,5 +1,5 @@
 /*
- * Auvira - voice intent router.
+ * Divya Raksha - voice intent router.
  * Turns anything the person says on any page into where to go / what to do.
  * Hindi, Hinglish and English. Runs in the browser and in Node (tested).
  */
@@ -79,11 +79,11 @@
     if (any(n, CAPABILITY)) return { intent: 'capability', route: null, text };
     if (any(n, HOME) && wc <= 4) return { intent: 'home', route: '/', text };
 
-    // "I'm on a call right now" -> Live Call Shield; "what is Auvira" -> About.
+    // "I'm on a call right now" -> Live Call Shield; "what is Divya Raksha" -> About.
     if (any(n, ['call shield', 'live call', 'shield', 'शील्ड', 'कॉल चल रही', 'कॉल पर हूँ', 'कॉल पर हूं', 'अभी कॉल', 'इस कॉल को सुनो', 'कॉल सुनो', 'listen to this call', 'on a call', 'on call now'])) {
       return { intent: 'shield', route: '/shield', text };
     }
-    if (wc <= 6 && any(n, ['about', 'auvira kya hai', 'auvira क्या है', 'ये ऐप क्या है', 'यह ऐप क्या है', 'what is auvira', 'references', 'sources'])) {
+    if (wc <= 6 && any(n, ['about', 'divya raksha kya hai', 'divya raksha क्या है', 'ये ऐप क्या है', 'यह ऐप क्या है', 'what is divya raksha', 'references', 'sources'])) {
       return { intent: 'about', route: '/about', text };
     }
     const narrative = any(n, NARRATIVE);

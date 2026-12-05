@@ -54,5 +54,5 @@ test('Live Call Shield and About commands', () => {
   assert.equal(R.route('call shield').intent, 'shield');
   assert.equal(R.route('अभी कॉल चल रही है, इसे सुनो').intent, 'shield');
   assert.equal(R.route('listen to this call').intent, 'shield');
-  assert.equal(R.route('what is Auvira').intent, 'about');
+  assert.equal(R.route('what is Divya Raksha').intent, 'about');
 });

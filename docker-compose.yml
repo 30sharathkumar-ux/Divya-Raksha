@@ -1,5 +1,5 @@
 services:
-  auvira:
+  divya-raksha:
     build: .
     ports:
       - "${PORT:-3000}:3000"

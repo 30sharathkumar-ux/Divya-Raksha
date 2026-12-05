@@ -25,7 +25,7 @@
     ['target', 'Practice by voice', 'Hear real-sounding calls and answer “scam” or “safe”.'],
     ['bell', 'Weekly alerts', 'Which scams people report this week — only the type is counted.'],
     ['life', 'SOS help', 'First-hour steps if money is lost: 1930, bank, cybercrime.gov.in.'],
-    ['download', 'Installable app', 'Install on Android; share any SMS straight into Auvira.'],
+    ['download', 'Installable app', 'Install on Android; share any SMS straight into Divya Raksha.'],
     ['lock', 'Private by design', 'Checks run on the phone; no paid APIs; nothing is recorded.'],
   ];
 
@@ -33,7 +33,7 @@
   function pageAbout(el) {
     el.innerHTML = `
       <div class="page-head"><span class="eyebrow">${icon('info')} ${esc(t('about_eyebrow'))}</span><h1>${esc(t('about_h1'))}</h1>
-        <p class="lead">Auvira lets anyone describe a strange call or message by voice — in Hindi, English, Marathi, Bengali, Tamil or Telugu — and hear in seconds if it’s a scam, why, and what to do. Mascot: Peeku, the owl who listens for you.</p></div>
+        <p class="lead">Divya Raksha lets anyone describe a strange call or message by voice — in Hindi, English, Marathi, Bengali, Tamil or Telugu — and hear in seconds if it’s a scam, why, and what to do. Mascot: Peeku, the owl who listens for you.</p></div>
       <h2>The problem</h2>
       <div class="grid g3 mt-14">
         <div class="stat"><div class="n alert-ink">₹22,845 cr</div><div class="l">lost to cyber fraud in 2024, up 206% <small>MHA in Parliament [1][2]</small></div></div>
@@ -46,10 +46,10 @@
       <h2 class="section">Who it’s for</h2>
       <p class="lead">Older parents and grandparents (about 15 crore Indians are 60+ [6]), people more at ease in their own language, first-time smartphone users, and their families. Every one of India’s 100 crore+ phones receives these calls and SMS [5].</p>
       <h2 class="section">What it depends on</h2>
-      <p class="lead">Browser speech recognition and the phone’s voices (free). Scam detection is Auvira’s own explainable rules — no AI model, no paid API key. If browser speech ever becomes costly or stops, Auvira can switch to open Indian-language speech models (AI4Bharat, Bhashini); typing and on-screen text always work.</p>
+      <p class="lead">Browser speech recognition and the phone’s voices (free). Scam detection is Divya Raksha’s own explainable rules — no AI model, no paid API key. If browser speech ever becomes costly or stops, Divya Raksha can switch to open Indian-language speech models (AI4Bharat, Bhashini); typing and on-screen text always work.</p>
       <h2 class="section">References</h2>
       <ol class="refs">${REFS.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ${icon('ext')}</a><small>${esc(r.s)}</small></li>`).join('')}</ol>
-      <p class="muted text-14 mt-16">Auvira gives guidance based on known scam patterns, not legal advice. If money was lost, call 1930 immediately.</p>`;
+      <p class="muted text-14 mt-16">Divya Raksha gives guidance based on known scam patterns, not legal advice. If money was lost, call 1930 immediately.</p>`;
   }
 
   Object.assign(app, { pageAbout });

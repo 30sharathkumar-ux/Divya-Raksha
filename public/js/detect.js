@@ -1,5 +1,5 @@
 /*
- * Auvira - scam detector.
+ * Divya Raksha - scam detector.
  *
  * Takes what a person SAID about a call / SMS / message (Hindi, Hinglish or
  * English, as produced by speech recognition) and returns:

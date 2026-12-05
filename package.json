@@ -1,5 +1,5 @@
 {
-  "name": "auvira",
+  "name": "divya-raksha",
   "version": "1.0.0",
   "description": "Voice-first scam checker: describe a suspicious call or message in your own words and hear in seconds if it is a scam and what to do.",
   "main": "server.js",

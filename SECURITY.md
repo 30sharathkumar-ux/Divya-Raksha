@@ -2,9 +2,9 @@
 
 ## What leaves the device
 
-Auvira uses local rules to analyse a story or SMS. A report sends the category and verdict to the counter. The server adds a timestamp and discards other fields. It stores no phone numbers, names, SMS bodies, OTPs, transcripts or audio in the report file. Seeded examples carry a demo marker.
+Divya Raksha uses local rules to analyse a story or SMS. A report sends the category and verdict to the counter. The server adds a timestamp and discards other fields. It stores no phone numbers, names, SMS bodies, OTPs, transcripts or audio in the report file. Seeded examples carry a demo marker.
 
-Auvira makes no audio recordings. Speech recognition uses the browser's speech service, which may process audio remotely. The microphone level test briefly opens a device stream. Leaving the page stops recognition, tracks and animations. People can use the typed, pasted and example flows without granting microphone permission.
+Divya Raksha makes no audio recordings. Speech recognition uses the browser's speech service, which may process audio remotely. The microphone level test briefly opens a device stream. Leaving the page stops recognition, tracks and animations. People can use the typed, pasted and example flows without granting microphone permission.
 
 ## Data on a shared device
 

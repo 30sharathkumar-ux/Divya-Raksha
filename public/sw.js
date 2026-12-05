@@ -1,4 +1,4 @@
-/* Auvira service worker: makes the app installable and usable offline
+/* Divya Raksha service worker: makes the app installable and usable offline
  * (network first, cached copy as fallback). */
 const CACHE = 'auvira-v8';
 const SHELL = [

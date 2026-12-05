@@ -1,4 +1,4 @@
-# Auvira: Voice-First Fraud Shield for India
+# Divya Raksha: Voice-First Fraud Shield for India
 
 [![CI](https://github.com/namannaitik34/auvira/actions/workflows/ci.yml/badge.svg)](https://github.com/namannaitik34/auvira/actions/workflows/ci.yml) [![Licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
@@ -8,12 +8,12 @@ Describe a suspicious call, paste a message or try a sample. Peeku, the voice as
 
 **Fraud Shield: Fighting AI-Powered Scams** targets two moments before someone gives away money or personal information.
 
-| Stage | How Auvira helps |
+| Stage | How Divya Raksha helps |
 | --- | --- |
-| Approach | A person screens a suspicious call, SMS or WhatsApp message. Auvira checks the description for impersonation, payment demands, OTP requests and deceptive links. |
+| Approach | A person screens a suspicious call, SMS or WhatsApp message. Divya Raksha checks the description for impersonation, payment demands, OTP requests and deceptive links. |
 | Hook | During a speakerphone call, Live Call Shield checks the developing transcript for pressure tactics that provoke panic, urgency or secrecy. A warning offers an immediate way to hang up, call 1930 or ask family for help. |
 
-Scenarios cover digital arrest, fake CBI or police officers, courier and parcel threats, KYC and bank impersonation, false job and investment offers, and family emergencies using a familiar or cloned voice. Auvira recognises the **story and the request**. A familiar voice alone cannot establish the speaker's identity.
+Scenarios cover digital arrest, fake CBI or police officers, courier and parcel threats, KYC and bank impersonation, false job and investment offers, and family emergencies using a familiar or cloned voice. Divya Raksha recognises the **story and the request**. A familiar voice alone cannot establish the speaker's identity.
 
 Older adults and first-time smartphone users can start with one large microphone orb. Students and job seekers can paste a suspicious offer without entering payment details. For someone scared or rushed, the spoken verdict comes first, followed by a reason, an action and one-tap access to 1930.
 
@@ -25,9 +25,9 @@ From the repository root with Node.js 22 and npm installed, run:
 npm start
 ```
 
-Open [the local app](http://localhost:3000). Auvira has **zero npm dependencies**, requires no API key and has no frontend build step. Chrome and Edge support the voice flow on compatible devices. Typing, pasting, example stories and the demo call work without microphone access.
+Open [the local app](http://localhost:3000). Divya Raksha has **zero npm dependencies**, requires no API key and has no frontend build step. Chrome and Edge support the voice flow on compatible devices. Typing, pasting, example stories and the demo call work without microphone access.
 
-## Using Auvira
+## Using Divya Raksha
 
 | Action | What happens |
 | --- | --- |
@@ -102,7 +102,7 @@ Desktop and mobile Chromium checks covered 28 route and dialog views at 1280px a
 
 ## Privacy and data handling
 
-Auvira records no audio files. Pasted SMS is analysed on the device. The report API stores a scam category, verdict and server timestamp, with up to 50,000 reports. The browser keeps up to 30 checked stories, the selected language and an optional composer name. Clearing History removes saved stories. Older installations migrate their local preferences and history on the next visit.
+Divya Raksha records no audio files. Pasted SMS is analysed on the device. The report API stores a scam category, verdict and server timestamp, with up to 50,000 reports. The browser keeps up to 30 checked stories, the selected language and an optional composer name. Clearing History removes saved stories. Older installations migrate their local preferences and history on the next visit.
 
 Browser speech recognition may send audio to the browser vendor. Opening WhatsApp or SMS with a prepared message hands its contents to that service. The share target uses a navigation query, which can reach the hosting provider on a first visit before the service worker takes control. [Privacy details and security reporting](SECURITY.md)
 
@@ -151,4 +151,4 @@ Fresh stores have illustrative counts by default. Set `SEED_DEMO=false` before t
 
 ## Licence
 
-Auvira is available under the [MIT licence](LICENSE).
+Divya Raksha is available under the [MIT licence](LICENSE).
