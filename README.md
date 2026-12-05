@@ -1,149 +1,154 @@
-# Auvira · Auvira — voice-first scam checker
+# Auvira: Voice-First Fraud Shield for India
 
-**Theme:** Everyday access for all
+[![CI](https://github.com/namannaitik34/auvira/actions/workflows/ci.yml/badge.svg)](https://github.com/namannaitik34/auvira/actions/workflows/ci.yml) [![Licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-**Live demo:** https://namannaitik34.github.io/auvira/ (open in Chrome or Edge and allow the microphone)
+Describe a suspicious call, paste a message or try a sample. Peeku, the voice assistant, explains which signs it found and reads the next step aloud. [Try the live demo](https://namannaitik34.github.io/auvira/)
 
-Got a strange call, SMS or WhatsApp? **Tell Auvira what happened, in your own words, by voice** — in **Hindi, English, Marathi, Bengali, Tamil or Telugu** (Hinglish works too). In seconds Peeku tells you, out loud and in your language, whether it is a scam, **why**, and **exactly what to do next** — with one tap to call the 1930 cyber-fraud helpline or warn your family on WhatsApp.
+## Challenge alignment
 
-## Six languages
+**Fraud Shield: Fighting AI-Powered Scams** targets two moments before someone gives away money or personal information.
 
-| | Hindi | English | Marathi | Bengali | Tamil | Telugu |
-|---|---|---|---|---|---|---|
-| Speak & be understood (speech recognition) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Peeku replies aloud | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Scam detection keywords | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Verdict, reasons, steps, SOS, all screens | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Scam guide & practice stories | ✅ | ✅ | Hindi | English | English | English |
+| Stage | How Auvira helps |
+| --- | --- |
+| Approach | A person screens a suspicious call, SMS or WhatsApp message. Auvira checks the description for impersonation, payment demands, OTP requests and deceptive links. |
+| Hook | During a speakerphone call, Live Call Shield checks the developing transcript for pressure tactics that provoke panic, urgency or secrecy. A warning offers an immediate way to hang up, call 1930 or ask family for help. |
 
-- Pick a language from the chips on the home page or the menu — or **just say it**: *“Tamil mein baat karo”*, *“switch to Bengali”*, *“తెలుగు”*.
-- The choice is remembered on the device. Spoken replies use the browser's voice for that language (`hi-IN`, `en-IN`, `mr-IN`, `bn-IN`, `ta-IN`, `te-IN`); if a phone has no voice installed for a language, the text is still shown.
-- `test/i18n.test.js` checks every language has every core string, that each language's example stories are flagged as scams, and that each language's suggested phrases route to the right page.
-- Regional translations were written for this prototype; a native-speaker review is the first step before launch.
+Scenarios cover digital arrest, fake CBI or police officers, courier and parcel threats, KYC and bank impersonation, false job and investment offers, and family emergencies using a familiar or cloned voice. Auvira recognises the **story and the request**. A familiar voice alone cannot establish the speaker's identity.
 
-## The problem
+Older adults and first-time smartphone users can start with one large microphone orb. Students and job seekers can paste a suspicious offer without entering payment details. For someone scared or rushed, the spoken verdict comes first, followed by a reason, an action and one-tap access to 1930.
 
-- Phone scams — fake police "digital arrest" calls, KYC-expiry SMS, "your son had an accident" calls, electricity-cut threats, "money sent by mistake" UPI tricks — hit people who are least able to check: elderly parents, first-time smartphone users, people who don't read English SMS.
-- Scammers win by **panic and speed**. The victim has seconds, can't type a question into Google, and is often told "don't tell anyone".
-- These people can *describe* what happened perfectly well — out loud. That's why the product is voice-first: speaking is the only input they'd actually use in that moment.
+## Run locally
 
-## Run it
+From the repository root with Node.js 22 and npm installed, run:
 
-```bash
-docker compose up
+```sh
+npm start
 ```
 
-Open **http://localhost:3000** in **Chrome or Edge** and allow the microphone.
+Open [the local app](http://localhost:3000). Auvira has **zero npm dependencies**, requires no API key and has no frontend build step. Chrome and Edge support the voice flow on compatible devices. Typing, pasting, example stories and the demo call work without microphone access.
 
-- No API keys and no `.env` needed (`.env.example` lists the only optional settings).
-- No mic? Tap any **“try saying”** suggestion or example — it plays through the listening screen like live speech, so every flow works without a microphone. You can also type.
-- Without Docker (Node 22+): `node server.js` — no npm dependencies.
-- Static hosting works too (the live demo runs on GitHub Pages from the `gh-pages` branch, built from `public/`); without the server, the Alerts board keeps its counts on the device.
-- Tests: `npm test`
+## Using Auvira
 
-## A voice assistant first — every page, one question away
+| Action | What happens |
+| --- | --- |
+| Describe a call or message | Peeku gives a verdict, explains the signals and may ask a yes/no follow-up. Recent story checks can be replayed or cleared in History. |
+| Paste or share an SMS | SMS Guard identifies suspicious links, installation requests, OTPs, payment amounts and merchants. Android browsers that support the installed PWA share target can receive a message from the system share sheet. |
+| Start Live Call Shield | The microphone listens to a call on speaker. The risk meter and transcript update as words arrive. Try the demo call to see a warning without placing a call. |
+| Open Learn or Practice | Ten scam guides explain the tactics. Practice reads sample calls and asks the person to decide whether they are suspicious. |
+| Ask family for help | An editable message offers a short explanation, a warning or a request for help. The person chooses the recipient in their messaging app. |
+| Open Alerts or SOS | Alerts summarises the past seven days. SOS offers the helpline, reporting links and recovery steps. |
 
-Auvira is built around **Peeku, a voice assistant**. On the first page there is just one big glowing orb: **tap it and say anything**. Peeku works out what you mean and takes you there — no menus to learn.
+The interface supports English, Hindi, Marathi, Bengali, Tamil and Telugu, with Indian speech locales for all six. Recognition and available speaking voices depend on the browser and device. Extended guides and practice stories use Hindi for Marathi readers and English for Bengali, Tamil and Telugu readers. The language selector and spoken language commands both update the document language.
 
-| You say (examples in Hindi / English — works the same in all six languages) | Peeku does |
-|---|---|
-| *“मुझे एक कॉल आया, बोला मैं पुलिस से हूँ, पैसे भेजो”* | Checks it → **Result** page, verdict spoken aloud |
-| *“ओटीपी क्या होता है?”* · *“explain KYC scam”* | Opens that scam in the **Scam guide** and explains it |
-| *“आजकल कौन से धोखे चल रहे हैं?”* | **Alerts** — what people are reporting this week |
-| *“मुझे धोखा पहचानना सिखाओ”* | **Practice** — Peeku reads calls aloud, you answer “धोखा” or “सही” |
-| *“मेरे पैसे कट गए”* · *“मैंने OTP बता दिया”* | **Help / SOS** — call 1930 now, then 4 more steps, read aloud |
-| *“मेरी पिछली जाँच दिखाओ”* | **History** (saved only on this phone) |
-| *“तुम क्या कर सकते हो?”* | Explains what it can do |
+## Architecture
 
-A floating mic bar on **every other page** means you can always just ask again. While listening, a full-screen overlay shows a living orb, a voice waveform and your words in real time; it stops by itself when you pause.
+```mermaid
+flowchart TD
+    Input["Voice, typed story or shared SMS"] --> Browser["Browser shell and selected page"]
+    Browser --> Rules["Local intent, scam and SMS rules"]
+    Rules --> Result["Spoken verdict, reasons and next steps"]
+    Browser --> Local["Local preferences and check history"]
+    Result -->|Category and verdict| API["Optional Node HTTP API"]
+    API --> Counts["Bounded report file"]
+    Counts --> Board["Seven-day trends"]
+    Browser -->|Static hosting or offline| Offline["On-device report board"]
+    Result -->|User chooses to share| Family["Editable family message"]
+```
 
-### Pages
+The classic scripts load in the order listed in `public/index.html`. Each page creates its DOM when the router selects it. API and offline boards share their counting logic. User input and transcripts stay out of report payloads.
 
-1. **Assistant (home)** — the orb, a type-instead box, “try saying” suggestions, quick cards, recent checks.
-2. **Check a call** — describe what happened by voice (or type), plus real-world examples.
-3. **Result** — 🚨 scam / ⚠️ careful / ✅ no clear signs, the scam type, *why* in plain Hindi, numbered steps, a yes/no follow-up question answered by voice, one-tap **1930** call and **WhatsApp to family**.
-4. **Scam guide** — 10 common scams; each has its own page: how it works, the truth, what to do, 🔊 listen.
-5. **Practice** — 8 real-sounding calls and messages; answer by voice; instant spoken feedback and a score.
-6. **Alerts** — this week's most-reported scam types (only the type is counted — never what you said).
-7. **History** — your past checks, stored only in your browser.
-8. **Help / SOS** — what to do in the first hour after losing money.
+## Folder structure
 
-## Live Call Shield (real time)
+```text
+public/
+  index.html, css/styles.css        Application shell and responsive styles
+  js/app.js, shell.js, view.js      Startup, navigation and page cleanup
+  js/pages/                        Page controllers and family message composer
+  js/voice.js, speech.js, ui.js     Voice controls, browser speech and waveform
+  js/detect.js, router.js, sms.js   Rules for stories, voice intents and SMS
+  js/content.js, i18n.js, share.js  Guides, translations and family messages
+  js/storage.js, reports.js        Validated local data and trend calculations
+  sw.js, manifest.webmanifest      Offline shell and installed-app share target
+server.js                          Static hosting, HTTP API and disk persistence
+test/                              Node tests and shared scam scenarios
+scripts/lint.js                    Syntax and offline asset checks
+.github/workflows/ci.yml           Node 22 checks on every push and pull request
+```
 
-On a suspicious call? Put it on speaker, open **Call Shield** (or say *"call shield"* / *"अभी कॉल चल रही है"*) and tap **Start shield**. Auvira transcribes the caller live and re-checks every sentence against the scam patterns in 6 languages. A risk meter rises as red flags appear (claims to be police/CBI, arrest threats, "keep it secret", "transfer money"…); the moment it becomes a scam, the screen turns red, the phone vibrates and Peeku says *"Stop! This is a scam call. Hang up now."* — with one tap to 1930 or to warn the family. Nothing is recorded. A **demo scam call** button shows it without a mic.
+## How the six criteria are addressed
 
-**Real-time checks everywhere:** the SMS box and the call-description box show a live risk badge as you type or paste; pasting an SMS runs the full check instantly.
+| Criterion | Implementation |
+| --- | --- |
+| Problem alignment | Approach screening, in-call pressure warnings and one-tap help shorten the path from suspicion to action. |
+| Code quality | Page controllers share documented browser helpers. The same trend calculation drives the API and the static demo. |
+| Security | The server confines files to the public directory, sets a restrictive CSP and validates JSON reports. Text is escaped or assigned with DOM text APIs. |
+| Efficiency | Counts appear immediately in memory. Writes are batched every three seconds while dirty and flushed on graceful shutdown. Trend results expire when the next report leaves the week or a new report arrives. Gzip representations are reused per file version. |
+| Testing | The suite covers scam and genuine messages, six-language routing, storage migration, the report cap, HTTP errors, caching and shutdown persistence. |
+| Accessibility | Spoken and typed entry, keyboard focus management, named dialogs, urgent announcements, contrast adjustments and reduced motion support several ways to use the same flow. |
 
-## SMS & OTP guard
+## Accessibility statement
 
-Open **SMS जाँच / SMS guard**, or just say *“SMS जाँचो”*.
+A keyboard user can skip to main content, follow focus to a new page heading and use Tab or Shift+Tab inside dialogs. Escape dismisses the listening overlay, family composer or scam warning and returns focus to the opener. Urgent scam warnings use an alert region. The reduced-motion preference stops decorative animations and shows a static listening waveform.
 
-- **Share any SMS straight into the app (Android).** Install Auvira from Chrome (it's a PWA), long-press a message in your SMS app → **Share** → **Auvira**. It's checked instantly and Peeku reads out the verdict. (Web Share Target, `public/manifest.webmanifest`.)
-- **Paste** a copied SMS with one tap, type it, or **read it aloud**.
-- **OTP guard:** finds the OTP (shown masked, e.g. `••••13`), the **amount** and the **merchant**, and warns: *“This OTP is for a payment of ₹24,999 to FLIPKART. If you did not start this payment, someone is trying to take your money.”* Login OTPs get a login warning.
-- **Phishing checks:** `.apk` app files, short links (bit.ly…), odd domains (.xyz, .top…), number-only links, “bank/KYC” messages sent from ordinary mobile numbers, scare-you-into-clicking links, OTP messages that ask you to share the code — plus every call-scam pattern (KYC, electricity, lottery…).
-- **Alerts:** dangerous SMS and payment OTPs pop a full-screen red/violet alert with voice and vibration, plus one-tap **1930** and **report on Sanchar Saathi (Chakshu)**.
-- **Live SMS guard demo:** a phone-style inbox where sample SMS arrive and suspicious ones trigger the alert — clearly labelled as a demo.
-- **Privacy:** the SMS is analysed on the device (`public/js/sms.js`); only the scam *type* is counted for the Alerts board.
+Desktop and mobile Chromium checks covered 28 route and dialog views at 1280px and 390px. Nine additional interaction states included OTP and scam alerts, a suspicious follow-up, the practice response and the family composer. Rendered text and element bounds matched the original in the 28 compared views. Automated contrast and accessible-name checks passed in the sampled views. Native screen-reader and regional-language voice testing remain important before rollout.
 
-> **Why share/paste and not automatic?** Browsers cannot read your SMS inbox — on any phone. Automatic scanning of every incoming SMS needs a native Android app with SMS permission (which Google Play restricts). The analyzer is ready for that: the same `sms.js` would run inside the Android companion app — that's the next step on the roadmap.
+| Adjusted element | Colour adjustment for WCAG AA text contrast |
+| --- | --- |
+| Red action buttons, mobile SOS pill and active scam meter | Background changed from `#e5484d` to `#d24247` for white text. |
+| Scam result panel | Background changed from `#e5484d` to `#c13d41` for the smaller verdict text. |
+| SOS panel and red warning dialogs | Background changed from `#e5484d` to `#b4393d` so white text on translucent buttons remains legible. |
+| Sidebar SOS subtitle and suspicious verdict text | The existing dark red now renders at full opacity. |
+| Warning dialog sender or category | White text opacity increased from 75% to 86% on red and 79% on the indigo OTP panel. |
 
-## Scams it recognises
+## Privacy and data handling
 
-Fake police / “digital arrest” · fake KYC / account block · OTP / PIN requests · family-emergency calls · electricity-cut threats · lottery / KBC prizes · UPI collect / “sent by mistake” refunds · work-from-home task jobs · “double your money” investments · screen-sharing apps (AnyDesk, TeamViewer).
+Auvira records no audio files. Pasted SMS is analysed on the device. The report API stores a scam category, verdict and server timestamp, with up to 50,000 reports. The browser keeps up to 30 checked stories, the selected language and an optional composer name. Clearing History removes saved stories. Older installations migrate their local preferences and history on the next visit.
 
-## When things go wrong
+Browser speech recognition may send audio to the browser vendor. Opening WhatsApp or SMS with a prepared message hands its contents to that service. The share target uses a navigation query, which can reach the hosting provider on a first visit before the service worker takes control. [Privacy details and security reporting](SECURITY.md)
 
-| Situation | What Auvira does |
-|---|---|
-| Mixed Hindi / English / Hinglish (“officer ne video call kiya”) | Keywords in Devanagari **and** Latin script for every rule; Latin words match whole words only |
-| Recogniser spelling differences (nukta, chandrabindu) | Text normalised before matching (`फ़ोन = फोन`, `हाँ = हां`) |
-| Too little detail (“फ़ोन आया था”) | Peeku asks for more; the next recording is added to what was already said |
-| Something it doesn't understand | Says so and suggests what to ask; never guesses silently |
-| Unclear case | Asks one yes/no follow-up by voice; “पता नहीं”/unclear answers are re-asked once, then buttons |
-| Nothing heard / noisy room | Prompts to hold the phone closer after 15 s; the text box always works as a fallback |
-| Recogniser mishears | The words stay editable in the text box; “जाँचो” re-checks |
-| Mic blocked / no mic / no internet for speech | Clear Hindi + English banner; typing and examples still work |
-| Browser without speech recognition | Banner asks for Chrome/Edge; typing and examples still work |
+## Testing and coverage
 
-## How detection works
+```sh
+npm run lint
+npm test
+npm run test:coverage
+```
 
-`public/js/detect.js` is an explainable rule engine: each scam type has weighted signals (e.g. “claims to be police/CBI”, “threatens arrest”, “links Aadhaar to a crime”), plus general red flags (asks for money, OTP/PIN, urgency, secrecy, threats, links). Asking for OTP/PIN or a screen-sharing app is decisive on its own. Every reason shown to the user comes from the rule that fired, so the app can always say **why**. It runs offline in the browser, needs no API key, and every rule is unit-tested (`test/detect.test.js`).
+Lint checks JavaScript syntax, script order and offline shell assets. Tests use the built-in Node runner, temporary data directories and ephemeral HTTP ports. On Node 22.23.5, **101 tests passed**. Coverage for the application scripts loaded by the Node suite was **91.68% of lines, 85.41% of branches and 80.72% of functions**. The server reached 96.69% line coverage, the story detector 99.64% and the SMS analyser 98.40%. The separate Chromium checks exercise browser-only pages outside these coverage totals.
 
-## Tech
+## Deployment
 
-- Frontend: plain HTML/CSS/JS, no build step. Speech: browser **Web Speech API** (`hi-IN`) for recognition and speech.
-- Languages: `public/js/i18n.js` (all UI text, spoken replies, reasons and steps in 6 languages).
-- Voice routing: `public/js/router.js` maps anything said to an intent (check, learn + topic, practice, alerts, history, SOS, help, home), tested in `test/router.test.js`.
-- Backend: Node.js standard library only — serves the app and an anonymous counter for the Alerts board (`storage/reports.json`, a Docker volume).
+For a Node deployment, run one server process with a writable persistent `DATA_DIR`. The default is `storage/`. Set `PORT` as needed and serve public traffic over HTTPS for microphone and service-worker access. To use a local environment file with Node 22, copy `.env.example` to `.env`, edit it and run:
 
-| Method | Path | Purpose |
-|---|---|---|
-| GET | `/api/trends` | Scam types reported in the last 7 days |
-| POST | `/api/reports` | Count one check (`category`, `verdict` only) |
-| POST | `/api/reset-demo` | Restore demo counts |
+```sh
+node --env-file=.env server.js
+```
 
-## Limits and next steps
+The Dockerfile uses Node 22 Alpine and runs as the unprivileged Node user. With Docker Engine and Compose running, the following starts the service with a persistent named volume:
 
-- Rules catch known patterns; brand-new scam scripts may be missed. Next: an Indic language model (optional key) for open-ended stories, with the rules kept as an explainable safety net.
-- Automatic scanning of every incoming SMS: native Android companion app using the same `sms.js` analyzer.
-- Browser speech recognition needs internet. Next: on-device Indic speech for low-end phones.
-- IVR / missed-call version for feature phones; more languages (Marathi, Bengali, Tamil, Telugu); direct reporting to Sanchar Saathi *Chakshu*.
+```sh
+docker compose up --build
+```
 
-Auvira gives guidance based on known scam patterns, not legal advice. If money was lost, call **1930** immediately or report at https://cybercrime.gov.in.
+For static hosting, publish the contents of `public/` over HTTPS. The service worker caches the app shell after the first online load. The static Alerts board uses demo and device-local counts. Node response headers and shared report counts are available on the server deployment. Configure equivalent headers at a static host that supports them.
 
-## References (problem statistics)
+| Endpoint | Contract |
+| --- | --- |
+| `GET /api/health` | Returns an application health flag. |
+| `GET /api/trends` | Returns weekly totals, scam count, retained total and category counts in descending order. |
+| `POST /api/reports` | Accepts JSON with a known category and verdict. Body limit is 10,000 bytes. The limit is 30 attempts per client socket IP per minute. |
+| `POST /api/reset-demo` | Requires explicit `SEED_DEMO=true` and an `X-Admin-Token` header matching a nonempty `ADMIN_TOKEN`. Other requests receive 404. |
 
-1. ₹22,845 crore lost to cyber fraud in 2024 — MHA reply in Lok Sabha, Jul 2025 — [Inc42](https://inc42.com/buzz/indians-lost-inr-22845-cr-to-cyber-fraud-in-2024-govt)
-2. 206% rise over 2023; 36.37 lakh complaints (NCRP + CFCFRMS) — [Scroll](https://scroll.in/latest/1084796/indians-lost-rs-22845-crore-to-cyber-fraud-in-2024-a-206-rise-from-previous-year-centre)
-3. ₹1,935 crore lost to "digital arrest" scams in 2024 — [Inc42](https://inc42.com/buzz/indians-lost-inr-1935-cr-to-digital-arrest-scams-in-2024-govt)
-4. Digital-arrest cases up 103% to 1,23,672 in 2024 (MHA data) — [ThePrint](https://theprint.in/india/governance/after-465-spike-in-2024-mha-data-shows-digital-arrest-scams-are-on-a-decline-in-india/2857002)
-5. Handset / smartphone base in India — [tele.net](https://tele.net.in/smartphone-users-in-india-to-surpass-one-billion-by-2025/)
-6. India Ageing Report 2023 (population 60+) — [UNFPA India](https://india.unfpa.org)
-7. Reporting channels — [cybercrime.gov.in](https://cybercrime.gov.in) (1930 helpline), [Sanchar Saathi](https://sancharsaathi.gov.in)
+Fresh stores have illustrative counts by default. Set `SEED_DEMO=false` before the first launch for an empty board. Keep administrator credentials on the server. The public browser has no token. Static-demo resets affect that browser alone.
 
-The same list is in the app under **About & sources**.
+## Limitations
 
-## License
+- Rules explain known patterns. New or ambiguous scripts can be missed, and genuine requests can be flagged. Live Call Shield assesses spoken words and cannot authenticate a voice, inspect a private call stream or disconnect the caller.
+- SMS Guard checks messages the person supplies. A native companion would be needed for automatic inbox monitoring.
+- Regional translations need native-speaker review. Speech availability, microphones, noise and accents affect recognition. The mic test, typing and example flows provide alternatives.
+- Demo seeds are illustrative. The weekly board counts checks, including repeat submissions, and cannot measure confirmed fraud or national prevalence.
+- The file store and rate limiter serve one Node process. A reverse proxy can group clients under one socket IP. Abrupt termination can lose the last unflushed batch.
 
-MIT
+## Licence
+
+Auvira is available under the [MIT licence](LICENSE).
