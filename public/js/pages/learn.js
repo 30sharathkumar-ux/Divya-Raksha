@@ -11,10 +11,10 @@
   function pageLearn(el) {
     const cl = L.contentLang();
     el.innerHTML = `
-      <div class="page-head"><span class="eyebrow">${icon('book')} ${t('learn_eyebrow')}</span><h1>${t('learn_h1')}</h1><p class="lead">${t('learn_lead')}</p>${contentNote()}</div>
+      <div class="page-head"><span class="eyebrow">${icon('book')} ${esc(t('learn_eyebrow'))}</span><h1>${esc(t('learn_h1'))}</h1><p class="lead">${esc(t('learn_lead'))}</p>${contentNote()}</div>
       <div class="grid g3">${D.CATEGORIES.map((c) => {
         const lib = C.library(c.id, cl);
-        return `<a class="topic topic-${c.id}" href="#/learn/${c.id}"><span class="t-ic">${catIcon(c.id)}</span><b>${esc(catName(c.id))}</b><p>${esc(lib.summary)}</p></a>`;
+        return `<a class="topic topic-${esc(c.id)}" href="#/learn/${esc(c.id)}"><span class="t-ic">${catIcon(c.id)}</span><b>${esc(catName(c.id))}</b><p>${esc(lib.summary)}</p></a>`;
       }).join('')}</div>`;
   }
 
@@ -27,16 +27,16 @@
     const next = D.CATEGORIES[(i + 1) % D.CATEGORIES.length];
     const speakLang = cl === 'en' ? 'en' : 'hi';
     el.innerHTML = `
-      <a href="#/learn" class="eyebrow no-underline">${icon('back')} ${t('all_scams')}</a>
-      <div class="topic-hero topic-${id} mt-12"><span class="t-ic">${catIcon(id)}</span><h1>${esc(catName(id))}</h1><p>${esc(lib.summary)}</p>
-        <div class="actions"><button class="btn light" id="hear">${icon('speaker')} ${t('hear')}</button><a class="btn ghost-light" href="#/check">${t('got_call_check')} ${icon('arrow')}</a></div></div>
+      <a href="#/learn" class="eyebrow no-underline">${icon('back')} ${esc(t('all_scams'))}</a>
+      <div class="topic-hero topic-${esc(id)} mt-12"><span class="t-ic">${catIcon(id)}</span><h1>${esc(catName(id))}</h1><p>${esc(lib.summary)}</p>
+        <div class="actions"><button class="btn light" id="hear">${icon('speaker')} ${esc(t('hear'))}</button><a class="btn ghost-light" href="#/check">${esc(t('got_call_check'))} ${icon('arrow')}</a></div></div>
       ${contentNote()}
       <div class="grid g2 section">
-        <div class="card"><h3>${t('how_works')}</h3><ol class="list steps mt-14">${lib.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
-        <div class="card"><h3>${t('what_do')}</h3><ol class="list steps mt-14">${t('steps_' + id).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        <div class="card"><h3>${esc(t('how_works'))}</h3><ol class="list steps mt-14">${lib.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        <div class="card"><h3>${esc(t('what_do'))}</h3><ol class="list steps mt-14">${t('steps_' + id).map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
       </div>
-      <div class="truth section"><span class="ti">${icon('bulb')}</span><div><b>${t('truth')}</b><p>${esc(lib.truth)}</p></div></div>
-      <div class="actions"><a class="btn outline" href="#/learn/${next.id}">${t('next')}: ${esc(catName(next.id))} ${icon('arrow')}</a><a class="btn soft" href="#/practice">${t('practice_btn')}</a></div>`;
+      <div class="truth section"><span class="ti">${icon('bulb')}</span><div><b>${esc(t('truth'))}</b><p>${esc(lib.truth)}</p></div></div>
+      <div class="actions"><a class="btn outline" href="#/learn/${esc(next.id)}">${esc(t('next'))}: ${esc(catName(next.id))} ${icon('arrow')}</a><a class="btn soft" href="#/practice">${esc(t('practice_btn'))}</a></div>`;
     $('#hear').onclick = () => talk(`${lib.summary} ${lib.how.join(' ')} ${lib.truth}`, speakLang);
   }
 

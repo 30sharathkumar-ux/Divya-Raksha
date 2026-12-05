@@ -4,7 +4,7 @@
   const { L, t, $, $$, esc, catIcon, icon, catName, api, talk, render } = app;
 
   async function pageAlerts(el) {
-    el.innerHTML = `<div class="page-head"><span class="eyebrow">${icon('bell')} ${t('al_eyebrow')}</span><h1>${t('al_h1')}</h1><p class="lead">${t('al_lead')}</p></div><div id="alerts-body"><p class="muted">${t('loading')}</p></div>`;
+    el.innerHTML = `<div class="page-head"><span class="eyebrow">${icon('bell')} ${esc(t('al_eyebrow'))}</span><h1>${esc(t('al_h1'))}</h1><p class="lead">${esc(t('al_lead'))}</p></div><div id="alerts-body"><p class="muted">${esc(t('loading'))}</p></div>`;
     const body = $('#alerts-body');
     let tr;
     try {
@@ -24,15 +24,15 @@
     const top = tr.byCategory[0];
     body.innerHTML = `
       <div class="grid g3 stats">
-        <div class="stat"><div class="n">${tr.week}</div><div class="l">${t('al_week')}</div></div>
-        <div class="stat"><div class="n stat-red">${tr.scams}</div><div class="l">${t('al_scams')}</div></div>
-        <div class="stat"><div class="n ic-n">${catIcon(top.id)}</div><div class="l">${esc(catName(top.id))}<small>${t('al_top')}</small></div></div>
+        <div class="stat"><div class="n">${esc(tr.week)}</div><div class="l">${esc(t('al_week'))}</div></div>
+        <div class="stat"><div class="n stat-red">${esc(tr.scams)}</div><div class="l">${esc(t('al_scams'))}</div></div>
+        <div class="stat"><div class="n ic-n">${catIcon(top.id)}</div><div class="l">${esc(catName(top.id))}<small>${esc(t('al_top'))}</small></div></div>
       </div>
       <div class="card section">${tr.byCategory.map((c) => `
         <div class="trend-row"><span class="ic">${catIcon(c.id)}</span><div><b>${esc(catName(c.id))}</b>${L.lang === 'en' ? '' : `<small>${esc(c.nameEn)}</small>`}</div>
-          <div class="mid"><div class="bar"><span></span></div><div class="cnt">${c.count} ${t('reports')} · ${esc(t('steps_' + c.id)[0])}</div></div>
-          <button class="icon-btn" data-hear="${c.id}" aria-label="${esc(t('hear'))}">${icon('speaker')}</button></div>`).join('')}</div>
-      <p class="muted text-14 mt-14">${t('demo_note')} <button id="reset-demo" class="reset-link">${t('reset')}</button></p>`;
+          <div class="mid"><div class="bar"><span></span></div><div class="cnt">${esc(c.count)} ${esc(t('reports'))} · ${esc(t('steps_' + c.id)[0])}</div></div>
+          <button class="icon-btn" data-hear="${esc(c.id)}" aria-label="${esc(t('hear'))}">${icon('speaker')}</button></div>`).join('')}</div>
+      <p class="muted text-14 mt-14">${esc(t('demo_note'))} <button id="reset-demo" class="reset-link">${esc(t('reset'))}</button></p>`;
     $$('.bar span', body).forEach((bar, i) => {
       bar.style.width = Math.round(tr.byCategory[i].count / max * 100) + '%';
     });

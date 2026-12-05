@@ -31,7 +31,7 @@
 
   function pageAbout(el) {
     el.innerHTML = `
-      <div class="page-head"><span class="eyebrow">${icon('info')} ${t('about_eyebrow')}</span><h1>${t('about_h1')}</h1>
+      <div class="page-head"><span class="eyebrow">${icon('info')} ${esc(t('about_eyebrow'))}</span><h1>${esc(t('about_h1'))}</h1>
         <p class="lead">Auvira lets anyone describe a strange call or message by voice — in Hindi, English, Marathi, Bengali, Tamil or Telugu — and hear in seconds if it’s a scam, why, and what to do. Mascot: Peeku, the owl who listens for you.</p></div>
       <h2>The problem</h2>
       <div class="grid g3 mt-14">
@@ -47,7 +47,7 @@
       <h2 class="section">What it depends on</h2>
       <p class="lead">Browser speech recognition and the phone’s voices (free). Scam detection is Auvira’s own explainable rules — no AI model, no paid API key. If browser speech ever becomes costly or stops, Auvira can switch to open Indian-language speech models (AI4Bharat, Bhashini); typing and on-screen text always work.</p>
       <h2 class="section">References</h2>
-      <ol class="refs">${REFS.map((r) => `<li><a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ${icon('ext')}</a><small>${esc(r.s)}</small></li>`).join('')}</ol>
+      <ol class="refs">${REFS.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ${icon('ext')}</a><small>${esc(r.s)}</small></li>`).join('')}</ol>
       <p class="muted text-14 mt-16">Auvira gives guidance based on known scam patterns, not legal advice. If money was lost, call 1930 immediately.</p>`;
   }
 

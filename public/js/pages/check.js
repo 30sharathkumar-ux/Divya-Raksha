@@ -29,19 +29,19 @@
   function pageCheck(el) {
     const ex = t('examples');
     el.innerHTML = `
-      <div class="page-head"><span class="eyebrow">${icon('shield')} ${t('check_eyebrow')}</span><h1>${t('check_h1')}</h1><p class="lead">${t('check_lead')}</p></div>
+      <div class="page-head"><span class="eyebrow">${icon('shield')} ${esc(t('check_eyebrow'))}</span><h1>${esc(t('check_h1'))}</h1><p class="lead">${esc(t('check_lead'))}</p></div>
       <div class="speak-card">
         <button id="check-orb" aria-label="${esc(t('speak_h2'))}"><div class="orb"><span></span><span></span><span></span></div><span class="mic-ic">${MIC}</span></button>
-        <div><h2>${t('speak_h2')}</h2><p>${t('speak_p')}</p></div>
+        <div><h2>${esc(t('speak_h2'))}</h2><p>${esc(t('speak_p'))}</p></div>
       </div>
       <div class="section">
-        <div class="section-head"><h2>${t('or_type')}</h2></div>
+        <div class="section-head"><h2>${esc(t('or_type'))}</h2></div>
         <textarea id="story" class="story" aria-label="${esc(t('or_type'))}" placeholder="${esc(t('story_ph'))}"></textarea>
         <div id="check-live" class="live"></div>
-        <div class="actions"><button class="btn primary" id="check-go">${t('check_btn')} ${icon('arrow')}</button></div>
+        <div class="actions"><button class="btn primary" id="check-go">${esc(t('check_btn'))} ${icon('arrow')}</button></div>
       </div>
       <div class="section">
-        <div class="section-head"><h2>${t('examples_h')}</h2></div>
+        <div class="section-head"><h2>${esc(t('examples_h'))}</h2></div>
         <div class="grid g3">${ex.map((x, i) => `<button class="example" data-ex="${i}"><span class="e-ic">${exampleIcon(x.text)}</span><span><b>${esc(x.title)}</b><span class="q">“${esc(x.text.slice(0, 64))}…”</span></span></button>`).join('')}</div>
       </div>`;
     $('#check-orb').onclick = async () => {

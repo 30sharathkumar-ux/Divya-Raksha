@@ -26,21 +26,21 @@
     const savedName = window.AuviraStorage.get('name') || '';
     sheet.innerHTML = `
       <div class="ss-card">
-        <div class="ss-head"><div><h2>${icon('chat')} ${t('share_title')}</h2><p class="muted">${t('share_sub')}</p></div><button class="icon-btn" data-ss="close" aria-label="${esc(t('share_close'))}">✕</button></div>
+        <div class="ss-head"><div><h2>${icon('chat')} ${esc(t('share_title'))}</h2><p class="muted">${esc(t('share_sub'))}</p></div><button class="icon-btn" data-ss="close" aria-label="${esc(t('share_close'))}">✕</button></div>
         <div class="ss-voice">
           <button class="mic-round" id="ss-mic" aria-label="${esc(t('ss_voice_t'))}">${MIC}</button>
-          <div class="ss-voice-body"><b>${t('ss_voice_t')}</b><p class="ss-hint">${t('ss_voice_hint')}</p><p class="heard" id="ss-heard" aria-live="polite"></p></div>
+          <div class="ss-voice-body"><b>${esc(t('ss_voice_t'))}</b><p class="ss-hint">${esc(t('ss_voice_hint'))}</p><p class="heard" id="ss-heard" aria-live="polite"></p></div>
         </div>
-        <label class="ss-lbl">${t('share_name_lbl')}<input id="ss-name" class="sms-input" placeholder="${esc(t('share_name_ph'))}" value="${esc(savedName)}" autocomplete="name"></label>
-        <p class="ss-lbl">${t('share_mode_lbl')}</p>
-        <div class="ss-modes">${['inform', 'help', 'warn'].map((m) => `<button class="ss-mode" data-mode="${m}">${t('share_mode_' + m)}</button>`).join('')}</div>
-        ${ctx.text ? `<label class="ss-check"><input type="checkbox" id="ss-include"> ${t('share_include')}</label>` : ''}
-        <p class="ss-lbl">${t('share_preview')}</p>
+        <label class="ss-lbl">${esc(t('share_name_lbl'))}<input id="ss-name" class="sms-input" placeholder="${esc(t('share_name_ph'))}" value="${esc(savedName)}" autocomplete="name"></label>
+        <p class="ss-lbl">${esc(t('share_mode_lbl'))}</p>
+        <div class="ss-modes">${['inform', 'help', 'warn'].map((m) => `<button class="ss-mode" data-mode="${m}">${esc(t('share_mode_' + m))}</button>`).join('')}</div>
+        ${ctx.text ? `<label class="ss-check"><input type="checkbox" id="ss-include"> ${esc(t('share_include'))}</label>` : ''}
+        <p class="ss-lbl">${esc(t('share_preview'))}</p>
         <textarea aria-label="${esc(t('share_preview'))}" id="ss-msg" class="ss-msg" rows="10"></textarea>
         <div class="actions mt-12">
-          <a class="btn green big" id="ss-wa" target="_blank" rel="noopener">${icon('chat')} ${t('share_whatsapp')}</a>
-          <a class="btn outline" id="ss-sms">${icon('message')} ${t('share_sms')}</a>
-          <button class="btn soft" id="ss-copy">${t('share_copy')}</button>
+          <a class="btn green big" id="ss-wa" target="_blank" rel="noopener">${icon('chat')} ${esc(t('share_whatsapp'))}</a>
+          <a class="btn outline" id="ss-sms">${icon('message')} ${esc(t('share_sms'))}</a>
+          <button class="btn soft" id="ss-copy">${esc(t('share_copy'))}</button>
         </div>
       </div>`;
     sheet.hidden = false;

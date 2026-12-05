@@ -26,7 +26,7 @@
       <div class="card"><h3>1 · बुनियादी जाँच · Basics</h3>
         <ul class="list mt-12">
           <li>${ok(window.isSecureContext)} सुरक्षित पेज (localhost / https) · Secure page</li>
-          <li>${ok(goodBrowser)} ब्राउज़र: <b>${b}</b> ${goodBrowser ? '' : '— Chrome या Edge इस्तेमाल कीजिए · use Chrome or Edge'}</li>
+          <li>${ok(goodBrowser)} ब्राउज़र: <b>${esc(b)}</b> ${goodBrowser ? '' : '— Chrome या Edge इस्तेमाल कीजिए · use Chrome or Edge'}</li>
           <li>${ok(!!Rec)} आवाज़ पहचान उपलब्ध · Speech recognition available ${b === 'Brave' ? '(Brave में बंद रहती है · disabled in Brave)' : ''}</li>
           <li id="mt-perm">माइक अनुमति · Mic permission</li>
           <li>${ok(navigator.onLine)} इंटरनेट · Internet</li>
@@ -42,7 +42,7 @@
       <div class="card section"><h3>3 · आवाज़ पहचान · Speech recognition</h3>
         <p class="muted mt-6">बटन दबाकर बोलिए: “नमस्ते, मेरा नाम …” · Press and say a sentence.</p>
         <div class="actions mt-10">
-          <select aria-label="Language" id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${l.code}" ${l.code === L.lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select>
+          <select aria-label="Language" id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${esc(l.code)}" ${l.code === L.lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
           <button class="btn primary" id="mt-rec-btn">पहचान टेस्ट · Test recognition</button>
         </div>
         <p id="mt-heard" class="mt-heard"></p>

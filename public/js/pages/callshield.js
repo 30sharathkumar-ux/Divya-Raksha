@@ -24,7 +24,7 @@
     $('#sh-bar').style.width = risk + '%';
     $('#sh-pct').textContent = risk + '%';
     const reasons = reasonsOf(r);
-    $('#sh-flags').innerHTML = reasons.length ? reasons.map((x) => `<li>${esc(x)}</li>`).join('') : `<li class="muted">${t('sh_none')}</li>`;
+    $('#sh-flags').innerHTML = reasons.length ? reasons.map((x) => `<li>${esc(x)}</li>`).join('') : `<li class="muted">${esc(t('sh_none'))}</li>`;
     if (r.verdict === 'scam' && !shield.alerted) {
       shield.alerted = true;
       showShieldAlert(r, text);
@@ -95,10 +95,10 @@
     }
     a.innerHTML = `
       <div class="sa-card big">
-        <div class="sa-top" role="alert"><span class="sa-ic">${icon('octagon')}</span><div><b>${t('sh_alert_t')}</b><small>${r.category ? esc(catName(r.category.id)) : ''}</small></div></div>
-        <p class="sa-why">${t('sh_alert_s')}</p>
+        <div class="sa-top" role="alert"><span class="sa-ic">${icon('octagon')}</span><div><b>${esc(t('sh_alert_t'))}</b><small>${r.category ? esc(catName(r.category.id)) : ''}</small></div></div>
+        <p class="sa-why">${esc(t('sh_alert_s'))}</p>
         <ul class="sa-list">${reasonsOf(r).slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="actions mt-16"><button class="btn light" data-sh="ok">${icon('phoneOff')} ${t('sh_hungup')}</button><a class="btn ghost-light" href="tel:1930">${icon('phone')} 1930</a><button class="btn ghost-light" data-sh="family">${icon('chat')} ${t('tell_family')}</button></div>
+        <div class="actions mt-16"><button class="btn light" data-sh="ok">${icon('phoneOff')} ${esc(t('sh_hungup'))}</button><a class="btn ghost-light" href="tel:1930">${icon('phone')} 1930</a><button class="btn ghost-light" data-sh="family">${icon('chat')} ${esc(t('tell_family'))}</button></div>
       </div>`;
     a.hidden = false;
     a.setAttribute('aria-modal', 'true');
@@ -121,19 +121,19 @@
 
   function pageShield(el) {
     el.innerHTML = `
-      <div class="page-head"><span class="eyebrow">${icon('radar')} ${t('sh_eyebrow')}</span><h1>${t('sh_h1')}</h1><p class="lead">${t('sh_lead')}</p></div>
+      <div class="page-head"><span class="eyebrow">${icon('radar')} ${esc(t('sh_eyebrow'))}</span><h1>${esc(t('sh_h1'))}</h1><p class="lead">${esc(t('sh_lead'))}</p></div>
       <div class="shield-card" id="sh-card" data-state="idle">
-        <div class="sh-top"><span class="sh-dot"></span><b id="sh-status">${t('sh_idle')}</b></div>
-        <div class="sh-meter-lbl"><span>${t('sh_risk')}</span><b id="sh-pct">0%</b></div>
+        <div class="sh-top"><span class="sh-dot"></span><b id="sh-status">${esc(t('sh_idle'))}</b></div>
+        <div class="sh-meter-lbl"><span>${esc(t('sh_risk'))}</span><b id="sh-pct">0%</b></div>
         <div class="sh-meter"><span id="sh-bar"></span></div>
-        <div class="actions"><button class="btn brand big" id="sh-start">${icon('micline')} ${t('sh_start')}</button><button class="btn outline big" id="sh-demo">${icon('play')} ${t('sh_demo')}</button></div>
+        <div class="actions"><button class="btn brand big" id="sh-start">${icon('micline')} ${esc(t('sh_start'))}</button><button class="btn outline big" id="sh-demo">${icon('play')} ${esc(t('sh_demo'))}</button></div>
       </div>
       <div class="grid g2 section">
-        <div class="card"><h3>${icon('micline')} ${t('sh_heard')}</h3><p id="sh-text" class="sh-text">—</p></div>
-        <div class="card"><h3>${icon('flag')} ${t('sh_flags')}</h3><ul class="list reasons mt-12" id="sh-flags"><li class="muted">${t('sh_none')}</li></ul></div>
+        <div class="card"><h3>${icon('micline')} ${esc(t('sh_heard'))}</h3><p id="sh-text" class="sh-text">—</p></div>
+        <div class="card"><h3>${icon('flag')} ${esc(t('sh_flags'))}</h3><ul class="list reasons mt-12" id="sh-flags"><li class="muted">${esc(t('sh_none'))}</li></ul></div>
       </div>
-      <div class="card section"><h3>${t('sh_how')}</h3><ol class="list steps mt-12">${t('sh_steps').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-        <p class="note">${icon('lock')} ${t('sh_privacy')}</p><p class="note">${icon('info')} ${t('sh_app_note')}</p></div>`;
+      <div class="card section"><h3>${esc(t('sh_how'))}</h3><ol class="list steps mt-12">${t('sh_steps').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+        <p class="note">${icon('lock')} ${esc(t('sh_privacy'))}</p><p class="note">${icon('info')} ${esc(t('sh_app_note'))}</p></div>`;
     $('#sh-start').onclick = () => startShield(false);
     $('#sh-demo').onclick = () => {
       if (shield) stopShield();

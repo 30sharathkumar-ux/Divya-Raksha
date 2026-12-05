@@ -249,10 +249,10 @@
   }
 
   function renderChrome() {
-    $('#nav').innerHTML = NAV.map((n) => `<a href="#${n.path}" data-path="${n.path}">${icon(n.icon)}<span>${t(n.key)}${L.lang === 'en' ? '' : `<small>${n.en}</small>`}</span></a>`).join('');
-    $('#tabbar').innerHTML = NAV.slice(0, 5).map((n) => `<a href="#${n.path}" data-path="${n.path}">${icon(n.icon)}<span>${t(n.key)}</span></a>`).join('');
+    $('#nav').innerHTML = NAV.map((n) => `<a href="#${esc(n.path)}" data-path="${esc(n.path)}">${icon(n.icon)}<span>${esc(t(n.key))}${L.lang === 'en' ? '' : `<small>${esc(n.en)}</small>`}</span></a>`).join('');
+    $('#tabbar').innerHTML = NAV.slice(0, 5).map((n) => `<a href="#${esc(n.path)}" data-path="${esc(n.path)}">${icon(n.icon)}<span>${esc(t(n.key))}</span></a>`).join('');
     $$('[data-t]').forEach((el) => (el.textContent = t(el.dataset.t)));
-    const opts = L.LANGS.map((l) => `<option value="${l.code}" ${l.code === L.lang ? 'selected' : ''}>${l.name}${l.code === 'en' ? '' : ' · ' + l.en}</option>`).join('');
+    const opts = L.LANGS.map((l) => `<option value="${esc(l.code)}" ${l.code === L.lang ? 'selected' : ''}>${esc(l.name)}${esc(l.code === 'en' ? '' : ' · ' + l.en)}</option>`).join('');
     $$('.lang-select').forEach((s) => (s.innerHTML = opts));
     if (bannerKey) banner(bannerKey);
   }
@@ -279,12 +279,12 @@
     if (!box) return;
     if (!verdict) {
       box.className = 'live';
-      box.innerHTML = `<span class="live-dot"></span><b>${t('live_label')}</b><span class="muted">${esc(t('live_type'))}</span>`;
+      box.innerHTML = `<span class="live-dot"></span><b>${esc(t('live_label'))}</b><span class="muted">${esc(t('live_type'))}</span>`;
       return;
     }
     const cls = verdict === 'otp' ? 'otp' : verdict;
     box.className = 'live ' + cls;
-    box.innerHTML = `<span class="live-dot"></span><b>${t('live_label')}:</b><span><b>${esc(title)}</b>${reason ? ' — ' + esc(reason) : ''}</span>`;
+    box.innerHTML = `<span class="live-dot"></span><b>${esc(t('live_label'))}:</b><span><b>${esc(title)}</b>${reason ? ' — ' + esc(reason) : ''}</span>`;
   }
 
   // ---------- errors ----------

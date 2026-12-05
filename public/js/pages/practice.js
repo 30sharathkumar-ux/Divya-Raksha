@@ -13,9 +13,9 @@
       P.done = true;
       const pct = Math.round((P.score / total) * 100);
       el.innerHTML = `
-        <div class="page-head"><span class="eyebrow">${icon('target')} ${t('pr_done_eyebrow')}</span><h1>${t('pr_score', { n: P.score, total })} </h1>
-        <p class="lead">${pct >= 75 ? t('pr_done_good') : t('pr_done_try')}</p></div>
-        <div class="actions"><button class="btn brand big" id="again">${t('again')}</button><a class="btn outline big" href="#/learn">${t('q_learn_t')}</a></div>`;
+        <div class="page-head"><span class="eyebrow">${icon('target')} ${esc(t('pr_done_eyebrow'))}</span><h1>${esc(t('pr_score', { n: P.score, total }))} </h1>
+        <p class="lead">${esc(pct >= 75 ? t('pr_done_good') : t('pr_done_try'))}</p></div>
+        <div class="actions"><button class="btn brand big" id="again">${esc(t('again'))}</button><a class="btn outline big" href="#/learn">${esc(t('q_learn_t'))}</a></div>`;
       $('#again').onclick = () => {
         state.practice = null;
         render();
@@ -25,13 +25,13 @@
     }
     const q = items[P.i];
     el.innerHTML = `
-      <div class="page-head"><span class="eyebrow">${icon('target')} ${t('pr_eyebrow')}</span><h1>${t('pr_h1')}</h1><p class="lead">${t('pr_lead')}</p>${app.contentNote()}</div>
+      <div class="page-head"><span class="eyebrow">${icon('target')} ${esc(t('pr_eyebrow'))}</span><h1>${esc(t('pr_h1'))}</h1><p class="lead">${esc(t('pr_lead'))}</p>${app.contentNote()}</div>
       <div class="p-top"><div class="p-progress"><span></span></div><span class="p-score">${P.i + 1} / ${total} · ${P.score} ✓</span></div>
-      <div class="call-card"><span class="who">${icon(/SMS|WhatsApp|व्हाट्सऐप/i.test(q.who) ? 'message' : 'phone')} ${esc(L.clean(q.who))}</span><p class="says">“${esc(q.says)}”</p><p class="ask">${t('pr_ask')}</p></div>
+      <div class="call-card"><span class="who">${icon(/SMS|WhatsApp|व्हाट्सऐप/i.test(q.who) ? 'message' : 'phone')} ${esc(L.clean(q.who))}</span><p class="says">“${esc(q.says)}”</p><p class="ask">${esc(t('pr_ask'))}</p></div>
       <div class="answer-row">
         <button class="mic-round practice-mic" id="p-mic" aria-label="${esc(t('pr_say'))}">${MIC}</button>
-        <button class="btn red" data-p="scam">${t('scam_btn')}</button>
-        <button class="btn green" data-p="safe">${t('safe_btn')}</button>
+        <button class="btn red" data-p="scam">${esc(t('scam_btn'))}</button>
+        <button class="btn green" data-p="safe">${esc(t('safe_btn'))}</button>
       </div>
       <p class="muted mt-8 heard-line" id="p-heard"></p>
       <div id="p-feedback"></div>`;
@@ -73,7 +73,7 @@
     const sc = $('.p-score');
     if (sc) sc.textContent = `${P.i + 1} / ${items.length} · ${P.score} ✓`;
     $$('[data-p]').forEach((b) => (b.disabled = true));
-    $('#p-feedback').innerHTML = `<div class="feedback ${right ? 'right' : 'wrong'}"><b>${right ? t('right') : t('wrong_attn')}</b>${q.scam ? t('is_scam') : t('is_safe')} ${esc(q.why)}<div class="actions mt-12"><button class="btn primary" id="p-next">${t('next_btn')} ${icon('arrow')}</button></div></div>`;
+    $('#p-feedback').innerHTML = `<div class="feedback ${right ? 'right' : 'wrong'}"><b>${esc(right ? t('right') : t('wrong_attn'))}</b>${esc(q.scam ? t('is_scam') : t('is_safe'))} ${esc(q.why)}<div class="actions mt-12"><button class="btn primary" id="p-next">${esc(t('next_btn'))} ${icon('arrow')}</button></div></div>`;
     $('#p-next').onclick = nextPractice;
     const flow = ++state.flow;
     await talk(`${right ? t('say_right') : t('say_attn')} ${q.scam ? t('is_scam') : t('is_safe')}`);
