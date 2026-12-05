@@ -10,6 +10,7 @@
     return t('greet_default');
   }
 
+  /** Render the home screen and its voice and text entry points in the supplied page container. */
   function pageHome(el) {
     const recent = history.all().slice(0, 3);
     el.innerHTML = `

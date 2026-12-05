@@ -22,21 +22,25 @@
   </g>
 </svg>`;
 
+  /** Populate empty mascot containers under the given DOM root. */
   function mountMascots(root = document) {
     root.querySelectorAll('.mascot-slot').forEach((slot) => {
       if (!slot.firstElementChild) slot.innerHTML = MASCOT;
     });
   }
 
+  /** Synchronize mascot speech animation with the active utterance. */
   function setTalking(on) {
     document.querySelectorAll('.peeku').forEach((m) => m.classList.toggle('talking', !!on));
   }
 
+  /** Encode text for insertion into HTML text or quoted attribute values. */
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
   // ---------- voice waveform ----------
+  /** Create a listening waveform controller bound to a canvas. */
   function Wave(canvas) {
     const ctx = canvas.getContext('2d');
     let raf = null;

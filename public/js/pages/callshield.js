@@ -31,6 +31,7 @@
     }
   }
 
+  /** Monitor speech or a demo transcript until the user stops or leaves. */
   async function startShield(demo = false) {
     if (shield) return stopShield();
     if (!demo && !S.supported) return unsupported();
@@ -70,6 +71,7 @@
     }
   }
 
+  /** Release the active recognition session or demo playback interval. */
   function stopShield() {
     if (!shield) return;
     if (shield.reader) shield.reader.stop();
@@ -119,6 +121,7 @@
     };
   }
 
+  /** Render the call shield controls and transcript in the supplied page container. */
   function pageShield(el) {
     el.innerHTML = `
       <div class="page-head"><span class="eyebrow">${icon('radar')} ${esc(t('sh_eyebrow'))}</span><h1>${esc(t('sh_h1'))}</h1><p class="lead">${esc(t('sh_lead'))}</p></div>

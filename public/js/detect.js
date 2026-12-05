@@ -150,6 +150,7 @@
   const SCAM_AT = 5;
   const SUSPICIOUS_AT = 3;
 
+  /** Normalize a story for matching across supported scripts and spelling variants. */
   function normalize(text) {
     return ' ' + String(text || '')
       .normalize('NFC')

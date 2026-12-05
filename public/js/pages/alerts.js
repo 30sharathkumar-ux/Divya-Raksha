@@ -3,6 +3,7 @@
   'use strict';
   const { L, t, $, $$, esc, catIcon, icon, catName, api, talk, render } = app;
 
+  /** Render the weekly anonymous counts after the trend request completes in the supplied page container. */
   async function pageAlerts(el) {
     el.innerHTML = `<div class="page-head"><span class="eyebrow">${icon('bell')} ${esc(t('al_eyebrow'))}</span><h1>${esc(t('al_h1'))}</h1><p class="lead">${esc(t('al_lead'))}</p></div><div id="alerts-body"><p class="muted">${esc(t('loading'))}</p></div>`;
     const body = $('#alerts-body');

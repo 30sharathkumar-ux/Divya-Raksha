@@ -58,6 +58,7 @@
     });
   }
 
+  /** Cancel the current spoken reply and settle its completion promise. */
   function stopSpeaking() {
     window.speechSynthesis?.cancel();
     finishSpeaking?.();
@@ -153,15 +154,18 @@
     }
 
     return {
+      /** Begin a continuous recognition session with an empty transcript. */
       start() {
         finals = [];
         active = true;
         startSession();
       },
+      /** Stop recognition and prevent automatic session restarts. */
       stop() {
         active = false;
         try { rec && rec.stop(); } catch (_) { /* ignore */ }
       },
+      /** Return the finalised transcript accumulated in this session. */
       get text() {
         return finals.join(' ');
       },

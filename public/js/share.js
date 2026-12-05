@@ -12,6 +12,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
+  /** Replace an identified one-time code before including original text in a family message. */
   function maskOtp(text, otp) {
     if (!otp) return text;
     return String(text).split(otp).join('•'.repeat(Math.max(0, otp.length - 2)) + otp.slice(-2));

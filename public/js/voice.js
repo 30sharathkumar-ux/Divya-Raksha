@@ -5,6 +5,7 @@
 
   let ovWave = null;
   // ---------- voice: listening overlay ----------
+  /** Resolve with a transcript, an empty string for silence, or null on cancellation. */
   function listen({ mode = 'any' } = {}) {
     if (!window.isSecureContext) {
       banner('err_insecure');
@@ -119,6 +120,7 @@
     $('#ov-done').onclick = complete;
   }
 
+  /** Listen for one request and dispatch it through the voice router. */
   async function askAnything() {
     const text = await listen({ mode: 'any' });
     if (text === null) return;
@@ -127,6 +129,7 @@
   }
 
   // ---------- the assistant brain ----------
+  /** Interpret a completed spoken or typed request and open its destination. */
   function handleUtterance(text) {
     const r = VR.route(text);
     switch (r.intent) {

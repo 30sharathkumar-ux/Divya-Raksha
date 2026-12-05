@@ -3,6 +3,7 @@
   'use strict';
   const { t, $, esc, icon, state, talk } = app;
 
+  /** Render the SOS actions and recovery steps in the supplied page container. */
   function pageHelp(el) {
     const steps = t('sos_steps');
     el.innerHTML = `

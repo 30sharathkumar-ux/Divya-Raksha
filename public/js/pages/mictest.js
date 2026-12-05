@@ -15,6 +15,7 @@
     return 'Unknown';
   }
 
+  /** Render the microphone diagnostics, level meter and recognition controls in the supplied page container. */
   function pageMic(el) {
     const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const b = browserName();

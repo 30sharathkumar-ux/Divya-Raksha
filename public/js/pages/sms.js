@@ -165,6 +165,7 @@
     demoTimer = setInterval(push, 2600);
   }
 
+  /** Render the SMS input, share target and demo inbox in the supplied page container. */
   function pageSms(el) {
     el.innerHTML = `
       <div class="page-head"><span class="eyebrow">${icon('message')} ${esc(t('sms_eyebrow'))}</span><h1>${esc(t('sms_h1'))}</h1><p class="lead">${esc(t('sms_lead'))}</p></div>

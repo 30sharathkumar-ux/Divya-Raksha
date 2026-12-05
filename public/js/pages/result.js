@@ -3,6 +3,7 @@
   'use strict';
   const { D, S, L, t, $, $$, esc, MIC, catIcon, icon, VICON, state, history, catName, vTitle, vSub, talk, reasonsOf, stepsOf, spokenSummary, go, micDenied } = app;
 
+  /** Render the verdict, reasons and next steps in the supplied page container. */
   function pageResult(el) {
     const r = state.result;
     if (!r) return go('/check');
@@ -46,6 +47,7 @@
     if (fm) fm.onclick = () => listenFollowup(++state.flow);
   }
 
+  /** Read the current result aloud and offer its follow-up question. */
   async function speakVerdict() {
     const flow = ++state.flow;
     const r = state.result;

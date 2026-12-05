@@ -23,6 +23,7 @@
   const URGENT = /(today|tonight|immediately|urgent|within \d+ ?(hours|hrs|minutes|mins)|last date|expire[sd]?|suspend|blocked?|deactivat|आज|आज रात|तुरंत|बंद हो|ब्लॉक)/i;
   const BANKY = /(bank|sbi|hdfc|icici|axis|kotak|pnb|bob|canara|paytm|phonepe|gpay|kyc|pan|aadhaar|account|a\/c|card|बैंक|खाता|केवाईसी)/i;
 
+  /** Extract distinct link-like strings from message text without following them. */
   function findLinks(text) {
     const re = /\b((?:https?:\/\/|www\.)[^\s<>"']+|[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|in|net|org|ly|gl|gd|id|cc|xyz|top|icu|click|link|site|online|live|buzz|rest|cfd|sbs|info|shop|vip|tk|apk|me|co|io|app)(?:\/[^\s<>"']*)?)/gi;
     const out = [];
@@ -39,6 +40,7 @@
     return link.replace(/^https?:\/\//i, '').replace(/^www\./i, '').split(/[/?#]/)[0].toLowerCase();
   }
 
+  /** Classify the displayed sender as business, personal or unknown. */
   function senderType(sender) {
     const s = String(sender || '').trim();
     if (!s) return 'unknown';
@@ -48,6 +50,7 @@
     return 'unknown';
   }
 
+  /** Read the code, amount and merchant fields that appear in an SMS. */
   function extract(text) {
     const t = String(text || '');
     let otp = null;

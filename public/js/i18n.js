@@ -610,6 +610,7 @@
   // The interface uses SVG icons, not emojis: strip pictographs from UI text.
   // (Family messages - keys starting with msg_ - keep their few emojis.)
   const EMOJI = /[\p{Extended_Pictographic}\u{FE0F}\u{200D}\u{1F1E6}-\u{1F1FF}]/gu;
+  /** Remove decorative pictographs from translated interface strings and nested content. */
   function clean(v) {
     if (typeof v === 'string') return v.replace(EMOJI, '').replace(/\s{2,}/g, ' ').replace(/^\s+|\s+$/g, '').replace(/^[·—-]\s*/, '');
     if (Array.isArray(v)) return v.map(clean);
@@ -621,6 +622,7 @@
     return v;
   }
 
+  /** Look up a translation using language fallbacks and substitute named values. */
   function t(key, vars) {
     let s = T[current] && T[current][key];
     for (const fb of FALLBACK[current] || ['en', 'hi']) if (s === undefined) s = T[fb][key];
@@ -634,7 +636,9 @@
     LANGS,
     t,
     clean,
+    /** Return the active two-letter language code. */
     get lang() { return current; },
+    /** Persist a supported language and update the document language. */
     set(code) {
       if (!Object.hasOwn(T, code)) return;
       current = code;

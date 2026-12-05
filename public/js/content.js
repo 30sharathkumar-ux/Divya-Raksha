@@ -96,6 +96,7 @@
     const base = LIBRARY[id];
     return lang === 'en' ? { ...base, ...LIBRARY_EN[id] } : base;
   }
+  /** Return the ordered practice questions in the selected guide language. */
   function practice(lang) {
     return lang === 'en' ? PRACTICE_EN : PRACTICE;
   }

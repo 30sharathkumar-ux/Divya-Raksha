@@ -3,6 +3,7 @@
   'use strict';
   const { D, t, $, $$, esc, MIC, exampleIcon, icon, state, history, vTitle, api, talk, toast, reasonsOf, go, riskOf, liveBadge } = app;
 
+  /** Analyse a story, save its local result and submit the anonymous category count. */
   function doCheck(text) {
     if (text !== state.text) {
       state.text = text;
@@ -26,6 +27,7 @@
     go('/result', app.speakVerdict);
   }
 
+  /** Render the story input and live risk badge in the supplied page container. */
   function pageCheck(el) {
     const ex = t('examples');
     el.innerHTML = `

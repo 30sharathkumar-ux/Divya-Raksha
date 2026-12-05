@@ -1,3 +1,4 @@
+/* Rule-engine classifications and spoken verdicts. */
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');

@@ -3,6 +3,7 @@
   'use strict';
   const { VR, C, S, L, t, $, $$, esc, MIC, icon, state, talk, render, micDenied } = app;
 
+  /** Render the current practice question or final score in the supplied page container. */
   function pagePractice(el) {
     if (!state.practice || state.practice.done) state.practice = { i: 0, score: 0, answered: null, done: false };
     const P = state.practice;

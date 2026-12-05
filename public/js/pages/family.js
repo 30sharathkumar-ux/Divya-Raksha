@@ -12,6 +12,7 @@
     return { source: 'call', verdict: r.verdict, category: cat ? catName(cat) : '', reasonIds: r.reasonIds || [], text: state.text, tip: cat ? t('steps_' + cat)[0] : t('steps_general')[0] };
   }
 
+  /** Open an editable family message using the current call, SMS or SOS context. */
   function openShare(ctx, mode) {
     let sheet = $('#share-sheet');
     if (!sheet) {

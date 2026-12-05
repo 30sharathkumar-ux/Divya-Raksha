@@ -3,11 +3,13 @@
   'use strict';
   const { D, C, L, t, $, esc, catIcon, icon, catName, talk, go } = app;
 
+  /** Render the language fallback note for guide and practice content. */
   function contentNote() {
     const n = t('content_note');
     return n ? `<p class="pill mt-12">${icon('globe')} ${esc(n)}</p>` : '';
   }
 
+  /** Render the translated scam guide index in the supplied page container. */
   function pageLearn(el) {
     const cl = L.contentLang();
     el.innerHTML = `
@@ -18,6 +20,7 @@
       }).join('')}</div>`;
   }
 
+  /** Render the guide for a single scam category in the supplied page container. */
   function pageTopic(el, id) {
     const c = D.CATEGORIES.find((x) => x.id === id);
     if (!c) return go('/learn');

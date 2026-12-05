@@ -9,7 +9,9 @@
   const U = window.AuviraUI;
   const L = window.I18N;
   const t = L.t;
+  /** Find the first matching element in the given root. */
   const $ = (s, el = document) => el.querySelector(s);
+  /** Collect matching elements in DOM order. */
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const esc = U.escapeHtml;
 
@@ -62,11 +64,14 @@
     x: 'M6.5 6.5l11 11 M17.5 6.5l-11 11',
   };
   const CAT_ICON = { digital_arrest: 'badge', kyc: 'bank', otp: 'lock', family: 'users', electricity: 'bolt', lottery: 'gift', upi: 'qr', job: 'briefcase', investment: 'trend', remote: 'monitor' };
+  /** Return the built-in SVG for a scam category. */
   const catIcon = (id) => icon(CAT_ICON[id] || 'search');
+  /** Choose a category icon by analysing an example story. */
   const exampleIcon = (text) => {
     const r = D.analyze(text);
     return catIcon(r.category ? r.category.id : null);
   };
+  /** Render a decorative SVG from the fixed icon catalogue. */
   const icon = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
 
   const NAV = [
@@ -123,6 +128,7 @@
   }
 
   let lastUtterance = 0;
+  /** Speak in the selected language while animating the mascot. */
   async function talk(text, lang = L.lang) {
     const utterance = ++lastUtterance;
     U.setTalking(true);
@@ -134,6 +140,7 @@
   }
 
   let toastTimer = null;
+  /** Display a transient assistant reply and optionally read it aloud. */
   async function toast(text, speak = true) {
     clearTimeout(toastTimer);
     const el = $('#toast');
@@ -154,19 +161,23 @@
   }
 
   const history = {
+    /** Read validated stories from this browser. */
     all() {
       return store.readHistory();
     },
+    /** Keep the most recent check for a story, within the local history limit. */
     add(item) {
       const list = history.all().filter((x) => x.text !== item.text);
       list.unshift(item);
       store.set('history', JSON.stringify(list.slice(0, store.HISTORY_LIMIT)));
     },
+    /** Remove the saved check history from this browser. */
     clear() {
       store.set('history', null);
     },
   };
 
+  /** Format an ISO timestamp relative to the current time and language. */
   function timeAgo(iso) {
     const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
     if (m < 1) return t('ago_now');
@@ -177,16 +188,22 @@
   }
 
   // Localised views of a detector result.
+  /** Return the translated name of a known scam category. */
   const catName = (id) => t('cat_' + id);
+  /** Return the translated headline for a verdict. */
   const vTitle = (v) => t('v_' + v + '_t');
+  /** Return the translated explanation for a verdict. */
   const vSub = (v) => t('v_' + v + '_s');
+  /** Translate the rules that contributed to a verdict. */
   function reasonsOf(r) {
     return (r.reasonIds || []).map((id) => t(id));
   }
+  /** Select translated next steps for this category and verdict. */
   function stepsOf(r) {
     if (r.category) return t('steps_' + r.category.id);
     return r.verdict === 'safe' || r.verdict === 'need_more' ? t('steps_safe') : t('steps_general');
   }
+  /** Combine the verdict, first reason and first next step for speech. */
   function spokenSummary(r) {
     const head = t('sp_' + r.verdict);
     if (r.verdict === 'need_more') return head;
@@ -196,6 +213,7 @@
   }
 
   // ---------- routing ----------
+  /** Navigate to a hash route and optionally run a callback after rendering. */
   function go(path, after) {
     state.after = after || null;
     if ((location.hash.slice(1) || '/') === path) render();
@@ -219,6 +237,7 @@
   ];
 
   let rendered = false;
+  /** Release the previous view and mount the controller for the current route. */
   function render() {
     state.flow++;
     lastUtterance++;
@@ -251,6 +270,7 @@
     if (after) window.AuviraView.delay(after, 60);
   }
 
+  /** Refresh shared navigation, language selectors and translated shell labels. */
   function renderChrome() {
     $('#nav').innerHTML = NAV.map((n) => `<a href="#${esc(n.path)}" data-path="${esc(n.path)}">${icon(n.icon)}<span>${esc(t(n.key))}${L.lang === 'en' ? '' : `<small>${esc(n.en)}</small>`}</span></a>`).join('');
     $('#tabbar').innerHTML = NAV.slice(0, 5).map((n) => `<a href="#${esc(n.path)}" data-path="${esc(n.path)}">${icon(n.icon)}<span>${esc(t(n.key))}</span></a>`).join('');
@@ -260,6 +280,7 @@
     if (bannerKey) banner(bannerKey);
   }
 
+  /** Switch languages and refresh the current view and spoken prompt. */
   function setLang(code, speak = true) {
     if (!L.LANGS.some((l) => l.code === code)) return;
     L.set(code);
@@ -291,12 +312,19 @@
   }
 
   // ---------- errors ----------
+  /** Display the localised recognition-unavailable message. */
   function unsupported() {
     banner('err_unsupported');
   }
+  /** Display the localised microphone permission message. */
   function micDenied() {
     banner('err_mic');
   }
 
-  Object.assign(app, { VR, C, S, U, L, t, $, esc, icon, state, history, catName, api, talk, toast, banner, go, setLang, unsupported, $$, MIC, D, exampleIcon, vTitle, reasonsOf, riskOf, liveBadge, catIcon, VICON, vSub, stepsOf, spokenSummary, micDenied, render, timeAgo, renderChrome });
+  Object.assign(app, {
+    $, $$, C, D, L, S, U, VR, t, esc, state, history,
+    MIC, VICON, icon, catIcon, exampleIcon,
+    catName, vTitle, vSub, reasonsOf, stepsOf, spokenSummary, timeAgo, riskOf,
+    api, go, render, renderChrome, setLang, talk, toast, banner, liveBadge, unsupported, micDenied,
+  });
 })(window.AuviraApp = {});

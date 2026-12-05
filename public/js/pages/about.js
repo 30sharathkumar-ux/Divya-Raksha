@@ -29,6 +29,7 @@
     ['lock', 'Private by design', 'Checks run on the phone; no paid APIs; nothing is recorded.'],
   ];
 
+  /** Render the project information and references in the supplied page container. */
   function pageAbout(el) {
     el.innerHTML = `
       <div class="page-head"><span class="eyebrow">${icon('info')} ${esc(t('about_eyebrow'))}</span><h1>${esc(t('about_h1'))}</h1>
