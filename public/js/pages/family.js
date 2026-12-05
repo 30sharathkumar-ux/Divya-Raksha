@@ -1,6 +1,9 @@
 /* Family message composer and voice controls. */
 (function (app) {
   'use strict';
+  const VOICE_TURN_MS = 8000;
+  const OPEN_PROMPT_MS = 350;
+
   const { D, S, L, t, $, $$, esc, MIC, icon, state, catName, talk, micDenied } = app;
 
   // ---------- share with family ----------
@@ -156,7 +159,7 @@
       if (flow !== voiceFlow || !st.open) return;
       mic.classList.add('on');
       heard.textContent = t('ss_listening');
-      const r = await S.listenOnce(L.lang, { signal: speech.signal, timeoutMs: 8000, onInterim: (x) => (heard.textContent = '“' + x + '”') });
+      const r = await S.listenOnce(L.lang, { signal: speech.signal, timeoutMs: VOICE_TURN_MS, onInterim: (x) => (heard.textContent = '“' + x + '”') });
       mic.classList.remove('on');
       if (flow !== voiceFlow || !st.open) return;
       if (r.error) {
@@ -180,7 +183,7 @@
       if (!st.open) return;
       const hasName = !!$('#ss-name', sheet).value.trim();
       voiceTurn(hasName ? t('ss_ready') : t('ss_ask_name'), !hasName);
-    }, 350);
+    }, OPEN_PROMPT_MS);
   }
 
   Object.assign(app, { callShareCtx, openShare });

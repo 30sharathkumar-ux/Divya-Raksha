@@ -1,6 +1,8 @@
 /* Microphone and recognition diagnostics. */
 (function (app) {
   'use strict';
+  const LEVEL_TEST_MS = 8000;
+
   const { L, $, esc, icon } = app;
 
   // ---------- mic test (diagnosis when voice doesn't work) ----------
@@ -121,7 +123,7 @@
         };
         loop();
         $('#mt-level-btn').textContent = 'रोकें · Stop';
-        const timer = setTimeout(() => levelStop && levelStop(), 8000);
+        const timer = setTimeout(() => levelStop && levelStop(), LEVEL_TEST_MS);
         levelStop = () => {
           clearTimeout(timer);
           cancelAnimationFrame(raf);

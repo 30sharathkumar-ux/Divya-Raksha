@@ -93,7 +93,16 @@ function flush() {
 function changed() {
   dirty = true;
   cachedTrends = undefined;
-  if (!pendingSave) pendingSave = setTimeout(flush, SAVE_DELAY_MS);
+  if (!pendingSave) pendingSave = setTimeout(flushScheduled, SAVE_DELAY_MS);
+}
+
+function flushScheduled() {
+  try {
+    flush();
+  } catch (error) {
+    console.error('Could not save anonymous counts:', error.code);
+    pendingSave = setTimeout(flushScheduled, SAVE_DELAY_MS);
+  }
 }
 
 function trends() {
@@ -188,6 +197,18 @@ async function api(req, res, pathname) {
 }
 
 // ---------- static files ----------
+const gzipCache = new Map();
+function gzipFile(file, etag) {
+  const previous = gzipCache.get(file);
+  if (previous?.etag === etag) return previous.body;
+  const body = fs.promises.readFile(file).then(compress);
+  gzipCache.set(file, { etag, body });
+  body.catch(() => {
+    if (gzipCache.get(file)?.body === body) gzipCache.delete(file);
+  });
+  return body;
+}
+
 async function serveStatic(req, res, pathname) {
   if (!['GET', 'HEAD'].includes(req.method)) return send(res, 404, 'not found', 'text/plain');
   const relative = path.extname(pathname) ? pathname : '/index.html';
@@ -211,15 +232,15 @@ async function serveStatic(req, res, pathname) {
   }
   res.setHeader('Content-Type', MIME[path.extname(file)] || 'application/octet-stream');
   if (req.method === 'HEAD') return res.end();
-  const data = await fs.promises.readFile(file);
   const gzipAccepted = (req.headers['accept-encoding'] || '').split(',').some((item) =>
     /^\s*gzip\s*(?:;\s*q=(?:1(?:\.0{1,3})?|0?\.\d{1,3}))?\s*$/i.test(item) &&
     !/q=0?\.0+\s*$/.test(item));
-  if (gzipAccepted && data.length >= GZIP_MIN_BYTES && !['.png', '.ico'].includes(path.extname(file))) {
+  if (gzipAccepted && stat.size >= GZIP_MIN_BYTES && !['.png', '.ico'].includes(path.extname(file))) {
+    const body = await gzipFile(file, etag);
     res.setHeader('Content-Encoding', 'gzip');
-    return res.end(await compress(data));
+    return res.end(body);
   }
-  res.end(data);
+  res.end(await fs.promises.readFile(file));
 }
 
 const server = http.createServer(async (req, res) => {

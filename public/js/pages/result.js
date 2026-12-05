@@ -1,6 +1,8 @@
 /* Spoken verdicts and follow-up questions. */
 (function (app) {
   'use strict';
+  const FOLLOWUP_TIMEOUT_MS = 6000;
+
   const { D, S, L, t, $, $$, esc, MIC, catIcon, icon, VICON, state, history, catName, vTitle, vSub, talk, reasonsOf, stepsOf, spokenSummary, go, micDenied } = app;
 
   /** Render the verdict, reasons and next steps in the supplied page container. */
@@ -67,7 +69,7 @@
       if (!mic) return;
       mic.classList.add('on');
       heard.textContent = t('yesno_hint');
-      const res = await S.listenOnce(L.lang, { timeoutMs: 6000, onInterim: (x) => (heard.textContent = '“' + x + '”') });
+      const res = await S.listenOnce(L.lang, { timeoutMs: FOLLOWUP_TIMEOUT_MS, onInterim: (x) => (heard.textContent = '“' + x + '”') });
       if (flow !== state.flow || !$('#fq-mic')) return;
       mic.classList.remove('on');
       if (res.error === 'not-allowed' || res.error === 'service-not-allowed') return micDenied();

@@ -1,6 +1,9 @@
 /* Interactive scam recognition practice. */
 (function (app) {
   'use strict';
+  const ANSWER_TIMEOUT_MS = 6000;
+  const NEXT_QUESTION_MS = 900;
+
   const { VR, C, S, L, t, $, $$, esc, MIC, icon, state, talk, render, micDenied } = app;
 
   /** Render the current practice question or final score in the supplied page container. */
@@ -54,7 +57,7 @@
     if (!mic) return;
     mic.classList.add('on');
     $('#p-heard').textContent = t('pr_say');
-    const res = await S.listenOnce(L.lang, { timeoutMs: 6000, onInterim: (x) => ($('#p-heard').textContent = '“' + x + '”') });
+    const res = await S.listenOnce(L.lang, { timeoutMs: ANSWER_TIMEOUT_MS, onInterim: (x) => ($('#p-heard').textContent = '“' + x + '”') });
     if (flow !== state.flow || !$('#p-mic')) return;
     $('#p-mic').classList.remove('on');
     if (res.error === 'not-allowed' || res.error === 'service-not-allowed') return micDenied();
@@ -80,7 +83,7 @@
     await talk(`${right ? t('say_right') : t('say_attn')} ${q.scam ? t('is_scam') : t('is_safe')}`);
     if (flow !== state.flow) return;
     await talk(q.why, L.contentLang() === 'en' ? 'en' : 'hi');
-    if (flow === state.flow) window.AuviraView.delay(() => flow === state.flow && nextPractice(), 900);
+    if (flow === state.flow) window.AuviraView.delay(() => flow === state.flow && nextPractice(), NEXT_QUESTION_MS);
   }
 
   function nextPractice() {

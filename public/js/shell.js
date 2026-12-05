@@ -306,8 +306,7 @@
       box.innerHTML = `<span class="live-dot"></span><b>${esc(t('live_label'))}</b><span class="muted">${esc(t('live_type'))}</span>`;
       return;
     }
-    const cls = verdict;
-    box.className = 'live ' + cls;
+    box.className = 'live ' + verdict;
     box.innerHTML = `<span class="live-dot"></span><b>${esc(t('live_label'))}:</b><span><b>${esc(title)}</b>${reason ? ' — ' + esc(reason) : ''}</span>`;
   }
 

@@ -1,6 +1,8 @@
 /* Live call risk meter and warnings. */
 (function (app) {
   'use strict';
+  const DEMO_WORD_MS = 170;
+
   const { D, S, L, t, $, esc, icon, catName, talk, banner, reasonsOf, riskOf, unsupported } = app;
 
   // ---------- Live Call Shield (real-time call scam detection) ----------
@@ -49,7 +51,7 @@
         if (!shield) return;
         shieldUpdate(words.slice(0, ++i).join(' '));
         if (i >= words.length) clearInterval(shield.timer);
-      }, 170);
+      }, DEMO_WORD_MS);
       return;
     }
     // Speak first, then listen, so Auvira doesn't hear itself.

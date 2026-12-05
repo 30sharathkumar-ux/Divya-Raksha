@@ -1,6 +1,8 @@
 /* SMS checks, share targets and demo inbox. */
 (function (app) {
   'use strict';
+  const DEMO_MESSAGE_INTERVAL_MS = 2600;
+
   const { t, $, $$, esc, icon, state, catName, api, talk, toast, liveBadge } = app;
 
   // ---------- SMS guard ----------
@@ -155,14 +157,14 @@
         clearInterval(demoTimer);
         showSmsAlert(sms, r);
         const resume = () => {
-          if (flow === state.flow) demoTimer = setInterval(push, 2600);
+          if (flow === state.flow) demoTimer = setInterval(push, DEMO_MESSAGE_INTERVAL_MS);
         };
         const a = $('#sms-alert');
         $$('[data-a]', a).forEach((b) => b.addEventListener('click', resume, { once: true }));
       }
     };
     push();
-    demoTimer = setInterval(push, 2600);
+    demoTimer = setInterval(push, DEMO_MESSAGE_INTERVAL_MS);
   }
 
   /** Render the SMS input, share target and demo inbox in the supplied page container. */

@@ -1,8 +1,17 @@
 /* Listening overlay, examples and spoken navigation. */
 (function (app) {
   'use strict';
+  const ERROR_DISPLAY_MS = 3500;
+  const QUIET_HINT_MS = 5000;
+  const EXAMPLE_WORD_MS = 85;
+  const EXAMPLE_PAUSE_MS = 450;
+
   const { VR, C, S, U, L, t, $, esc, icon, state, catName, api, talk, toast, banner, go, setLang, unsupported } = app;
 
+  const LISTEN_WINDOW = {
+    story: { silence: 3200, giveUp: 14_000 },
+    any: { silence: 1800, giveUp: 9000 },
+  };
   let ovWave = null;
   // ---------- voice: listening overlay ----------
   /** Resolve with a transcript, an empty string for silence, or null on cancellation. */
@@ -16,8 +25,7 @@
       return Promise.resolve(null);
     }
     S.stopSpeaking();
-    const silence = mode === 'story' ? 3200 : 1800;
-    const giveUp = mode === 'story' ? 14000 : 9000;
+    const { silence, giveUp } = mode === 'story' ? LISTEN_WINDOW.story : LISTEN_WINDOW.any;
     return new Promise((resolve) => {
       const ov = $('#overlay');
       ov.hidden = false;
@@ -63,7 +71,7 @@
           $('#ov-text').innerHTML = icon('triangle');
           $('#ov-hint').textContent = t(key);
           banner(key);
-          window.AuviraView.delay(() => finish(null), 3500);
+          window.AuviraView.delay(() => finish(null), ERROR_DISPLAY_MS);
         },
       });
       try {
@@ -77,7 +85,7 @@
         const now = Date.now();
         if (lastHeard && now - lastHeard > silence) finish(text.trim());
         else if (!lastHeard && now - start > giveUp) finish('');
-        else if (!lastHeard && now - start > 5000 && !$('#ov-mictest')) {
+        else if (!lastHeard && now - start > QUIET_HINT_MS && !$('#ov-mictest')) {
           $('#ov-hint').innerHTML = `${esc(t('ov_hint_quiet'))} · <a href="#/mic" id="ov-mictest" class="mic-test-link">Mic test →</a>`;
           $('#ov-mictest').onclick = () => finish(null);
         }
@@ -113,9 +121,9 @@
       $('#ov-text').textContent = words.slice(0, ++i).join(' ');
       if (i >= words.length) {
         clearInterval(timer);
-        cancelFinish = window.AuviraView.delay(complete, 450);
+        cancelFinish = window.AuviraView.delay(complete, EXAMPLE_PAUSE_MS);
       }
-    }, 85);
+    }, EXAMPLE_WORD_MS);
     $('#ov-cancel').onclick = close;
     $('#ov-done').onclick = complete;
   }
