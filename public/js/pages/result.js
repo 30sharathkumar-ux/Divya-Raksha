@@ -12,7 +12,7 @@
     el.innerHTML = `
       <div class="verdict ${r.verdict}">
         <div class="v-badge" aria-hidden="true">${icon(VICON[r.verdict])}</div>
-        <div style="position:relative">
+        <div class="relative">
           <span class="cat">${r.category ? `${catIcon(r.category.id)} ${esc(catName(r.category.id))}` : icon('search') + ' ' + t('general_check')}</span>
           <h1>${vTitle(r.verdict)}</h1>
           <p>${vSub(r.verdict)}</p>
@@ -27,9 +27,9 @@
         </div>
       </div>` : ''}
       <div class="grid g2 section">
-        <div class="card"><h3>${t('why')}</h3><ul class="list reasons ${reasons.length ? '' : 'ok'}" style="margin-top:14px">${shown.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="card"><h3>${t('why')}</h3><ul class="list reasons ${reasons.length ? '' : 'ok'} mt-14">${shown.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
           <div class="said">${t('you_said')}<q>${esc(state.text)}</q></div></div>
-        <div class="card"><h3>${t('what_now')}</h3><ol class="list steps" style="margin-top:14px">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        <div class="card"><h3>${t('what_now')}</h3><ol class="list steps mt-14">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
       </div>
       <div class="actions">
         <a class="btn red big" href="tel:1930">${icon('phone')} ${t('call_1930')}</a>
@@ -37,8 +37,8 @@
         <button class="btn outline big" id="replay">${icon('speaker')} ${t('hear_again')}</button>
         <a class="btn soft big" href="#/check">${t('new_check')}</a>
       </div>
-      ${r.category ? `<p class="muted" style="margin-top:18px">${t('learn_more')} <a href="#/learn/${r.category.id}" style="color:var(--brand);font-weight:700">${esc(catName(r.category.id))} — ${t('learn_more_how')}</a></p>` : ''}
-      <p class="muted" style="font-size:14px;margin-top:10px">${t('disclaimer')}</p>`;
+      ${r.category ? `<p class="muted mt-18">${t('learn_more')} <a href="#/learn/${r.category.id}" class="brand-link">${esc(catName(r.category.id))} — ${t('learn_more_how')}</a></p>` : ''}
+      <p class="muted text-14 mt-10">${t('disclaimer')}</p>`;
     $('#replay').onclick = speakVerdict;
     $('#share-btn').onclick = () => app.openShare(app.callShareCtx());
     $$('[data-ans]', el).forEach((b) => (b.onclick = () => answerFollowup(b.dataset.ans === 'yes')));

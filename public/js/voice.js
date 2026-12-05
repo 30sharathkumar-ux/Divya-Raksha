@@ -81,7 +81,7 @@
         if (lastHeard && now - lastHeard > silence) finish(text.trim());
         else if (!lastHeard && now - start > giveUp) finish('');
         else if (!lastHeard && now - start > 5000 && !$('#ov-mictest')) {
-          $('#ov-hint').innerHTML = `${esc(t('ov_hint_quiet'))} · <a href="#/mic" id="ov-mictest" style="color:#c7c4ff;font-weight:700">Mic test →</a>`;
+          $('#ov-hint').innerHTML = `${esc(t('ov_hint_quiet'))} · <a href="#/mic" id="ov-mictest" class="mic-test-link">Mic test →</a>`;
           $('#ov-mictest').onclick = () => finish(null);
         }
       }, 200);

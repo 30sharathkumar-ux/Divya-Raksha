@@ -24,25 +24,25 @@
       <div class="page-head"><span class="eyebrow">${icon('micline')} Mic test · माइक टेस्ट</span><h1>आवाज़ क्यों नहीं सुनाई दे रही?</h1>
         <p class="lead">3 छोटे टेस्ट — इनसे पता चलेगा कि गड़बड़ी कहाँ है। · Three quick tests to find what’s wrong.</p></div>
       <div class="card"><h3>1 · बुनियादी जाँच · Basics</h3>
-        <ul class="list" style="margin-top:12px">
+        <ul class="list mt-12">
           <li>${ok(window.isSecureContext)} सुरक्षित पेज (localhost / https) · Secure page</li>
           <li>${ok(goodBrowser)} ब्राउज़र: <b>${b}</b> ${goodBrowser ? '' : '— Chrome या Edge इस्तेमाल कीजिए · use Chrome or Edge'}</li>
           <li>${ok(!!Rec)} आवाज़ पहचान उपलब्ध · Speech recognition available ${b === 'Brave' ? '(Brave में बंद रहती है · disabled in Brave)' : ''}</li>
           <li id="mt-perm">माइक अनुमति · Mic permission</li>
           <li>${ok(navigator.onLine)} इंटरनेट · Internet</li>
         </ul>
-        <div id="mt-devices" class="muted" style="margin-top:10px;font-size:15px"></div>
+        <div id="mt-devices" class="muted mt-10 text-15"></div>
       </div>
       <div class="card section"><h3>2 · माइक लेवल · Mic level</h3>
-        <p class="muted" style="margin-top:6px">बटन दबाइए और कुछ बोलिए — बार हिलनी चाहिए। · Press and speak — the bar should move.</p>
+        <p class="muted mt-6">बटन दबाइए और कुछ बोलिए — बार हिलनी चाहिए। · Press and speak — the bar should move.</p>
         <div class="level"><span id="mt-level"></span></div>
-        <p id="mt-level-msg" class="muted" style="margin-top:8px"></p>
+        <p id="mt-level-msg" class="muted mt-8"></p>
         <div class="actions"><button class="btn primary" id="mt-level-btn">माइक लेवल जाँचें · Test level</button></div>
       </div>
       <div class="card section"><h3>3 · आवाज़ पहचान · Speech recognition</h3>
-        <p class="muted" style="margin-top:6px">बटन दबाकर बोलिए: “नमस्ते, मेरा नाम …” · Press and say a sentence.</p>
-        <div class="actions" style="margin-top:10px">
-          <select id="mt-lang" class="sms-input" style="max-width:220px">${L.LANGS.map((l) => `<option value="${l.code}" ${l.code === L.lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select>
+        <p class="muted mt-6">बटन दबाकर बोलिए: “नमस्ते, मेरा नाम …” · Press and say a sentence.</p>
+        <div class="actions mt-10">
+          <select id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${l.code}" ${l.code === L.lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select>
           <button class="btn primary" id="mt-rec-btn">पहचान टेस्ट · Test recognition</button>
         </div>
         <p id="mt-heard" class="mt-heard"></p>
@@ -50,7 +50,7 @@
         <p id="mt-verdict" class="mt-verdict" hidden></p>
       </div>
       <div class="card section"><h3>अगर बार नहीं हिलती · If the bar doesn’t move</h3>
-        <ol class="list steps" style="margin-top:12px">
+        <ol class="list steps mt-12">
           <li>Chrome में <code>chrome://settings/content/microphone</code> खोलिए और ऊपर सही माइक चुनिए। · Pick the right mic at the top.</li>
           <li>Windows: Settings → Privacy &amp; security → Microphone → “Let desktop apps access” चालू कीजिए। · Turn on mic access for desktop apps.</li>
           <li>लैपटॉप का माइक म्यूट (Fn key / mute light) तो नहीं? हेडसेट लगा हो तो उसका माइक चुनिए। · Check hardware mute; pick your headset mic.</li>

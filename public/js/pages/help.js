@@ -6,7 +6,7 @@
   function pageHelp(el) {
     const steps = t('sos_steps');
     el.innerHTML = `
-      <div class="sos-hero"><span class="eyebrow" style="color:#fecaca">${icon('life')} ${t('help_eyebrow')}</span><h1 style="margin-top:8px">${t('help_h1')}</h1>
+      <div class="sos-hero"><span class="eyebrow sos-eyebrow">${icon('life')} ${t('help_eyebrow')}</span><h1 class="mt-8">${t('help_h1')}</h1>
         <p>${t('help_lead')}</p>
         <div class="actions"><a class="btn light big" href="tel:1930">${icon('phone')} ${t('call_now')}</a><button class="btn ghost-light big" id="sos-family">${icon('chat')} ${t('ask_family_help')}</button><button class="btn ghost-light big" id="sos-hear">${icon('speaker')} ${t('hear')}</button></div></div>
       <div class="card section"><div class="timeline">${steps.map((s, i) => `<div class="tl"><span class="num">${i + 1}</span><div><b>${esc(s.t)}</b><p>${esc(s.d)}</p></div></div>`).join('')}</div></div>

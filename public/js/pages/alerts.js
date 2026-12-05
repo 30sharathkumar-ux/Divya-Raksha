@@ -25,14 +25,17 @@
     body.innerHTML = `
       <div class="grid g3 stats">
         <div class="stat"><div class="n">${tr.week}</div><div class="l">${t('al_week')}</div></div>
-        <div class="stat"><div class="n" style="color:var(--red)">${tr.scams}</div><div class="l">${t('al_scams')}</div></div>
+        <div class="stat"><div class="n stat-red">${tr.scams}</div><div class="l">${t('al_scams')}</div></div>
         <div class="stat"><div class="n ic-n">${catIcon(top.id)}</div><div class="l">${esc(catName(top.id))}<small>${t('al_top')}</small></div></div>
       </div>
       <div class="card section">${tr.byCategory.map((c) => `
         <div class="trend-row"><span class="ic">${catIcon(c.id)}</span><div><b>${esc(catName(c.id))}</b>${L.lang === 'en' ? '' : `<small>${esc(c.nameEn)}</small>`}</div>
-          <div class="mid"><div class="bar"><span style="width:${Math.round((c.count / max) * 100)}%"></span></div><div class="cnt">${c.count} ${t('reports')} · ${esc(t('steps_' + c.id)[0])}</div></div>
+          <div class="mid"><div class="bar"><span></span></div><div class="cnt">${c.count} ${t('reports')} · ${esc(t('steps_' + c.id)[0])}</div></div>
           <button class="icon-btn" data-hear="${c.id}" aria-label="${esc(t('hear'))}">${icon('speaker')}</button></div>`).join('')}</div>
-      <p class="muted" style="font-size:14px;margin-top:14px">${t('demo_note')} <button id="reset-demo" style="border:0;background:none;color:var(--brand);text-decoration:underline;padding:0;font:inherit">${t('reset')}</button></p>`;
+      <p class="muted text-14 mt-14">${t('demo_note')} <button id="reset-demo" class="reset-link">${t('reset')}</button></p>`;
+    $$('.bar span', body).forEach((bar, i) => {
+      bar.style.width = Math.round(tr.byCategory[i].count / max * 100) + '%';
+    });
     $$('[data-hear]').forEach((b) => (b.onclick = () => talk(`${catName(b.dataset.hear)}. ${t('steps_' + b.dataset.hear)[0]}`)));
     $('#reset-demo').onclick = async () => {
       try {

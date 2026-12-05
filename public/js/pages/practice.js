@@ -26,16 +26,17 @@
     const q = items[P.i];
     el.innerHTML = `
       <div class="page-head"><span class="eyebrow">${icon('target')} ${t('pr_eyebrow')}</span><h1>${t('pr_h1')}</h1><p class="lead">${t('pr_lead')}</p>${app.contentNote()}</div>
-      <div class="p-top"><div class="p-progress"><span style="width:${(P.i / total) * 100}%"></span></div><span class="p-score">${P.i + 1} / ${total} · ${P.score} ✓</span></div>
+      <div class="p-top"><div class="p-progress"><span></span></div><span class="p-score">${P.i + 1} / ${total} · ${P.score} ✓</span></div>
       <div class="call-card"><span class="who">${icon(/SMS|WhatsApp|व्हाट्सऐप/i.test(q.who) ? 'message' : 'phone')} ${esc(L.clean(q.who))}</span><p class="says">“${esc(q.says)}”</p><p class="ask">${t('pr_ask')}</p></div>
       <div class="answer-row">
-        <button class="mic-round" id="p-mic" aria-label="${esc(t('pr_say'))}" style="width:62px;height:62px">${MIC}</button>
+        <button class="mic-round practice-mic" id="p-mic" aria-label="${esc(t('pr_say'))}">${MIC}</button>
         <button class="btn red" data-p="scam">${t('scam_btn')}</button>
         <button class="btn green" data-p="safe">${t('safe_btn')}</button>
       </div>
-      <p class="muted" id="p-heard" style="margin-top:8px;min-height:1.4em"></p>
+      <p class="muted mt-8 heard-line" id="p-heard"></p>
       <div id="p-feedback"></div>`;
     $$('[data-p]', el).forEach((b) => (b.onclick = () => practiceAnswer(b.dataset.p)));
+    $('.p-progress span', el).style.width = (P.i / total) * 100 + '%';
     $('#p-mic').onclick = () => practiceListen(++state.flow);
     (async () => {
       const flow = state.flow;
@@ -72,7 +73,7 @@
     const sc = $('.p-score');
     if (sc) sc.textContent = `${P.i + 1} / ${items.length} · ${P.score} ✓`;
     $$('[data-p]').forEach((b) => (b.disabled = true));
-    $('#p-feedback').innerHTML = `<div class="feedback ${right ? 'right' : 'wrong'}"><b>${right ? t('right') : t('wrong_attn')}</b>${q.scam ? t('is_scam') : t('is_safe')} ${esc(q.why)}<div class="actions" style="margin-top:12px"><button class="btn primary" id="p-next">${t('next_btn')} ${icon('arrow')}</button></div></div>`;
+    $('#p-feedback').innerHTML = `<div class="feedback ${right ? 'right' : 'wrong'}"><b>${right ? t('right') : t('wrong_attn')}</b>${q.scam ? t('is_scam') : t('is_safe')} ${esc(q.why)}<div class="actions mt-12"><button class="btn primary" id="p-next">${t('next_btn')} ${icon('arrow')}</button></div></div>`;
     $('#p-next').onclick = nextPractice;
     const flow = ++state.flow;
     await talk(`${right ? t('say_right') : t('say_attn')} ${q.scam ? t('is_scam') : t('is_safe')}`);

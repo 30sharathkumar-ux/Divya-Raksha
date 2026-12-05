@@ -97,7 +97,7 @@
         <div class="sa-top"><span class="sa-ic">${icon('octagon')}</span><div><b>${t('sh_alert_t')}</b><small>${r.category ? esc(catName(r.category.id)) : ''}</small></div></div>
         <p class="sa-why">${t('sh_alert_s')}</p>
         <ul class="sa-list">${reasonsOf(r).slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
-        <div class="actions" style="margin-top:16px"><button class="btn light" data-sh="ok">${icon('phoneOff')} ${t('sh_hungup')}</button><a class="btn ghost-light" href="tel:1930">${icon('phone')} 1930</a><button class="btn ghost-light" data-sh="family">${icon('chat')} ${t('tell_family')}</button></div>
+        <div class="actions mt-16"><button class="btn light" data-sh="ok">${icon('phoneOff')} ${t('sh_hungup')}</button><a class="btn ghost-light" href="tel:1930">${icon('phone')} 1930</a><button class="btn ghost-light" data-sh="family">${icon('chat')} ${t('tell_family')}</button></div>
       </div>`;
     a.hidden = false;
     navigator.vibrate && navigator.vibrate([400, 150, 400, 150, 400]);
@@ -124,9 +124,9 @@
       </div>
       <div class="grid g2 section">
         <div class="card"><h3>${icon('micline')} ${t('sh_heard')}</h3><p id="sh-text" class="sh-text">—</p></div>
-        <div class="card"><h3>${icon('flag')} ${t('sh_flags')}</h3><ul class="list reasons" id="sh-flags" style="margin-top:12px"><li class="muted">${t('sh_none')}</li></ul></div>
+        <div class="card"><h3>${icon('flag')} ${t('sh_flags')}</h3><ul class="list reasons mt-12" id="sh-flags"><li class="muted">${t('sh_none')}</li></ul></div>
       </div>
-      <div class="card section"><h3>${t('sh_how')}</h3><ol class="list steps" style="margin-top:12px">${t('sh_steps').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+      <div class="card section"><h3>${t('sh_how')}</h3><ol class="list steps mt-12">${t('sh_steps').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
         <p class="note">${icon('lock')} ${t('sh_privacy')}</p><p class="note">${icon('info')} ${t('sh_app_note')}</p></div>`;
     $('#sh-start').onclick = () => startShield(false);
     $('#sh-demo').onclick = () => {

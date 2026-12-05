@@ -34,21 +34,21 @@
       <div class="page-head"><span class="eyebrow">${icon('info')} ${t('about_eyebrow')}</span><h1>${t('about_h1')}</h1>
         <p class="lead">Auvira lets anyone describe a strange call or message by voice — in Hindi, English, Marathi, Bengali, Tamil or Telugu — and hear in seconds if it’s a scam, why, and what to do. Mascot: Peeku, the owl who listens for you.</p></div>
       <h2>The problem</h2>
-      <div class="grid g3" style="margin-top:14px">
-        <div class="stat"><div class="n" style="color:var(--alert)">₹22,845 cr</div><div class="l">lost to cyber fraud in 2024, up 206% <small>MHA in Parliament [1][2]</small></div></div>
-        <div class="stat"><div class="n" style="color:var(--alert)">36 lakh+</div><div class="l">cyber-fraud complaints in 2024 <small>NCRP + CFCFRMS [2]</small></div></div>
-        <div class="stat"><div class="n" style="color:var(--alert)">₹1,935 cr</div><div class="l">lost to fake-police “digital arrest” calls <small>MHA data [3][4]</small></div></div>
+      <div class="grid g3 mt-14">
+        <div class="stat"><div class="n alert-ink">₹22,845 cr</div><div class="l">lost to cyber fraud in 2024, up 206% <small>MHA in Parliament [1][2]</small></div></div>
+        <div class="stat"><div class="n alert-ink">36 lakh+</div><div class="l">cyber-fraud complaints in 2024 <small>NCRP + CFCFRMS [2]</small></div></div>
+        <div class="stat"><div class="n alert-ink">₹1,935 cr</div><div class="l">lost to fake-police “digital arrest” calls <small>MHA data [3][4]</small></div></div>
       </div>
       <p class="lead">Scams win in minutes through fear and hurry. The people targeted most — older parents, first-time smartphone users, people who don’t read English SMS — can’t stop to type a question. But they can say what happened.</p>
       <h2 class="section">Features</h2>
-      <div class="grid g3" style="margin-top:14px">${FEATURES.map(([ic, h, d]) => `<div class="topic" style="cursor:default"><span class="t-ic">${icon(ic)}</span><b>${esc(h)}</b><p>${esc(d)}</p></div>`).join('')}</div>
+      <div class="grid g3 mt-14">${FEATURES.map(([ic, h, d]) => `<div class="topic static-card"><span class="t-ic">${icon(ic)}</span><b>${esc(h)}</b><p>${esc(d)}</p></div>`).join('')}</div>
       <h2 class="section">Who it’s for</h2>
       <p class="lead">Older parents and grandparents (about 15 crore Indians are 60+ [6]), people more at ease in their own language, first-time smartphone users, and their families. Every one of India’s 100 crore+ phones receives these calls and SMS [5].</p>
       <h2 class="section">What it depends on</h2>
       <p class="lead">Browser speech recognition and the phone’s voices (free). Scam detection is Auvira’s own explainable rules — no AI model, no paid API key. If browser speech ever becomes costly or stops, Auvira can switch to open Indian-language speech models (AI4Bharat, Bhashini); typing and on-screen text always work.</p>
       <h2 class="section">References</h2>
       <ol class="refs">${REFS.map((r) => `<li><a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)} ${icon('ext')}</a><small>${esc(r.s)}</small></li>`).join('')}</ol>
-      <p class="muted" style="font-size:14px;margin-top:16px">Auvira gives guidance based on known scam patterns, not legal advice. If money was lost, call 1930 immediately.</p>`;
+      <p class="muted text-14 mt-16">Auvira gives guidance based on known scam patterns, not legal advice. If money was lost, call 1930 immediately.</p>`;
   }
 
   Object.assign(app, { pageAbout });

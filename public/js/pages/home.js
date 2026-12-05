@@ -34,12 +34,12 @@
           <div class="chips">${t('suggest').map((s) => `<button class="chip" data-say="${esc(s)}"><span class="q">“</span>${esc(s)}</button>`).join('')}</div>
         </div>
         <div class="quick grid g4">
-          <a class="qcard" href="#/check"><span class="qi" style="background:#efecff;color:#5b45f5">${icon('shield')}</span><b>${t('q_check_t')}</b><small>${t('q_check_d')}</small></a>
-          <a class="qcard" href="#/sms"><span class="qi" style="background:#e0f2fe;color:#0369a1">${icon('message')}</span><b>${t('q_sms_t')}</b><small>${t('q_sms_d')}</small></a>
+          <a class="qcard" href="#/check"><span class="qi quick-check">${icon('shield')}</span><b>${t('q_check_t')}</b><small>${t('q_check_d')}</small></a>
+          <a class="qcard" href="#/sms"><span class="qi quick-sms">${icon('message')}</span><b>${t('q_sms_t')}</b><small>${t('q_sms_d')}</small></a>
           <a class="qcard" href="#/shield"><span class="qi">${icon('radar')}</span><b>${t('q_shield_t')}</b><small>${t('q_shield_d')}</small></a>
-          <a class="qcard danger" href="#/help"><span class="qi" style="background:#fee2e2;color:#dc2626">${icon('life')}</span><b>${t('q_sos_t')}</b><small>${t('q_sos_d')}</small></a>
+          <a class="qcard danger" href="#/help"><span class="qi quick-sos">${icon('life')}</span><b>${t('q_sos_t')}</b><small>${t('q_sos_d')}</small></a>
         </div>
-        ${recent.length ? `<div class="section" style="width:100%;text-align:left"><div class="section-head"><h2>${t('recent')}</h2><a href="#/history">${t('see_all')}</a></div><div class="card">${recent.map(app.historyRow).join('')}</div></div>` : ''}
+        ${recent.length ? `<div class="section home-history"><div class="section-head"><h2>${t('recent')}</h2><a href="#/history">${t('see_all')}</a></div><div class="card">${recent.map(app.historyRow).join('')}</div></div>` : ''}
       </section>`;
     $('#home-orb').onclick = app.askAnything;
     $('#ask-type').onsubmit = (e) => {

@@ -37,7 +37,7 @@
         ${ctx.text ? `<label class="ss-check"><input type="checkbox" id="ss-include"> ${t('share_include')}</label>` : ''}
         <p class="ss-lbl">${t('share_preview')}</p>
         <textarea id="ss-msg" class="ss-msg" rows="10"></textarea>
-        <div class="actions" style="margin-top:12px">
+        <div class="actions mt-12">
           <a class="btn green big" id="ss-wa" target="_blank" rel="noopener">${icon('chat')} ${t('share_whatsapp')}</a>
           <a class="btn outline" id="ss-sms">${icon('message')} ${t('share_sms')}</a>
           <button class="btn soft" id="ss-copy">${t('share_copy')}</button>

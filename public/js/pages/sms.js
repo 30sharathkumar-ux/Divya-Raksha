@@ -54,13 +54,13 @@
     return `
       <div class="verdict ${cls}">
         <div class="v-badge" aria-hidden="true">${icon(SMS_ICON[r.verdict])}</div>
-        <div style="position:relative"><span class="cat">${icon('message')} SMS</span><h1>${esc(smsHeadline(r))}</h1><p>${esc(smsSub(r))}</p></div>
+        <div class="relative"><span class="cat">${icon('message')} SMS</span><h1>${esc(smsHeadline(r))}</h1><p>${esc(smsSub(r))}</p></div>
       </div>
       ${facts.length ? `<div class="facts">${facts.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       ${r.links.length ? `<div class="links-box">${icon('globe')}<div><small>${t('sms_lbl_links')}</small>${r.links.map((l) => `<code>${esc(l)}</code>`).join(' ')}</div></div>` : ''}
       <div class="grid g2 section">
-        ${reasons.length ? `<div class="card"><h3>${t('why')}</h3><ul class="list reasons" style="margin-top:14px">${reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-        <div class="card"><h3>${t('what_now')}</h3><ol class="list steps" style="margin-top:14px">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
+        ${reasons.length ? `<div class="card"><h3>${t('why')}</h3><ul class="list reasons mt-14">${reasons.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+        <div class="card"><h3>${t('what_now')}</h3><ol class="list steps mt-14">${steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol></div>
       </div>
       <div class="actions">
         ${r.verdict !== 'safe' ? `<a class="btn red" href="tel:1930">${icon('phone')} ${t('call_1930')}</a>` : ''}
@@ -112,7 +112,7 @@
         <div class="sa-top"><span class="sa-ic">${icon(SMS_ICON[r.verdict])}</span><div><b>${r.verdict === 'otp' ? t('alert_otp_t') : t('alert_scam_t')}</b><small>${esc(sms.sender)}</small></div></div>
         <p class="sa-msg">“${esc(sms.text)}”</p>
         <p class="sa-why">${esc(smsSub(r))}</p>
-        <div class="actions" style="margin-top:14px"><button class="btn light" data-a="open">${t('alert_open')}</button>${r.verdict !== 'safe' ? `<a class="btn red" href="tel:1930">${icon('phone')} 1930</a>` : ''}<button class="btn ghost-light" data-a="ok">${t('alert_ok')}</button></div>
+        <div class="actions mt-14"><button class="btn light" data-a="open">${t('alert_open')}</button>${r.verdict !== 'safe' ? `<a class="btn red" href="tel:1930">${icon('phone')} 1930</a>` : ''}<button class="btn ghost-light" data-a="ok">${t('alert_ok')}</button></div>
       </div>`;
     a.hidden = false;
     navigator.vibrate && navigator.vibrate([300, 120, 300, 120, 300]);
@@ -167,9 +167,9 @@
       <div class="sms-grid">
         <div class="card">
           <input id="sms-sender" class="sms-input" placeholder="${esc(t('sms_sender_ph'))}" aria-label="${esc(t('sms_lbl_sender'))}">
-          <textarea id="sms-text" class="story" placeholder="${esc(t('sms_text_ph'))}" style="margin-top:10px"></textarea>
+          <textarea id="sms-text" class="story mt-10" placeholder="${esc(t('sms_text_ph'))}"></textarea>
           <div id="sms-live" class="live"></div>
-          <div class="actions" style="margin-top:12px">
+          <div class="actions mt-12">
             <button class="btn primary" id="sms-go">${icon('shield')} ${t('sms_check')}</button>
             <button class="btn outline" id="sms-paste">${icon('clipboard')} ${t('sms_paste')}</button>
             <button class="btn soft" id="sms-mic">${icon('speaker')} ${t('sms_read')}</button>
@@ -178,17 +178,17 @@
         </div>
         <div class="card share-card">
           <h3>${icon('download')} ${t('sms_share_t')}</h3>
-          <ol class="list steps" style="margin-top:14px">${t('sms_share_steps').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-          <button class="btn brand" id="install-btn" style="margin-top:16px">${icon('download')} ${t('sms_install')}</button>
-          <p class="muted" id="install-hint" style="font-size:14px;margin-top:8px" hidden>${t('sms_install_hint')}</p>
+          <ol class="list steps mt-14">${t('sms_share_steps').map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
+          <button class="btn brand mt-16" id="install-btn">${icon('download')} ${t('sms_install')}</button>
+          <p class="muted text-14 mt-8" id="install-hint" hidden>${t('sms_install_hint')}</p>
         </div>
       </div>
       <div id="sms-result" class="section" hidden></div>
       <div class="section demo-wrap">
         <div>
           <span class="pill">DEMO</span>
-          <h2 style="margin-top:10px">${t('sms_demo_t')}</h2>
-          <p class="lead" style="font-size:17px">${t('sms_demo_lead')}</p>
+          <h2 class="mt-10">${t('sms_demo_t')}</h2>
+          <p class="lead text-17">${t('sms_demo_lead')}</p>
           <div class="actions"><button class="btn brand big" id="demo-btn">${icon('play')} ${t('sms_demo_start')}</button></div>
         </div>
         <div class="phone"><div class="phone-top"><span>${t('sms_inbox')}</span><span>9:41</span></div><div class="inbox" id="inbox"><p class="muted inbox-empty">${icon('inbox')}</p></div></div>
