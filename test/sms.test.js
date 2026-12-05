@@ -70,3 +70,13 @@ test('sender type detection', () => {
   assert.equal(S.senderType('+91 98765 43210'), 'personal');
   assert.equal(S.senderType(''), 'unknown');
 });
+
+for (const [name, text, verdict] of require('./scenarios')) {
+  test('SMS edge case: ' + name, () => assert.equal(S.analyzeSms(text, '').verdict, verdict));
+}
+
+test('a genuine delivery OTP is masked and classified as a code', () => {
+  const result = S.analyzeSms('Your delivery OTP is 451206 for your order. Never share it by phone.', 'AX-PARCEL');
+  assert.equal(result.verdict, 'otp');
+  assert.equal(result.otpMasked, '••••06');
+});

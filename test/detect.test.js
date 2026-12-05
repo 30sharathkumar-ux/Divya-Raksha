@@ -72,3 +72,12 @@ test('live call demo scripts become a scam before the call ends', () => {
   // first line alone is not yet a scam (no false alarm too early)
   assert.notEqual(D.analyze(en[0]).verdict, 'scam');
 });
+
+for (const [name, text, verdict, category] of require('./scenarios')) {
+  test('story edge case: ' + name, () => {
+    const result = D.analyze(text);
+    assert.equal(result.verdict, verdict);
+    assert.equal(result.category?.id ?? null, category);
+    if (name === 'secrecy and urgency') assert.deepEqual(result.reasonIds.sort(), ['secrecy', 'urgency']);
+  });
+}
