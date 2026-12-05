@@ -23,8 +23,7 @@
       document.body.appendChild(sheet);
     }
     const st = { mode: mode || (ctx.source === 'sos' ? 'help' : 'inform'), include: false, note: '', open: true };
-    let savedName = '';
-    try { savedName = localStorage.getItem('pp-name') || ''; } catch { /* ignore */ }
+    const savedName = window.AuviraStorage.get('name') || '';
     sheet.innerHTML = `
       <div class="ss-card">
         <div class="ss-head"><div><h2>${icon('chat')} ${t('share_title')}</h2><p class="muted">${t('share_sub')}</p></div><button class="icon-btn" data-ss="close" aria-label="${esc(t('share_close'))}">✕</button></div>
@@ -48,7 +47,7 @@
     const msgBox = $('#ss-msg', sheet);
     const update = () => {
       const name = $('#ss-name', sheet).value.trim();
-      try { localStorage.setItem('pp-name', name); } catch { /* ignore */ }
+      window.AuviraStorage.set('name', name);
       msgBox.value = window.ShareMsg.compose(ctx, { mode: st.mode, name, includeOriginal: st.include, note: st.note }, t);
       $$('.ss-mode', sheet).forEach((b) => b.classList.toggle('on', b.dataset.mode === st.mode));
       syncLinks();

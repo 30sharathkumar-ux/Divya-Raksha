@@ -9,6 +9,8 @@ const R = require('../public/js/router.js');
 
 // Load the browser-only translation file in a tiny fake browser.
 const ctx = { window: {}, localStorage: { getItem: () => null, setItem() {} }, document: { documentElement: {} } };
+ctx.window.ScamDetect = require('../public/js/detect.js');
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/storage.js'), 'utf8'), ctx);
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../public/js/i18n.js'), 'utf8'), ctx);
 const I = ctx.window.I18N;
 

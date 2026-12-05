@@ -2,6 +2,7 @@
 (function (app) {
   'use strict';
   const D = window.ScamDetect;
+  const store = window.AuviraStorage;
   const VR = window.VoiceRouter;
   const C = window.AuviraContent;
   const S = window.AuviraSpeech;
@@ -103,10 +104,8 @@
   // ---------- on-device fallback for the alerts board ----------
   const DEMO_MIX = { digital_arrest: 14, kyc: 11, otp: 9, electricity: 8, upi: 6, family: 5, lottery: 4, job: 4, investment: 3, remote: 2 };
   function localReports() {
-    try {
-      const saved = JSON.parse(localStorage.getItem('pp-reports') || 'null');
-      if (Array.isArray(saved)) return saved;
-    } catch { /* ignore */ }
+    const saved = store.readReports();
+    if (saved) return saved;
     const now = Date.now();
     const out = [];
     let i = 0;
@@ -130,10 +129,10 @@
       const b = opts.body || {};
       reports.push({ category: b.category, verdict: b.verdict, at: Date.now() });
     } else if (path === '/reset-demo') {
-      localStorage.removeItem('pp-reports');
+      store.set('reports', null);
       reports = localReports();
     }
-    try { localStorage.setItem('pp-reports', JSON.stringify(reports.slice(-2000))); } catch { /* ignore */ }
+    if (opts.method === 'POST') store.set('reports', JSON.stringify(reports.slice(-store.REPORT_LIMIT)));
     return path === '/health' ? { ok: true } : path === '/reset-demo' ? { ok: true } : localTrends(reports);
   }
 
@@ -168,15 +167,15 @@
 
   const history = {
     all() {
-      try { return JSON.parse(localStorage.getItem('pp-history') || '[]'); } catch { return []; }
+      return store.readHistory();
     },
     add(item) {
       const list = history.all().filter((x) => x.text !== item.text);
       list.unshift(item);
-      localStorage.setItem('pp-history', JSON.stringify(list.slice(0, 30)));
+      store.set('history', JSON.stringify(list.slice(0, store.HISTORY_LIMIT)));
     },
     clear() {
-      localStorage.removeItem('pp-history');
+      store.set('history', null);
     },
   };
 

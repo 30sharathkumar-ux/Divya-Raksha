@@ -603,8 +603,8 @@
 
   let current = 'en';
   try {
-    const saved = localStorage.getItem('pp-lang');
-    if (saved && T[saved]) current = saved;
+    const saved = window.AuviraStorage.get('lang');
+    if (Object.hasOwn(T, saved)) current = saved;
   } catch { /* ignore */ }
 
   // The interface uses SVG icons, not emojis: strip pictographs from UI text.
@@ -636,9 +636,9 @@
     clean,
     get lang() { return current; },
     set(code) {
-      if (!T[code]) return;
+      if (!Object.hasOwn(T, code)) return;
       current = code;
-      try { localStorage.setItem('pp-lang', code); } catch { /* ignore */ }
+      window.AuviraStorage.set('lang', code);
       document.documentElement.lang = code;
     },
     /** Which language the long-form guide/practice content is shown in. */
