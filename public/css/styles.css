@@ -538,3 +538,12 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
+
+/* Contrast adjustments for text on alert surfaces. Decorative reds stay vivid. */
+.sos-link small, .verdict.suspicious .cat, .verdict.suspicious p { opacity: 1; }
+.btn.red, .sos-pill, .shield-card[data-state="scam"] { background-color: #d24247; }
+.btn.red:hover { background-color: var(--alert-dark); }
+.verdict.scam { background-color: #c13d41; }
+.sos-hero, .sa-card { background-color: #b4393d; }
+.sa-top small { color: rgba(255, 255, 255, 0.86); }
+.sms-alert.otp .sa-top small { color: rgba(255, 255, 255, 0.79); }
