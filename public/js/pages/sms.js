@@ -43,7 +43,7 @@
   }
 
   function smsResultHtml(r) {
-    const cls = r.verdict === 'otp' ? 'otp' : r.verdict;
+    const cls = r.verdict;
     const reasons = smsReasons(r);
     const facts = [];
     if (r.otpMasked) facts.push([t('sms_lbl_otp'), r.otpMasked]);
@@ -134,7 +134,7 @@
     clearInterval(demoTimer);
     const list = $('#inbox');
     if (!list) return;
-    list.innerHTML = '';
+    list.replaceChildren();
     $('#demo-btn').textContent = t('sms_demo_again');
     let i = 0;
     const flow = state.flow;

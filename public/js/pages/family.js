@@ -97,8 +97,11 @@
     let voiceFlow = 0;
     const send = (kind) => {
       const url = kind === 'sms' ? $('#ss-sms', sheet).href : $('#ss-wa', sheet).href;
-      const w = window.open(url, '_blank');
-      if (!w) window.location.href = url;
+      const popup = window.open('about:blank', '_blank');
+      if (popup) {
+        popup.opener = null;
+        popup.location.href = url;
+      } else window.location.href = url;
     };
     /** Understands: name, "I need help" / "warn others" / "just tell", "read it", "send", "SMS", "add the original", or any note to add. */
     const handle = async (said, askingName) => {
@@ -108,6 +111,7 @@
       if (has(['बंद', 'रहने दो', 'cancel', 'close', 'बाद में'])) { close(); return 'stop'; }
       if (has(['व्हाट्सऐप', 'व्हाट्सएप', 'whatsapp', 'भेज', 'send', 'शेयर', 'share'])) {
         await talk(t('ss_sending'));
+        if (!st.open) return 'stop';
         send(has(['एसएमएस', 'sms']) && !has(['whatsapp', 'व्हाट्सऐप', 'व्हाट्सएप']) ? 'sms' : 'wa');
         return 'stop';
       }

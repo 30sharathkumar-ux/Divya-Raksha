@@ -89,15 +89,17 @@
     // Level meter (its own stream; stopped before recognition test)
     $('#mt-level-btn').onclick = async () => {
       if (levelStop) return levelStop();
+      let stream;
+      let ctx;
       try {
         $('#mt-level-btn').disabled = true;
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         if (!active) {
           stream.getTracks().forEach((track) => track.stop());
           return;
         }
         $('#mt-level-btn').disabled = false;
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        ctx = new (window.AudioContext || window.webkitAudioContext)();
         const an = ctx.createAnalyser();
         an.fftSize = 512;
         ctx.createMediaStreamSource(stream).connect(an);
@@ -133,6 +135,8 @@
             : 'माइक से कोई आवाज़ नहीं आई — नीचे दिए कदम देखिए (गलत माइक चुना हो सकता है) · No sound from the mic — see the steps below.';
         };
       } catch (e) {
+        stream?.getTracks().forEach((track) => track.stop());
+        ctx?.close().catch(() => {});
         if (!active) return;
         $('#mt-level-btn').disabled = false;
         $('#mt-level-msg').textContent = '' + (e.name === 'NotAllowedError' ? 'माइक की अनुमति नहीं · Permission denied' : e.name === 'NotFoundError' ? 'कोई माइक नहीं मिला · No microphone found' : e.name === 'NotReadableError' ? 'माइक कोई और ऐप इस्तेमाल कर रहा है · Another app is using the mic' : e.name + ': ' + e.message);

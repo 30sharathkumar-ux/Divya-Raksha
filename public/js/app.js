@@ -9,6 +9,12 @@
       event.preventDefault();
       $('#page').focus();
     };
+    document.addEventListener('keydown', (event) => {
+      if (event.key === ' ' && event.target.matches('a[href]')) {
+        event.preventDefault();
+        if (!event.repeat) event.target.click();
+      }
+    });
     renderChrome();
     $('#dock-mic').onclick = app.askAnything;
     $('#dock-text').onclick = app.askAnything;

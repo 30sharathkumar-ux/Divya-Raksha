@@ -122,12 +122,14 @@
     return path === '/health' ? { ok: true } : path === '/reset-demo' ? { ok: true } : window.AuviraReports.summarize(reports).board;
   }
 
+  let lastUtterance = 0;
   async function talk(text, lang = L.lang) {
+    const utterance = ++lastUtterance;
     U.setTalking(true);
     try {
       await S.speak(text, lang, { rate: 0.97 });
     } finally {
-      U.setTalking(false);
+      if (utterance === lastUtterance) U.setTalking(false);
     }
   }
 
@@ -219,6 +221,7 @@
   let rendered = false;
   function render() {
     state.flow++;
+    lastUtterance++;
     window.AuviraView.leave();
     app.stopShield();
     S.stopSpeaking();
@@ -282,7 +285,7 @@
       box.innerHTML = `<span class="live-dot"></span><b>${esc(t('live_label'))}</b><span class="muted">${esc(t('live_type'))}</span>`;
       return;
     }
-    const cls = verdict === 'otp' ? 'otp' : verdict;
+    const cls = verdict;
     box.className = 'live ' + cls;
     box.innerHTML = `<span class="live-dot"></span><b>${esc(t('live_label'))}:</b><span><b>${esc(title)}</b>${reason ? ' — ' + esc(reason) : ''}</span>`;
   }

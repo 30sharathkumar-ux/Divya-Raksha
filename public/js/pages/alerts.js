@@ -16,7 +16,10 @@
         throw new Error('Invalid trends response');
       }
     } catch (e) {
-      body.innerHTML = `<p class="muted">${esc(e.message)}</p>`;
+      const message = document.createElement('p');
+      message.className = 'muted';
+      message.textContent = e.message;
+      body.replaceChildren(message);
       return;
     }
     if (!body.isConnected) return;

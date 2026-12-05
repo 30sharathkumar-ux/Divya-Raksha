@@ -507,21 +507,11 @@ svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-widt
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .reset-link { border: 0; background: none; color: var(--brand); text-decoration: underline; padding: 0; font: inherit; }
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .shrink { min-width: 0; }
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .sos-eyebrow { color: #fecaca; }
-:is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .stat-red { color: var(--red); }
+:is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .stat-red { color: inherit; }
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .static-card { cursor: default; }
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .text-14 { font-size: 14px; }
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .text-15 { font-size: 15px; }
 :is(#page, #overlay, #share-sheet, #sms-alert, #sh-alert) .text-17 { font-size: 17px; }
-.topic-digital_arrest { --c: #e11d48; }
-.topic-kyc { --c: #4f46e5; }
-.topic-otp { --c: #7c3aed; }
-.topic-family { --c: #ea580c; }
-.topic-electricity { --c: #ca8a04; }
-.topic-lottery { --c: #db2777; }
-.topic-upi { --c: #0891b2; }
-.topic-job { --c: #16a34a; }
-.topic-investment { --c: #0d9488; }
-.topic-remote { --c: #475569; }
 
 .visually-hidden, .skip-link:not(:focus) {
   position: absolute;

@@ -29,11 +29,12 @@
     );
   }
 
+  let finishSpeaking;
   /** Speak text; resolves when finished (or after a safety timeout). */
   function speak(text, lang = 'hi', { rate = 0.92 } = {}) {
     return new Promise((resolve) => {
       if (!window.speechSynthesis) return resolve();
-      window.speechSynthesis.cancel();
+      stopSpeaking();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = LANG[lang] || lang;
       const v = pickVoice(lang);
@@ -43,10 +44,12 @@
       const finish = () => {
         if (!done) {
           done = true;
+          finishSpeaking = undefined;
           clearTimeout(timer);
           resolve();
         }
       };
+      finishSpeaking = finish;
       u.onend = finish;
       u.onerror = finish;
       // Some browsers never fire onend: fall back to an estimate.
@@ -56,7 +59,8 @@
   }
 
   function stopSpeaking() {
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    window.speechSynthesis?.cancel();
+    finishSpeaking?.();
   }
 
   /**
