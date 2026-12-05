@@ -2,10 +2,24 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const { spawnSync } = require('node:child_process');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { setTimeout: wait } = require('node:timers/promises');
+
+test('invalid persisted reports fail at startup with a clear error', (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'auvira-invalid-db-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  fs.writeFileSync(path.join(dir, 'reports.json'), JSON.stringify({ reports: [null] }));
+  const result = spawnSync(process.execPath, ['-e', "require('./server.js')"], {
+    cwd: path.join(__dirname, '..'),
+    env: { ...process.env, DATA_DIR: dir },
+    encoding: 'utf8',
+  });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /Invalid reports database: report 0 is invalid/);
+});
 
 test('reports become visible immediately, batch on disk and survive shutdown at the cap', async (t) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'auvira-cap-'));

@@ -12,6 +12,11 @@
     "start": "node server.js",
     "test": "node --test \"test/*.test.js\"",
     "lint": "node scripts/lint.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" \"test/*.test.js\""
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-exclude=\"test/**\" \"test/*.test.js\"",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
   }
 }

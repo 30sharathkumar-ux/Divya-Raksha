@@ -22,7 +22,7 @@ const RATE_WINDOW_MS = 60_000;
 const REPORTS_PER_WINDOW = 30;
 const MAX_CLIENTS = 10_000;
 const SECURITY_HEADERS = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+  'Content-Security-Policy': "default-src 'self'; img-src 'self' data:; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
   'Permissions-Policy': 'microphone=(self)',
@@ -38,6 +38,7 @@ const DB_FILE = path.join(DATA_DIR, 'reports.json');
 const { CATEGORIES } = require('./public/js/detect.js');
 const CATEGORY_IDS = new Set(CATEGORIES.map((c) => c.id).concat('other'));
 const VERDICTS = new Set(['scam', 'suspicious', 'safe']);
+const REPORT_KEYS = new Set(['category', 'verdict', 'createdAt', 'demo']);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -57,10 +58,20 @@ function demoReports() {
   }));
 }
 
+function isStoredReport(report) {
+  return Boolean(report && typeof report === 'object' && !Array.isArray(report) &&
+    CATEGORY_IDS.has(report.category) && VERDICTS.has(report.verdict) &&
+    typeof report.createdAt === 'string' && Number.isFinite(Date.parse(report.createdAt)) &&
+    (report.demo === undefined || typeof report.demo === 'boolean') &&
+    Object.keys(report).every((key) => REPORT_KEYS.has(key)));
+}
+
 function loadDb() {
   try {
     const stored = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-    if (!Array.isArray(stored.reports)) throw new Error('Invalid reports database');
+    if (!stored || !Array.isArray(stored.reports)) throw new Error('Invalid reports database');
+    const invalidIndex = stored.reports.findIndex((report) => !isStoredReport(report));
+    if (invalidIndex !== -1) throw new Error(`Invalid reports database: report ${invalidIndex} is invalid`);
     return { reports: stored.reports.slice(-MAX_REPORTS) };
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;

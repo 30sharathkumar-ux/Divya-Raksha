@@ -25,7 +25,7 @@ From the repository root with Node.js 22 and npm installed, run:
 npm start
 ```
 
-Open [the local app](http://localhost:3000). Divya Raksha has **zero npm dependencies**, requires no API key and has no frontend build step. Chrome and Edge support the voice flow on compatible devices. Typing, pasting, example stories and the demo call work without microphone access.
+Open [the local app](http://localhost:3000). Divya Raksha has **zero runtime npm dependencies**, requires no API key and has no frontend build step. Chrome and Edge support the voice flow on compatible devices. Typing, pasting, example stories and the demo call work without microphone access.
 
 ## Using Divya Raksha
 
@@ -112,9 +112,10 @@ Browser speech recognition may send audio to the browser vendor. Opening WhatsAp
 npm run lint
 npm test
 npm run test:coverage
+npm run test:e2e
 ```
 
-Lint checks JavaScript syntax, script order and offline shell assets. Tests use the built-in Node runner, temporary data directories and ephemeral HTTP ports. On Node 22.23.5, **101 tests passed**. Coverage for the application scripts loaded by the Node suite was **91.68% of lines, 85.41% of branches and 80.72% of functions**. The server reached 96.69% line coverage, the story detector 99.64% and the SMS analyser 98.40%. The separate Chromium checks exercise browser-only pages outside these coverage totals.
+Lint checks JavaScript syntax, script order and offline shell assets. `npm test` and `npm run test:coverage` use Node's built-in runner with temporary data directories and ephemeral HTTP ports; **102 unit tests passed** on Node 24.13.0. `npm run test:e2e` runs the browser suite in Chromium, covering typed scam checks, SMS checks, responsive layout, keyboard focus trapping and axe accessibility scans. Install the browser once with `npx playwright install chromium`; CI installs it automatically. Coverage for application scripts loaded by the Node suite is **91.72% of lines, 85.49% of branches and 81.07% of functions**. The separate Chromium checks exercise browser-only pages outside these coverage totals.
 
 ## Deployment
 
