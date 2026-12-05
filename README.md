@@ -1,8 +1,8 @@
 # Divya Raksha: Voice-First Fraud Shield for India
 
-[![CI](https://github.com/namannaitik34/auvira/actions/workflows/ci.yml/badge.svg)](https://github.com/namannaitik34/auvira/actions/workflows/ci.yml) [![Licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/30sharathkumar-ux/Divya-Raksha/actions/workflows/ci.yml/badge.svg)](https://github.com/30sharathkumar-ux/Divya-Raksha/actions/workflows/ci.yml) [![Licence](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-Describe a suspicious call, paste a message or try a sample. Peeku, the voice assistant, explains which signs it found and reads the next step aloud. [Try the live demo](https://namannaitik34.github.io/auvira/)
+Describe a suspicious call, paste a message or try a sample. Peeku, the voice assistant, explains which signs it found and reads the next step aloud. [Try the live demo](https://30sharathkumar-ux.github.io/Divya-Raksha/)
 
 ## Challenge alignment
 
@@ -134,6 +134,8 @@ docker compose up --build
 ```
 
 For static hosting, publish the contents of `public/` over HTTPS. The service worker caches the app shell after the first online load. The static Alerts board uses demo and device-local counts. Node response headers and shared report counts are available on the server deployment. Configure equivalent headers at a static host that supports them.
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` publishes `public/` to GitHub Pages on pushes to `main`. GitHub Pages runs the static app only; its reports and Alerts board use device-local counts rather than the shared Node API. The Pages URL is `https://30sharathkumar-ux.github.io/Divya-Raksha/`.
 
 | Endpoint | Contract |
 | --- | --- |
