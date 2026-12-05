@@ -36,6 +36,43 @@ test('every language translates every core string', () => {
   }
 });
 
+test('about and microphone pages have localized copy in all six languages', () => {
+  const aboutLeads = new Set();
+  const micHeadings = new Set();
+  let aboutShape;
+  let micShape;
+  const shape = (value) => Array.isArray(value)
+    ? value.map(shape)
+    : value && typeof value === 'object'
+      ? Object.keys(value).sort().map((key) => [key, shape(value[key])])
+      : typeof value;
+  const strings = (value) => Array.isArray(value)
+    ? value.flatMap(strings)
+    : value && typeof value === 'object'
+      ? Object.values(value).flatMap(strings)
+      : [value];
+  for (const language of I.LANGS) {
+    I.set(language.code);
+    const about = I.t('about_copy');
+    const mic = I.t('mic_copy');
+    assert.equal(about.features.length, 12, language.code + ' about features');
+    assert.equal(about.stats.length, 3, language.code + ' about statistics');
+    assert.equal(mic.tips.length, 4, language.code + ' microphone tips');
+    assert.ok(strings(about).every((text) => typeof text === 'string' && text.trim()), language.code + ' about text');
+    assert.ok(strings(mic).every((text) => typeof text === 'string' && text.trim()), language.code + ' microphone text');
+    const currentAboutShape = JSON.stringify(shape(about));
+    const currentMicShape = JSON.stringify(shape(mic));
+    if (aboutShape) assert.equal(currentAboutShape, aboutShape, language.code + ' about translation shape');
+    if (micShape) assert.equal(currentMicShape, micShape, language.code + ' microphone translation shape');
+    aboutShape = currentAboutShape;
+    micShape = currentMicShape;
+    aboutLeads.add(about.lead);
+    micHeadings.add(mic.heading);
+  }
+  assert.equal(aboutLeads.size, 6, 'each language has translated About copy');
+  assert.equal(micHeadings.size, 6, 'each language has a translated microphone heading');
+});
+
 test('example stories in every language are recognised as scams', () => {
   for (const l of I.LANGS) {
     I.set(l.code);

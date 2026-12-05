@@ -56,7 +56,7 @@
     return `
       <div class="verdict ${cls}" ${cls === 'scam' ? 'role="alert"' : ''}>
         <div class="v-badge" aria-hidden="true">${icon(SMS_ICON[r.verdict])}</div>
-        <div class="relative"><span class="cat">${icon('message')} SMS</span><h1>${esc(smsHeadline(r))}</h1><p>${esc(smsSub(r))}</p></div>
+        <div class="relative"><span class="cat">${icon('message')} SMS</span><h1 id="sms-result-title">${esc(smsHeadline(r))}</h1><p>${esc(smsSub(r))}</p></div>
       </div>
       ${facts.length ? `<div class="facts">${facts.map(([k, v]) => `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}</div>` : ''}
       ${r.links.length ? `<div class="links-box">${icon('globe')}<div><small>${esc(t('sms_lbl_links'))}</small>${r.links.map((l) => `<code>${esc(l)}</code>`).join(' ')}</div></div>` : ''}
@@ -78,6 +78,8 @@
     const r = SG.analyzeSms(text, sender);
     box.innerHTML = smsResultHtml(r);
     box.hidden = false;
+    const announcement = $('#sms-announcement');
+    if (announcement) announcement.textContent = r.verdict === 'scam' ? '' : `${smsHeadline(r)}. ${smsSub(r)}`;
     $('[data-sms-hear]', box).onclick = () => talk(smsSpeech(r));
     const sb = $('[data-sms-share]', box);
     if (sb) {
@@ -191,6 +193,7 @@
         </div>
       </div>
       <div id="sms-result" class="section" hidden></div>
+      <div id="sms-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
       <div class="section demo-wrap">
         <div>
           <span class="pill">DEMO</span>

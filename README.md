@@ -90,7 +90,9 @@ scripts/lint.js                    Syntax and offline asset checks
 
 A keyboard user can skip to main content, follow focus to a new page heading and use Tab or Shift+Tab inside dialogs. Escape dismisses the listening overlay, family composer or scam warning and returns focus to the opener. Urgent scam warnings use an alert region. The reduced-motion preference stops decorative animations and shows a static listening waveform.
 
-Desktop and mobile Chromium checks covered 28 route and dialog views at 1280px and 390px. Nine additional interaction states included OTP and scam alerts, a suspicious follow-up, the practice response and the family composer. Rendered text and element bounds matched the original in the 28 compared views. Automated contrast and accessible-name checks passed in the sampled views. Native screen-reader and regional-language voice testing remain important before rollout.
+The About and microphone-diagnostics pages provide translated content in all six supported interface languages. SMS scam verdicts use an urgent alert; safe, suspicious and OTP results are announced through a polite status message without moving keyboard focus. The microphone test also announces changing level and recognition results.
+
+Desktop and mobile Chromium checks covered 28 route and dialog views at 1280px and 390px. Nine additional interaction states included OTP and scam alerts, a suspicious follow-up, the practice response and the family composer. Rendered text and element bounds matched the original in the 28 compared views. Automated contrast and accessible-name checks passed in the sampled views. The browser suite verifies safe and suspicious SMS announcements, while unit tests verify translated About and microphone copy in all six languages. Native screen-reader and regional-language voice testing remain important before rollout.
 
 | Adjusted element | Colour adjustment for WCAG AA text contrast |
 | --- | --- |
@@ -115,7 +117,7 @@ npm run test:coverage
 npm run test:e2e
 ```
 
-Lint checks JavaScript syntax, script order and offline shell assets. `npm test` and `npm run test:coverage` use Node's built-in runner with temporary data directories and ephemeral HTTP ports; **102 unit tests passed** on Node 24.13.0. `npm run test:e2e` runs the browser suite in Chromium, covering typed scam checks, SMS checks, responsive layout, keyboard focus trapping and axe accessibility scans. Install the browser once with `npx playwright install chromium`; CI installs it automatically. Coverage for application scripts loaded by the Node suite is **91.72% of lines, 85.49% of branches and 81.07% of functions**. The separate Chromium checks exercise browser-only pages outside these coverage totals.
+Lint checks JavaScript syntax, script order and offline shell assets. `npm test` and `npm run test:coverage` use Node's built-in runner with temporary data directories and ephemeral HTTP ports. `npm run test:e2e` runs the browser suite in Chromium, covering typed scam checks, SMS verdict announcements, responsive layout, keyboard focus trapping and axe accessibility scans. Install the browser once with `npx playwright install chromium`; CI installs it automatically. Coverage for application scripts loaded by the Node suite is reported by the coverage command. The separate Chromium checks exercise browser-only pages outside those coverage totals.
 
 ## Deployment
 

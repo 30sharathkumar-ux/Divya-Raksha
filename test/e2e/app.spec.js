@@ -42,6 +42,22 @@ test('SMS guard flags a suspicious KYC link', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Report on Chakshu' })).toBeVisible();
 });
 
+test('SMS guard announces safe and suspicious results', async ({ page }) => {
+  await page.goto('/#/sms', { waitUntil: 'domcontentloaded' });
+  const announcement = page.locator('#sms-announcement');
+  const message = page.locator('#sms-text');
+
+  await message.fill('Hi beta, reached home safely. Will call you at night.');
+  await page.getByRole('button', { name: 'Check SMS', exact: true }).click();
+  await expect(page.locator('#sms-result .verdict.safe')).toBeVisible();
+  await expect(announcement).toHaveText(/No danger signs in this SMS/);
+
+  await message.fill('Your order has been shipped. Track your account order at amazon.in/track');
+  await page.getByRole('button', { name: 'Check SMS', exact: true }).click();
+  await expect(page.locator('#sms-result .verdict.suspicious')).toBeVisible();
+  await expect(announcement).toHaveText(/Careful — suspicious SMS/);
+});
+
 test('family composer traps keyboard focus, restores it, and passes accessibility checks', async ({ page }) => {
   await page.goto('/#/check', { waitUntil: 'domcontentloaded' });
   await page.getByLabel('Or type it').fill('A CBI officer says I am under digital arrest on a video call.');

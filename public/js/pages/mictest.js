@@ -72,18 +72,18 @@
       try {
         const p = await navigator.permissions.query({ name: 'microphone' });
         if (!active) return;
-        const label = { granted: 'दी गई · granted', denied: 'मना है · denied — Lock icon → Microphone → Allow', prompt: 'पूछा जाएगा · will ask' }[p.state] || p.state;
-        $('#mt-perm').innerHTML = `${ok(p.state !== 'denied')} माइक अनुमति · Mic permission: ${esc(label)}`;
+        const label = copy.permissionStates[p.state] || copy.permissionStates.unknown;
+        $('#mt-perm').innerHTML = `${ok(p.state !== 'denied')} ${esc(copy.permission)}: ${esc(label)}`;
       } catch {
         if (!active) return;
-        $('#mt-perm').textContent = 'माइक अनुमति · Mic permission: unknown';
+        $('#mt-perm').textContent = `${copy.permission}: ${copy.permissionStates.unknown}`;
       }
       try {
         const devs = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput');
         if (!active) return;
         $('#mt-devices').innerHTML = devs.length
-          ? 'माइक डिवाइस · Mic devices: ' + devs.map((d) => `<code>${esc(d.label || 'Microphone')}${d.deviceId === 'default' ? ' (default)' : ''}</code>`).join(' ')
-          : 'कोई माइक डिवाइस नहीं मिला · No microphone device found';
+          ? `${esc(copy.devices)}: ` + devs.map((d) => `<code>${esc(d.label || copy.microphone)}${d.deviceId === 'default' ? ' (' + esc(copy.defaultDevice) + ')' : ''}</code>`).join(' ')
+          : copy.noDevices;
       } catch { /* ignore */ }
     })();
 
@@ -108,7 +108,7 @@
         let peak = 0;
         let raf;
         const track = stream.getAudioTracks()[0];
-        $('#mt-level-msg').textContent = `${track ? track.label : ''} — अब बोलिए · speak now`;
+        $('#mt-level-msg').textContent = `${track ? track.label : ''} — ${copy.speakNow}`;
         const loop = () => {
           an.getByteTimeDomainData(data);
           let sum = 0;
@@ -120,7 +120,7 @@
           raf = requestAnimationFrame(loop);
         };
         loop();
-        $('#mt-level-btn').textContent = 'रोकें · Stop';
+        $('#mt-level-btn').textContent = copy.stopButton;
         const timer = setTimeout(() => levelStop && levelStop(), LEVEL_TEST_MS);
         levelStop = () => {
           clearTimeout(timer);
@@ -130,17 +130,20 @@
           levelStop = null;
           const btn = $('#mt-level-btn');
           if (!btn) return;
-          btn.textContent = 'माइक लेवल जाँचें · Test level';
+          btn.textContent = copy.levelButton;
           $('#mt-level-msg').textContent = peak > 0.04
-            ? 'माइक आवाज़ पकड़ रहा है · Your mic hears you. अब टेस्ट 3 कीजिए · Now try test 3.'
-            : 'माइक से कोई आवाज़ नहीं आई — नीचे दिए कदम देखिए (गलत माइक चुना हो सकता है) · No sound from the mic — see the steps below.';
+            ? copy.levelHeard
+            : copy.levelSilent;
         };
       } catch (e) {
         stream?.getTracks().forEach((track) => track.stop());
         ctx?.close().catch(() => {});
         if (!active) return;
         $('#mt-level-btn').disabled = false;
-        $('#mt-level-msg').textContent = '' + (e.name === 'NotAllowedError' ? 'माइक की अनुमति नहीं · Permission denied' : e.name === 'NotFoundError' ? 'कोई माइक नहीं मिला · No microphone found' : e.name === 'NotReadableError' ? 'माइक कोई और ऐप इस्तेमाल कर रहा है · Another app is using the mic' : e.name + ': ' + e.message);
+        $('#mt-level-msg').textContent = e.name === 'NotAllowedError' ? copy.levelPermissionError
+          : e.name === 'NotFoundError' ? copy.levelDeviceError
+            : e.name === 'NotReadableError' ? copy.levelInUseError
+              : `${copy.levelError}: ${e.message}`;
       }
     };
 
@@ -154,7 +157,7 @@
       $('#mt-heard').textContent = '';
       if (!Rec) {
         verdict.hidden = false;
-        verdict.textContent = 'इस ब्राउज़र में आवाज़ पहचान नहीं है — Chrome या Edge खोलिए। · This browser has no speech recognition — use Chrome or Edge.';
+        verdict.textContent = copy.noRecognition;
         return;
       }
       const seen = new Set();
@@ -184,18 +187,18 @@
         $('#mt-rec-btn').disabled = false;
         verdict.hidden = false;
         let msg;
-        if (heard) msg = 'आवाज़ पहचान ठीक चल रही है! होम पेज पर ओर्ब दबाकर बोलिए। · Speech recognition works! Go back and use the orb.';
-        else if (error === 'not-allowed' || error === 'service-not-allowed') msg = 'माइक/आवाज़ पहचान की अनुमति नहीं — Lock icon → Microphone → Allow, फिर रीलोड। · Permission blocked.';
-        else if (error === 'network') msg = 'नेटवर्क गड़बड़ — Chrome की आवाज़ पहचान Google सर्वर से चलती है। इंटरनेट/VPN/फ़ायरवॉल जाँचिए। Brave में यह बंद रहती है। · Network error reaching Google speech service — check internet, VPN or firewall.';
-        else if (error === 'audio-capture') msg = 'माइक नहीं मिला या कोई और ऐप इस्तेमाल कर रहा है। · No mic, or another app is using it.';
-        else if (error === 'language-not-supported') msg = 'यह भाषा इस ब्राउज़र में नहीं चलती — हिंदी या English चुनिए। · Language not supported here.';
-        else if (!seen.has('audiostart')) msg = 'ब्राउज़र माइक शुरू नहीं कर पाया — पेज रीलोड कीजिए, दूसरे ऐप बंद कीजिए। · The browser never started the mic — reload and close other apps.';
-        else if (!seen.has('soundstart')) msg = 'माइक चालू हुआ पर कोई आवाज़ नहीं पहुँची — शायद गलत माइक चुना है या म्यूट है। नीचे के कदम देखिए। · Mic started but heard silence — wrong device or muted.';
-        else msg = 'आवाज़ आई पर शब्द नहीं पहचाने गए — थोड़ा पास से, साफ़ बोलिए, या भाषा बदलकर देखिए। · Sound arrived but no words were recognised — speak closer or try another language.';
+        if (heard) msg = copy.recognitionWorks;
+        else if (error === 'not-allowed' || error === 'service-not-allowed') msg = copy.recognitionPermissionError;
+        else if (error === 'network') msg = copy.recognitionNetworkError;
+        else if (error === 'audio-capture') msg = copy.recognitionDeviceError;
+        else if (error === 'language-not-supported') msg = copy.recognitionLanguageError;
+        else if (!seen.has('audiostart')) msg = copy.recognitionStartError;
+        else if (!seen.has('soundstart')) msg = copy.recognitionSilence;
+        else msg = copy.recognitionUnclear;
         verdict.textContent = msg;
       };
       $('#mt-rec-btn').disabled = true;
-      add('starting… बोलिए · speak');
+      add(copy.starting);
       try {
         r.start();
       } catch (e) {
