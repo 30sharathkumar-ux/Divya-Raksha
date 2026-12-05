@@ -116,6 +116,21 @@ test('static assets support gzip and conditional requests', async () => {
   assert.equal((await fetch(base + '/', { method: 'HEAD' })).headers.get('cache-control'), 'no-cache');
 });
 
+test('fingerprinted assets are immutable and a read failure stays private', async (t) => {
+  const fixture = fs.mkdtempSync(path.join(__dirname, '../public/asset-test-'));
+  t.after(() => fs.rmSync(fixture, { recursive: true, force: true }));
+  const filename = path.join(fixture, 'sample.1234abcd.js');
+  fs.writeFileSync(filename, '// cache fixture');
+  const url = base + '/' + path.basename(fixture) + '/sample.1234abcd.js';
+  const ok = await fetch(url);
+  assert.equal(ok.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+  t.mock.method(fs.promises, 'readFile', async () => { throw new Error('private disk detail'); });
+  const failed = await fetch(url);
+  assert.equal(failed.status, 500);
+  assert.deepEqual(await failed.json(), { error: 'internal error' });
+  assert.equal(failed.headers.get('cache-control'), 'no-store');
+});
+
 test('report bursts are limited and public reads remain available', async () => {
   let res;
   for (let i = 0; i <= 30; i++) {

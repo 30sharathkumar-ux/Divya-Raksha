@@ -79,3 +79,36 @@ test('navigation cancels pending input work, repeated input schedules once', asy
   await new Promise((done) => setTimeout(done, 15));
   assert.equal(calls, 1);
 });
+
+test('reduced motion draws a single frame and the active waveform is cancellable', () => {
+  const { window, context } = browser();
+  let scheduled = 0;
+  let cancelled;
+  context.requestAnimationFrame = () => ++scheduled;
+  context.cancelAnimationFrame = (id) => { cancelled = id; };
+  const brush = {
+    clearRect() {}, beginPath() {}, rect() {}, fill() {},
+    createLinearGradient: () => ({ addColorStop() {} }),
+  };
+  const wave = window.AuviraUI.Wave({ getContext: () => brush, clientWidth: 600, clientHeight: 60 });
+  window.matchMedia = () => ({ matches: true });
+  wave.startFake();
+  assert.equal(scheduled, 0);
+  window.matchMedia = () => ({ matches: false });
+  wave.startFake();
+  wave.startFake();
+  assert.equal(scheduled, 1);
+  wave.stop();
+  assert.equal(cancelled, 1);
+});
+
+test('spoken check summaries lead with the localised verdict and include a concrete next step', () => {
+  const { AuviraApp: app, I18N: lang } = browser().window;
+  const result = detect.analyze('A CBI officer says I am under digital arrest on a video call.');
+  for (const code of ['en', 'hi', 'mr', 'bn', 'ta', 'te']) {
+    lang.set(code);
+    const summary = app.spokenSummary(result);
+    assert.ok(summary.startsWith(lang.t('sp_scam')));
+    assert.ok(summary.endsWith(app.stepsOf(result)[0]));
+  }
+});

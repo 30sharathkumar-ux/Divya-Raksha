@@ -33,6 +33,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'storage');
 const SEED_DEMO = (process.env.SEED_DEMO || 'true').toLowerCase() !== 'false';
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_REAL = fs.realpathSync(PUBLIC_DIR);
 const DB_FILE = path.join(DATA_DIR, 'reports.json');
 const { CATEGORIES } = require('./public/js/detect.js');
 const CATEGORY_IDS = new Set(CATEGORIES.map((c) => c.id).concat('other'));
@@ -212,10 +213,12 @@ function gzipFile(file, etag) {
 async function serveStatic(req, res, pathname) {
   if (!['GET', 'HEAD'].includes(req.method)) return send(res, 404, 'not found', 'text/plain');
   const relative = path.extname(pathname) ? pathname : '/index.html';
-  const file = path.resolve(PUBLIC_DIR, '.' + relative);
+  let file = path.resolve(PUBLIC_DIR, '.' + relative);
   if (!file.startsWith(PUBLIC_DIR + path.sep)) return send(res, 403, 'forbidden', 'text/plain');
   let stat;
   try {
+    file = await fs.promises.realpath(file);
+    if (!file.startsWith(PUBLIC_REAL + path.sep)) return send(res, 403, 'forbidden', 'text/plain');
     stat = await fs.promises.stat(file);
   } catch (error) {
     if (!['ENOENT', 'ENOTDIR'].includes(error.code)) throw error;
