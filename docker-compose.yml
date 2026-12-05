@@ -5,6 +5,7 @@ services:
       - "${PORT:-3000}:3000"
     environment:
       SEED_DEMO: "${SEED_DEMO:-true}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
     volumes:
       - auvira-data:/app/storage
     restart: unless-stopped
