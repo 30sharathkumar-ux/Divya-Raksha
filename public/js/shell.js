@@ -102,26 +102,12 @@
   }
 
   // ---------- on-device fallback for the alerts board ----------
-  const DEMO_MIX = { digital_arrest: 14, kyc: 11, otp: 9, electricity: 8, upi: 6, family: 5, lottery: 4, job: 4, investment: 3, remote: 2 };
   function localReports() {
     const saved = store.readReports();
     if (saved) return saved;
-    const now = Date.now();
-    const out = [];
-    let i = 0;
-    for (const [category, n] of Object.entries(DEMO_MIX)) {
-      for (let k = 0; k < n; k++) out.push({ category, verdict: k % 5 === 4 ? 'suspicious' : 'scam', at: now - ((i * 7 + k * 13) % 160) * 3600e3 });
-      i++;
-    }
-    return out;
-  }
-  function localTrends(reports) {
-    const weekAgo = Date.now() - 7 * 864e5;
-    const recent = reports.filter((r) => r.at >= weekAgo);
-    const counts = {};
-    recent.forEach((r) => (counts[r.category] = (counts[r.category] || 0) + 1));
-    const byCategory = D.CATEGORIES.map((c) => ({ id: c.id, icon: c.icon, name: c.name, nameEn: c.nameEn, count: counts[c.id] || 0, tip: c.steps[0] })).sort((a, b) => b.count - a.count);
-    return { week: recent.length, scams: recent.filter((r) => r.verdict === 'scam').length, total: reports.length, byCategory };
+    const reports = window.AuviraReports.demoReports();
+    store.set('reports', JSON.stringify(reports));
+    return reports;
   }
   function localApi(path, opts) {
     let reports = localReports();
@@ -133,7 +119,7 @@
       reports = localReports();
     }
     if (opts.method === 'POST') store.set('reports', JSON.stringify(reports.slice(-store.REPORT_LIMIT)));
-    return path === '/health' ? { ok: true } : path === '/reset-demo' ? { ok: true } : localTrends(reports);
+    return path === '/health' ? { ok: true } : path === '/reset-demo' ? { ok: true } : window.AuviraReports.summarize(reports).board;
   }
 
   async function talk(text, lang = L.lang) {
@@ -230,6 +216,7 @@
     [/^\/help$/, 'pageHelp'],
   ];
 
+  let rendered = false;
   function render() {
     state.flow++;
     window.AuviraView.leave();
@@ -250,7 +237,8 @@
     const heading = $('h1', page);
     if (heading) {
       heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
+      if (rendered) heading.focus({ preventScroll: true });
+      rendered = true;
       $('#route-announcement').textContent = heading.textContent;
     }
     U.mountMascots(page);

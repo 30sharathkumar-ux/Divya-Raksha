@@ -9,7 +9,7 @@ const detect = require('../public/js/detect');
 
 function browser(entries = []) {
   const values = new Map(entries);
-  const window = { ScamDetect: detect };
+  const window = { ScamDetect: detect, AuviraReports: require('../public/js/reports') };
   const context = vm.createContext({
     window, document: { documentElement: {} }, clearTimeout, setTimeout,
     localStorage: {

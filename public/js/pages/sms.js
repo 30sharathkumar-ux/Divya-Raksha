@@ -1,7 +1,7 @@
 /* SMS checks, share targets and demo inbox. */
 (function (app) {
   'use strict';
-  const { t, $, $$, esc, icon, state, catName, api, talk, toast, go, liveBadge } = app;
+  const { t, $, $$, esc, icon, state, catName, api, talk, toast, liveBadge } = app;
 
   // ---------- SMS guard ----------
   const SG = window.SmsGuard;

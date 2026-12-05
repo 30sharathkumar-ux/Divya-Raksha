@@ -16,7 +16,8 @@ const compress = promisify(gzip);
 const MAX_REPORTS = 50_000;
 const BODY_LIMIT = 10_000;
 const SAVE_DELAY_MS = 3000;
-const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+const reports = require('./public/js/reports');
+const GZIP_MIN_BYTES = 1024;
 const RATE_WINDOW_MS = 60_000;
 const REPORTS_PER_WINDOW = 30;
 const MAX_CLIENTS = 10_000;
@@ -50,23 +51,16 @@ const MIME = {
 
 // ---------- storage ----------
 function demoReports() {
-  const now = Date.now();
-  const hour = 60 * 60 * 1000;
-  const mix = { digital_arrest: 14, kyc: 11, otp: 9, electricity: 8, upi: 6, family: 5, lottery: 4, job: 4, investment: 3, remote: 2 };
-  const out = [];
-  let i = 0;
-  for (const [category, n] of Object.entries(mix)) {
-    for (let k = 0; k < n; k++) {
-      out.push({ category, verdict: k % 5 === 4 ? 'suspicious' : 'scam', createdAt: new Date(now - ((i * 7 + k * 13) % 160) * hour).toISOString(), demo: true });
-    }
-    i++;
-  }
-  return out;
+  return reports.demoReports().map(({ category, verdict, at }) => ({
+    category, verdict, createdAt: new Date(at).toISOString(), demo: true,
+  }));
 }
 
 function loadDb() {
   try {
-    return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    const stored = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    if (!Array.isArray(stored.reports)) throw new Error('Invalid reports database');
+    return { reports: stored.reports.slice(-MAX_REPORTS) };
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
     const db = { reports: SEED_DEMO ? demoReports() : [] };
@@ -87,7 +81,6 @@ let db = loadDb();
 let pendingSave;
 let dirty = false;
 let cachedTrends;
-let validUntil = 0;
 
 function flush() {
   clearTimeout(pendingSave);
@@ -105,21 +98,8 @@ function changed() {
 
 function trends() {
   const now = Date.now();
-  if (cachedTrends && now < validUntil) return cachedTrends;
-  const weekAgo = now - WEEK_MS;
-  const recent = db.reports.filter((r) => Date.parse(r.createdAt) >= weekAgo);
-  const counts = {};
-  recent.forEach((r) => (counts[r.category] = (counts[r.category] || 0) + 1));
-  const byCategory = CATEGORIES.map((c) => ({ id: c.id, icon: c.icon, name: c.name, nameEn: c.nameEn, count: counts[c.id] || 0, tip: c.steps[0] }))
-    .sort((a, b) => b.count - a.count);
-  validUntil = recent.reduce((first, r) => Math.min(first, Date.parse(r.createdAt) + WEEK_MS + 1), Infinity);
-  cachedTrends = {
-    week: recent.length,
-    scams: recent.filter((r) => r.verdict === 'scam').length,
-    total: db.reports.length,
-    byCategory,
-  };
-  return cachedTrends;
+  if (!cachedTrends || now >= cachedTrends.expires) cachedTrends = reports.summarize(db.reports, now);
+  return cachedTrends.board;
 }
 
 // ---------- helpers ----------
@@ -134,6 +114,7 @@ function readBody(req) {
     let size = 0;
     const chunks = [];
     req.on('data', (c) => {
+      if (size > BODY_LIMIT) return;
       size += c.length;
       if (size > BODY_LIMIT) {
         chunks.length = 0;
@@ -141,6 +122,7 @@ function readBody(req) {
       } else chunks.push(c);
     });
     req.on('end', () => {
+      if (size > BODY_LIMIT) return;
       try {
         resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {});
       } catch {
@@ -233,7 +215,7 @@ async function serveStatic(req, res, pathname) {
   const gzipAccepted = (req.headers['accept-encoding'] || '').split(',').some((item) =>
     /^\s*gzip\s*(?:;\s*q=(?:1(?:\.0{1,3})?|0?\.\d{1,3}))?\s*$/i.test(item) &&
     !/q=0?\.0+\s*$/.test(item));
-  if (gzipAccepted && data.length >= 1024 && !['.png', '.ico'].includes(path.extname(file))) {
+  if (gzipAccepted && data.length >= GZIP_MIN_BYTES && !['.png', '.ico'].includes(path.extname(file))) {
     res.setHeader('Content-Encoding', 'gzip');
     return res.end(await compress(data));
   }

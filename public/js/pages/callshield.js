@@ -1,7 +1,7 @@
 /* Live call risk meter and warnings. */
 (function (app) {
   'use strict';
-  const { D, S, L, t, $, esc, icon, state, catName, talk, banner, reasonsOf, riskOf, unsupported } = app;
+  const { D, S, L, t, $, esc, icon, catName, talk, banner, reasonsOf, riskOf, unsupported } = app;
 
   // ---------- Live Call Shield (real-time call scam detection) ----------
   const SHIELD_DEMO = {

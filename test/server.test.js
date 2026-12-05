@@ -130,3 +130,19 @@ test('report bursts are limited and public reads remain available', async () => 
   assert.ok(Number(res.headers.get('retry-after')) > 0);
   assert.equal((await j('/api/trends')).status, 200);
 });
+
+test('weekly counts expire at the millisecond after the seven-day boundary', () => {
+  const { demoReports, summarize } = require('../public/js/reports');
+  const start = Date.UTC(2025, 0, 1);
+  const end = start + 7 * 86400000;
+  const [row] = demoReports(start);
+  const rows = [row, { category: 'other', verdict: 'safe', createdAt: new Date(start).toISOString() }];
+  const { board, expires } = summarize(rows, end);
+  assert.equal(board.week, 2);
+  assert.equal(board.scams, 1);
+  assert.equal(expires, end + 1);
+  const expired = summarize(rows, expires);
+  assert.equal(expired.board.total, 2);
+  assert.equal(expired.board.week, 0);
+  assert.equal(expired.expires, Infinity);
+});

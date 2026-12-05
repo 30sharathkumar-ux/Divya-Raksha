@@ -1,7 +1,7 @@
 /* Listening overlay, examples and spoken navigation. */
 (function (app) {
   'use strict';
-  const { VR, C, S, U, L, t, $, esc, icon, state, history, catName, api, talk, toast, banner, go, setLang, unsupported } = app;
+  const { VR, C, S, U, L, t, $, esc, icon, state, catName, api, talk, toast, banner, go, setLang, unsupported } = app;
 
   let ovWave = null;
   // ---------- voice: listening overlay ----------

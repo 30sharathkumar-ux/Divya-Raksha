@@ -1,7 +1,7 @@
 /* Microphone and recognition diagnostics. */
 (function (app) {
   'use strict';
-  const { L, t, $, esc, icon } = app;
+  const { L, $, esc, icon } = app;
 
   // ---------- mic test (diagnosis when voice doesn't work) ----------
   function browserName() {

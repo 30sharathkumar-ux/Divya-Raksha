@@ -1,7 +1,7 @@
 /* Auvira service worker: makes the app installable and usable offline
  * (network first, cached copy as fallback). */
 const CACHE = 'auvira-v8';
-const SHELL = ['./', 'css/styles.css', 'js/detect.js', 'js/router.js', 'js/content.js', 'js/storage.js', 'js/i18n.js', 'js/sms.js', 'js/share.js', 'js/speech.js', 'js/ui.js', 'js/view.js', 'js/shell.js',
+const SHELL = ['./', 'css/styles.css', 'js/detect.js', 'js/reports.js', 'js/router.js', 'js/content.js', 'js/storage.js', 'js/i18n.js', 'js/sms.js', 'js/share.js', 'js/speech.js', 'js/ui.js', 'js/view.js', 'js/shell.js',
   'js/voice.js',
   'js/pages/home.js',
   'js/pages/check.js',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.includes('/api/')) return;
   if (url.search) {
-    if (req.mode === 'navigate') e.respondWith(fetch(req).catch(() => caches.match('./')));
+    if (req.mode === 'navigate') e.respondWith(fetch(url.origin + url.pathname).catch(() => caches.match('./')));
     return;
   }
   e.respondWith(

@@ -1,7 +1,7 @@
 /* Local check history and replay. */
 (function (app) {
   'use strict';
-  const { t, $, $$, esc, icon, history, timeAgo, render } = app;
+  const { t, $, $$, esc, icon, history, timeAgo } = app;
 
   function historyRow(h) {
     const label = t('lbl_' + h.verdict);
@@ -22,7 +22,9 @@
     const c = $('#h-clear');
     if (c) c.onclick = () => {
       history.clear();
-      render();
+      pageHistory(el);
+      el.querySelector('h1').tabIndex = -1;
+      el.querySelector('h1').focus();
     };
   }
 
