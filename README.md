@@ -135,7 +135,7 @@ docker compose up --build
 
 For static hosting, publish the contents of `public/` over HTTPS. The service worker caches the app shell after the first online load. The static Alerts board uses demo and device-local counts. Node response headers and shared report counts are available on the server deployment. Configure equivalent headers at a static host that supports them.
 
-The GitHub Actions workflow in `.github/workflows/pages.yml` publishes `public/` to GitHub Pages on pushes to `main`. GitHub Pages runs the static app only; its reports and Alerts board use device-local counts rather than the shared Node API. The Pages URL is `https://30sharathkumar-ux.github.io/Divya-Raksha/`.
+The GitHub Actions workflow in `.github/workflows/pages.yml` publishes `public/` to GitHub Pages on pushes to `main`. For initial setup, set the repository's **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. GitHub Pages runs the static app only; its reports and Alerts board use device-local counts rather than the shared Node API. The Pages URL is `https://30sharathkumar-ux.github.io/Divya-Raksha/`.
 
 | Endpoint | Contract |
 | --- | --- |
