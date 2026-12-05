@@ -3,7 +3,7 @@
   'use strict';
   const LEVEL_TEST_MS = 8000;
 
-  const { L, $, esc, icon } = app;
+  const { L, t, $, esc, icon } = app;
 
   // ---------- mic test (diagnosis when voice doesn't work) ----------
   function browserName() {
@@ -21,43 +21,41 @@
   function pageMic(el) {
     const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
     const b = browserName();
+    const copy = t('mic_copy');
     const ok = (v) => `<span class="st ${v ? 'ok' : 'bad'}">${icon(v ? 'check' : 'x')}</span>`;
     const goodBrowser = ['Chrome', 'Edge'].includes(b);
     el.innerHTML = `
-      <div class="page-head"><span class="eyebrow">${icon('micline')} Mic test · माइक टेस्ट</span><h1>आवाज़ क्यों नहीं सुनाई दे रही?</h1>
-        <p class="lead">3 छोटे टेस्ट — इनसे पता चलेगा कि गड़बड़ी कहाँ है। · Three quick tests to find what’s wrong.</p></div>
-      <div class="card"><h3>1 · बुनियादी जाँच · Basics</h3>
+      <div class="page-head"><span class="eyebrow">${icon('micline')} ${esc(copy.eyebrow)}</span><h1>${esc(copy.heading)}</h1>
+        <p class="lead">${esc(copy.lead)}</p></div>
+      <div class="card"><h3>1 · ${esc(copy.basics)}</h3>
         <ul class="list mt-12">
-          <li>${ok(window.isSecureContext)} सुरक्षित पेज (localhost / https) · Secure page</li>
-          <li>${ok(goodBrowser)} ब्राउज़र: <b>${esc(b)}</b> ${goodBrowser ? '' : '— Chrome या Edge इस्तेमाल कीजिए · use Chrome or Edge'}</li>
-          <li>${ok(!!Rec)} आवाज़ पहचान उपलब्ध · Speech recognition available ${b === 'Brave' ? '(Brave में बंद रहती है · disabled in Brave)' : ''}</li>
-          <li id="mt-perm">माइक अनुमति · Mic permission</li>
-          <li>${ok(navigator.onLine)} इंटरनेट · Internet</li>
+          <li>${ok(window.isSecureContext)} ${esc(copy.securePage)}</li>
+          <li>${ok(goodBrowser)} ${esc(copy.browser)}: <b>${esc(b)}</b> ${goodBrowser ? '' : '— ' + esc(copy.browserHelp)}</li>
+          <li>${ok(!!Rec)} ${esc(copy.recognitionAvailable)} ${b === 'Brave' ? '(' + esc(copy.braveDisabled) + ')' : ''}</li>
+          <li id="mt-perm">${esc(copy.permission)}</li>
+          <li>${ok(navigator.onLine)} ${esc(copy.internet)}</li>
         </ul>
         <div id="mt-devices" class="muted mt-10 text-15"></div>
       </div>
-      <div class="card section"><h3>2 · माइक लेवल · Mic level</h3>
-        <p class="muted mt-6">बटन दबाइए और कुछ बोलिए — बार हिलनी चाहिए। · Press and speak — the bar should move.</p>
+      <div class="card section"><h3>2 · ${esc(copy.levelTitle)}</h3>
+        <p class="muted mt-6">${esc(copy.levelInstructions)}</p>
         <div class="level"><span id="mt-level"></span></div>
-        <p id="mt-level-msg" class="muted mt-8"></p>
-        <div class="actions"><button class="btn primary" id="mt-level-btn">माइक लेवल जाँचें · Test level</button></div>
+        <p id="mt-level-msg" class="muted mt-8" aria-live="polite"></p>
+        <div class="actions"><button class="btn primary" id="mt-level-btn">${esc(copy.levelButton)}</button></div>
       </div>
-      <div class="card section"><h3>3 · आवाज़ पहचान · Speech recognition</h3>
-        <p class="muted mt-6">बटन दबाकर बोलिए: “नमस्ते, मेरा नाम …” · Press and say a sentence.</p>
+      <div class="card section"><h3>3 · ${esc(copy.recognitionTitle)}</h3>
+        <p class="muted mt-6">${esc(copy.recognitionInstructions)}</p>
         <div class="actions mt-10">
-          <select aria-label="Language" id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${esc(l.code)}" ${l.code === L.lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
-          <button class="btn primary" id="mt-rec-btn">पहचान टेस्ट · Test recognition</button>
+          <select aria-label="${esc(copy.language)}" id="mt-lang" class="sms-input mic-language">${L.LANGS.map((l) => `<option value="${esc(l.code)}" ${l.code === L.lang ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select>
+          <button class="btn primary" id="mt-rec-btn">${esc(copy.recognitionButton)}</button>
         </div>
-        <p id="mt-heard" class="mt-heard"></p>
+        <p id="mt-heard" class="mt-heard" aria-live="polite"></p>
         <pre id="mt-log" class="mt-log"></pre>
-        <p id="mt-verdict" class="mt-verdict" hidden></p>
+        <p id="mt-verdict" class="mt-verdict" aria-live="polite" hidden></p>
       </div>
-      <div class="card section"><h3>अगर बार नहीं हिलती · If the bar doesn’t move</h3>
+      <div class="card section"><h3>${esc(copy.troubleshootingTitle)}</h3>
         <ol class="list steps mt-12">
-          <li>Chrome में <code>chrome://settings/content/microphone</code> खोलिए और ऊपर सही माइक चुनिए। · Pick the right mic at the top.</li>
-          <li>Windows: Settings → Privacy &amp; security → Microphone → “Let desktop apps access” चालू कीजिए। · Turn on mic access for desktop apps.</li>
-          <li>लैपटॉप का माइक म्यूट (Fn key / mute light) तो नहीं? हेडसेट लगा हो तो उसका माइक चुनिए। · Check hardware mute; pick your headset mic.</li>
-          <li>Zoom/Meet/Teams जैसे ऐप बंद कीजिए जो माइक पकड़े हों, फिर पेज रीलोड कीजिए। · Close apps holding the mic, then reload.</li>
+          ${copy.tips.map((tip) => `<li>${esc(tip)}</li>`).join('')}
         </ol>
       </div>`;
 

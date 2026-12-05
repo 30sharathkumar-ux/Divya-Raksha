@@ -15,41 +15,33 @@
     { t: 'Sanchar Saathi (Chakshu) — report fraud calls and SMS', s: 'Department of Telecommunications', u: 'https://sancharsaathi.gov.in' },
   ];
   const FEATURES = [
-    ['radar', 'Live Call Shield', 'Real time: listens to a call on speaker and warns the moment scam lines appear.'],
-    ['message', 'Real-time SMS guard', 'Checks an SMS as you paste or type it; decodes OTP messages; flags phishing links.'],
-    ['micline', 'Voice on every page', 'Say anything — Peeku understands and opens the right page.'],
-    ['shield', 'Call check', 'Describe a call; get scam / careful / clear, with reasons and steps.'],
-    ['chat', 'Tell family', 'Writes a clear WhatsApp/SMS message in your name, OTP masked.'],
-    ['globe', '6 languages', 'Hindi, English, Marathi, Bengali, Tamil, Telugu — speech, replies and screens.'],
-    ['book', 'Scam guide', '10 common scams explained simply and read aloud.'],
-    ['target', 'Practice by voice', 'Hear real-sounding calls and answer “scam” or “safe”.'],
-    ['bell', 'Weekly alerts', 'Which scams people report this week — only the type is counted.'],
-    ['life', 'SOS help', 'First-hour steps if money is lost: 1930, bank, cybercrime.gov.in.'],
-    ['download', 'Installable app', 'Install on Android; share any SMS straight into Divya Raksha.'],
-    ['lock', 'Private by design', 'Checks run on the phone; no paid APIs; nothing is recorded.'],
+    'radar', 'message', 'micline', 'shield', 'chat', 'globe',
+    'book', 'target', 'bell', 'life', 'download', 'lock',
   ];
 
   /** Render the project information and references in the supplied page container. */
   function pageAbout(el) {
+    const copy = t('about_copy');
     el.innerHTML = `
       <div class="page-head"><span class="eyebrow">${icon('info')} ${esc(t('about_eyebrow'))}</span><h1>${esc(t('about_h1'))}</h1>
-        <p class="lead">Divya Raksha lets anyone describe a strange call or message by voice — in Hindi, English, Marathi, Bengali, Tamil or Telugu — and hear in seconds if it’s a scam, why, and what to do. Mascot: Peeku, the owl who listens for you.</p></div>
-      <h2>The problem</h2>
+        <p class="lead">${esc(copy.lead)}</p></div>
+      <h2>${esc(copy.problem)}</h2>
       <div class="grid g3 mt-14">
-        <div class="stat"><div class="n alert-ink">₹22,845 cr</div><div class="l">lost to cyber fraud in 2024, up 206% <small>MHA in Parliament [1][2]</small></div></div>
-        <div class="stat"><div class="n alert-ink">36 lakh+</div><div class="l">cyber-fraud complaints in 2024 <small>NCRP + CFCFRMS [2]</small></div></div>
-        <div class="stat"><div class="n alert-ink">₹1,935 cr</div><div class="l">lost to fake-police “digital arrest” calls <small>MHA data [3][4]</small></div></div>
+        <div class="stat"><div class="n alert-ink">₹22,845 cr</div><div class="l">${esc(copy.stats[0])} <small>MHA [1][2]</small></div></div>
+        <div class="stat"><div class="n alert-ink">36 lakh+</div><div class="l">${esc(copy.stats[1])} <small>NCRP + CFCFRMS [2]</small></div></div>
+        <div class="stat"><div class="n alert-ink">₹1,935 cr</div><div class="l">${esc(copy.stats[2])} <small>MHA [3][4]</small></div></div>
       </div>
-      <p class="lead">Scams win in minutes through fear and hurry. The people targeted most — older parents, first-time smartphone users, people who don’t read English SMS — can’t stop to type a question. But they can say what happened.</p>
-      <h2 class="section">Features</h2>
-      <div class="grid g3 mt-14">${FEATURES.map(([ic, h, d]) => `<div class="topic static-card"><span class="t-ic">${icon(ic)}</span><b>${esc(h)}</b><p>${esc(d)}</p></div>`).join('')}</div>
-      <h2 class="section">Who it’s for</h2>
-      <p class="lead">Older parents and grandparents (about 15 crore Indians are 60+ [6]), people more at ease in their own language, first-time smartphone users, and their families. Every one of India’s 100 crore+ phones receives these calls and SMS [5].</p>
-      <h2 class="section">What it depends on</h2>
-      <p class="lead">Browser speech recognition and the phone’s voices (free). Scam detection is Divya Raksha’s own explainable rules — no AI model, no paid API key. If browser speech ever becomes costly or stops, Divya Raksha can switch to open Indian-language speech models (AI4Bharat, Bhashini); typing and on-screen text always work.</p>
-      <h2 class="section">References</h2>
+      <p class="lead">${esc(copy.problemContext)}</p>
+      <h2 class="section">${esc(copy.featuresTitle)}</h2>
+      <div class="grid g3 mt-14">${FEATURES.map((ic, i) => `<div class="topic static-card"><span class="t-ic">${icon(ic)}</span><b>${esc(copy.features[i][0])}</b><p>${esc(copy.features[i][1])}</p></div>`).join('')}</div>
+      <h2 class="section">${esc(copy.audienceTitle)}</h2>
+      <p class="lead">${esc(copy.audience)}</p>
+      <h2 class="section">${esc(copy.dependsTitle)}</h2>
+      <p class="lead">${esc(copy.depends)}</p>
+      <h2 class="section">${esc(copy.referencesTitle)}</h2>
+      <p class="muted text-14">${esc(copy.referencesNote)}</p>
       <ol class="refs">${REFS.map((r) => `<li><a href="${esc(r.u)}" target="_blank" rel="noopener">${esc(r.t)} ${icon('ext')}</a><small>${esc(r.s)}</small></li>`).join('')}</ol>
-      <p class="muted text-14 mt-16">Divya Raksha gives guidance based on known scam patterns, not legal advice. If money was lost, call 1930 immediately.</p>`;
+      <p class="muted text-14 mt-16">${esc(copy.disclaimer)}</p>`;
   }
 
   Object.assign(app, { pageAbout });
